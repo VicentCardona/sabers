@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reptes CS50: Mario (Less &amp; More) · Programació en C</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-body: #0b1120;
+            --bg-card: #151f32;
+            --code-bg: #030712;
+            --border: #1e293b;
+            --text-main: #cbd5e1;
+            --text-muted: #94a3b8;
+            --primary: #38bdf8;
+            --primary-rgb: 56, 189, 248;
+            --accent: #a855f7;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #f43f5e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.65;
+            padding-bottom: 5rem;
+        }
+
+        nav {
+            background-color: rgba(15, 23, 42, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 0.75rem 1.5rem;
+        }
+
+        nav .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        nav .brand {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.1rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1rem;
+            overflow-x: auto;
+            padding-bottom: 2px;
+        }
+
+        nav ul li a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+            white-space: nowrap;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem;
+        }
+
+        header.course-header {
+            margin-bottom: 3rem;
+        }
+
+        .breadcrumbs {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+
+        .breadcrumbs a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .header-icon {
+            font-size: 2.75rem;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        h1 {
+            font-size: 2.35rem;
+            font-weight: 800;
+            line-height: 1.25;
+            color: #ffffff;
+            margin-bottom: 1rem;
+        }
+
+        .subtitle {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 850px;
+            margin-bottom: 1.5rem;
+        }
+
+        .tag-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .tag {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--primary);
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.3rem 0.8rem;
+            border-radius: 9999px;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+
+        .tag.easy {
+            color: var(--success);
+            border-color: rgba(16, 185, 129, 0.3);
+        }
+
+        .tag.hard {
+            color: var(--warning);
+            border-color: rgba(245, 158, 11, 0.3);
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: var(--border);
+            margin: 2.5rem 0;
+        }
+
+        .section-badge {
+            display: inline-block;
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.82rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        section {
+            margin-bottom: 3.5rem;
+            scroll-margin-top: 5rem;
+        }
+
+        h2 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: #f1f5f9;
+        }
+
+        h4 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: #cbd5e1;
+        }
+
+        ul, ol {
+            margin-bottom: 1.25rem;
+            padding-left: 1.5rem;
+            color: #cbd5e1;
+        }
+
+        li {
+            margin-bottom: 0.45rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.25rem;
+            margin: 1.5rem 0;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(var(--primary-rgb), 0.5);
+            transform: translateY(-2px);
+        }
+
+        .terminal-box {
+            background-color: var(--code-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.25rem;
+            margin: 1.25rem 0;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.88rem;
+            position: relative;
+            white-space: pre;
+            overflow-x: auto;
+            line-height: 1.5;
+        }
+
+        .terminal-header {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 0.85rem;
+        }
+
+        .terminal-btn {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .btn-close { background-color: #ef4444; }
+        .btn-min { background-color: #f59e0b; }
+        .btn-max { background-color: #10b981; }
+
+        pre {
+            background-color: var(--code-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.25rem;
+            margin: 1.25rem 0;
+            overflow-x: auto;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.88rem;
+            color: #e2e8f0;
+            line-height: 1.55;
+        }
+
+        code {
+            font-family: 'Fira Code', monospace;
+            color: var(--primary);
+            background-color: rgba(56, 189, 248, 0.1);
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+            color: inherit;
+        }
+
+        .comment { color: #64748b; font-style: italic; }
+        .keyword { color: #f43f5e; font-weight: 600; }
+        .string { color: #34d399; }
+        .func { color: #38bdf8; }
+        .var { color: #facc15; }
+        .input-user { color: #facc15; font-weight: 600; }
+        .dot-helper { color: #64748b; }
+        .brick { color: #f59e0b; font-weight: 600; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background-color: var(--bg-card);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        th, td {
+            padding: 0.85rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.92rem;
+        }
+
+        th {
+            background-color: #162032;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .callout {
+            border-left: 4px solid var(--primary);
+            background: rgba(56, 189, 248, 0.08);
+            padding: 1rem 1.25rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1.5rem 0;
+        }
+
+        .callout.warning {
+            border-left-color: var(--warning);
+            background: rgba(245, 158, 11, 0.08);
+        }
+
+        .callout.success {
+            border-left-color: var(--success);
+            background: rgba(16, 185, 129, 0.08);
+        }
+
+        .callout.danger {
+            border-left-color: var(--danger);
+            background: rgba(244, 63, 94, 0.08);
+        }
+
+        .callout strong {
+            color: #fff;
+        }
+
+        details.hint-box {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        details.hint-box summary {
+            padding: 1rem 1.25rem;
+            font-weight: 600;
+            color: var(--primary);
+            cursor: pointer;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: rgba(21, 31, 50, 0.9);
+            transition: background-color 0.2s ease;
+        }
+
+        details.hint-box summary:hover {
+            background-color: #1e293b;
+        }
+
+        details.hint-box .hint-content {
+            padding: 1.25rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .step-badge {
+            display: inline-block;
+            background-color: rgba(56, 189, 248, 0.15);
+            color: var(--primary);
+            font-family: 'Fira Code', monospace;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            margin-bottom: 0.5rem;
+        }
+
+        footer {
+            margin-top: 4rem;
+            border-top: 1px solid var(--border);
+            padding-top: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-container">
+        <a href="../index.html" class="brand">👨‍🏫 Prof. Vicent</a>
+        <ul>
+            <li><a href="teoria_up2_C.html">← Apunts UP2 (C)</a></li>
+            <li><a href="#instruccions">Com Entregar</a></li>
+            <li><a href="#mario-less">Repte 1: Mario Less</a></li>
+            <li><a href="#pistes-less">Pistes Pas a Pas</a></li>
+            <li><a href="#mario-more">Repte 2: Mario More</a></li>
+            <li><a href="#pistes-more">Pistes Doble Piràmide</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main>
+    <header class="course-header">
+        <div class="breadcrumbs">
+            <a href="../index.html">Cursos</a> / <a href="teoria_up2_C.html">Programació i Tractament de Dades 1</a> /
+            <span>CS50 Problem Set 1 · Mario</span>
+        </div>
+        <div class="header-icon">🍄</div>
+        <h1>Problema CS50: Les Piràmides de Super Mario Bros.</h1>
+        <p class="subtitle"> Adaptació en català del clàssic problema <strong>Mario</strong> de <em>Harvard CS50x (Problem Set 1)</em>. Aprofundeix en la validació d'entrades per teclat i el control de bucles imbricats en C recreant les icòniques piràmides de blocs amb coixinets (<code>#</code>).</p>
+        <div class="tag-group">
+            <span class="tag">Programació i Tractament de Dades 1</span>
+            <span class="tag">CS50x · Llenguatge C</span>
+            <span class="tag easy">Versió 1: Mario Less (Menys Còmode)</span>
+            <span class="tag hard">Versió 2: Mario More (Més Còmode)</span>
+        </div>
+    </header>
+
+    <hr>
+
+    <!-- INSTRUCCIONS D'ENTREGA -->
+    <section id="instruccions">
+        <h2>📥 Instruccions de Treball en <code>cs50.dev</code></h2>
+        <p>Pots començar resolent la versió <strong>Mario Less</strong> (piràmide simple alineada a la dreta) i, un cop et funcione a la perfecció, abordar el repte complet amb <strong>Mario More</strong> (doble piràmide amb espai central).</p>
+
+        <div class="grid-2">
+            <div class="card">
+                <h3>1. Creació i Compilació</h3>
+                <ol>
+                    <li>Obre la terminal de <code>cs50.dev</code> i crea el fitxer corresponent:
+                        <ul>
+                            <li><code>code mario_less.c</code> per a la primera versió.</li>
+                            <li><code>code mario_more.c</code> per a la segona versió.</li>
+                        </ul>
+                    </li>
+                    <li>Inclou a dalt del tot les llibreries <code>&lt;cs50.h&gt;</code> i <code>&lt;stdio.h&gt;</code>.</li>
+                    <li>Compila amb <code>make mario_less</code> o <code>make mario_more</code> i executa amb <code>./mario_less</code> o <code>./mario_more</code>.</li>
+                </ol>
+            </div>
+
+            <div class="card">
+                <h3>2. Comprovació i Lliurament</h3>
+                <ol>
+                    <li>Comprova que el teu programa reacciona exactament com mostren els exemples d'execució quan introdueixes nombres invàlids (com <code>0</code>, <code>-1</code> o <code>9</code>).</li>
+                    <li>Revisa la sagnia i l'estil del teu codi executant <code>style50 mario_less.c</code>.</li>
+                    <li>Fes <strong>clic dret sobre el fitxer <code>.c</code> &rarr; Download</strong> a l'explorador de <code>cs50.dev</code> i puja'l a la tasca de <strong>Google Classroom</strong>.</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <hr>
+
+    <div class="section-badge">
+        <span>VERSIÓ 1 · MARIO LESS COMFORTABLE (MENYS CÒMODE)</span>
+    </div>
+
+    <!-- MARIO LESS -->
+    <section id="mario-less">
+        <h2>🟢 Repte 1: Mario Less — Piràmide Alineada a la Dreta (<code>mario_less.c</code>)</h2>
+        <p>Cap al final del <strong>Món 1-1</strong> del videojoc original <em>Super Mario Bros.</em> de Nintendo (1985), Mario ha de pujar una piràmide de blocs alineada a la dreta per saltar cap al pal de la bandera final.</p>
+
+        <p>El teu objectiu en <code>mario_less.c</code> és recrear aquesta piràmide en C, però en mode text, utilitzant coixinets (<code>#</code>) per representar els maons. Cada coixinet és una mica més alt que ample, de manera que la piràmide en si també es veurà més alta que ampla.</p>
+
+        <div class="callout success">
+            <strong>Especificació del Problema (Mario Less):</strong>
+            <ul>
+                <li>El programa ha de demanar a l'usuari l'altura (<code>Height: </code>) de la piràmide utilitzant <code>get_int</code>.</li>
+                <li>L'altura ha de ser un <strong>nombre enter positiu entre 1 i 8, ambdós inclosos</strong>.</li>
+                <li>Si l'usuari introdueix un valor menor que 1 o major que 8, el programa ha de <strong>tornar a demanar l'altura una vegada i una altra</strong> fins que l'usuari introduïsca un enter vàlid entre 1 i 8.</li>
+                <li>Un cop rebuda una altura vàlida $n$, el programa ha d'imprimir una piràmide de $n$ files d'altura, <strong>alineada a la dreta</strong> utilitzant espais en blanc a l'esquerra i caràcters <code>#</code> per als blocs.</li>
+            </ul>
+        </div>
+
+        <h3>Visualització segons l'altura introduïda</h3>
+        <p>Per exemple, si l'usuari escriu <code>8</code>, el programa ha d'imprimir exactament aquesta piràmide de 8 pisos:</p>
+
+        <div class="grid-3">
+            <div class="terminal-box"><div class="terminal-header"><span class="terminal-btn btn-close"></span><span class="terminal-btn btn-min"></span><span class="terminal-btn btn-max"></span></div><span class="comment">// Altura = 8</span>
+$ ./mario_less
+Height: <span class="input-user">8</span>
+       <span class="brick">#</span>
+      <span class="brick">##</span>
+     <span class="brick">###</span>
+    <span class="brick">####</span>
+   <span class="brick">#####</span>
+  <span class="brick">######</span>
+ <span class="brick">#######</span>
+<span class="brick">########</span></div>
+
+            <div class="terminal-box"><div class="terminal-header"><span class="terminal-btn btn-close"></span><span class="terminal-btn btn-min"></span><span class="terminal-btn btn-max"></span></div><span class="comment">// Altura = 4</span>
+$ ./mario_less
+Height: <span class="input-user">4</span>
+   <span class="brick">#</span>
+  <span class="brick">##</span>
+ <span class="brick">###</span>
+<span class="brick">####</span></div>
+
+            <div class="terminal-box"><div class="terminal-header"><span class="terminal-btn btn-close"></span><span class="terminal-btn btn-min"></span><span class="terminal-btn btn-max"></span></div><span class="comment">// Altura = 2 i Altura = 1</span>
+$ ./mario_less
+Height: <span class="input-user">2</span>
+ <span class="brick">#</span>
+<span class="brick">##</span>
+
+$ ./mario_less
+Height: <span class="input-user">1</span>
+<span class="brick">#</span></div>
+        </div>
+
+        <h3>Comportament davant d'entrades no vàlides</h3>
+        <p>Si l'usuari no introdueix de fet un nombre enter positiu entre 1 i 8, incloent-hi tots dos, el programa ha de tornar a demanar el valor tantes vegades com calga:</p>
+
+        <div class="terminal-box"><div class="terminal-header"><span class="terminal-btn btn-close"></span><span class="terminal-btn btn-min"></span><span class="terminal-btn btn-max"></span></div>$ ./mario_less
+Height: <span class="input-user">-1</span>
+Height: <span class="input-user">0</span>
+Height: <span class="input-user">42</span>
+Height: <span class="input-user">50</span>
+Height: <span class="input-user">4</span>
+   <span class="brick">#</span>
+  <span class="brick">##</span>
+ <span class="brick">###</span>
+<span class="brick">####</span></div>
+    </section>
+
+    <!-- PISTES PAS A PAS (HARVARD CS50) PER A MARIO LESS -->
+    <section id="pistes-less">
+        <h2>🧭 Com resoldre Mario Less: Guia i Pistes Pas a Pas (CS50)</h2>
+        <p>No intentes programar tota la piràmide de cop! A CS50 sempre abordem els problemes dividint-los en xicotets passos manejables. Segueix aquests <strong>4 passos</strong> en ordre:</p>
+
+        <!-- PAS 1 -->
+        <div class="card" style="margin-bottom: 1.5rem;">
+            <span class="step-badge">PAS 1 DE 4</span>
+            <h3>1. Demanar l'altura a l'usuari i validar-la</h3>
+            <p>Primer de tot, modifica el programa perquè simplement demane l'altura a l'usuari. Si l'usuari no introdueix un nombre enter positiu entre 1 i 8 (ambdós inclosos), torna-li a demanar l'altura fins que ho faça bé.</p>
+            <ul>
+                <li>Recorda que <code>get_int</code> (de la llibreria <code>cs50.h</code>) ja s'encarrega de rebutjar text com <code>"gat"</code> o nombres amb decimals, però tu has de comprovar que el nombre enter estiga en el rang $[1, 8]$.</li>
+                <li>Un bucle <code>do ... while</code> és ideal per a aquesta tasca, perquè <strong>primer executa</strong> la pregunta almenys una vegada i <strong>després comprova</strong> si la resposta és invàlida per repetir-la.</li>
+            </ul>
+
+            <details class="hint-box">
+                <summary>💡 Pista de Codi per al Pas 1 (Fes clic per desplegar)</summary>
+                <div class="hint-content">
+                    <p>Recorda declarar la variable <code>n</code> <strong>abans</strong> del bucle <code>do</code> perquè siga accessible dins de la condició del <code>while</code> (àmbit o <em>scope</em> de la variable):</p>
+                    <pre><code><span class="keyword">#include</span> <span class="string">&lt;cs50.h&gt;</span>
+<span class="keyword">#include</span> <span class="string">&lt;stdio.h&gt;</span>
+
+<span class="keyword">int</span> <span class="func">main</span>(<span class="keyword">void</span>)
+{
+    <span class="comment">// Declarem la variable abans del bucle</span>
+    <span class="keyword">int</span> <span class="var">n</span>;
+
+    <span class="comment">// Demanem l'altura mentre siga menor que 1 O major que 8</span>
+    <span class="keyword">do</span>
+    {
+        <span class="var">n</span> = <span class="func">get_int</span>(<span class="string">"Height: "</span>);
+    }
+    <span class="keyword">while</span> (<span class="var">n</span> &lt; 1 || <span class="var">n</span> &gt; 8);
+}</code></pre>
+                </div>
+            </details>
+        </div>
+
+        <!-- PAS 2 -->
+        <div class="card" style="margin-bottom: 1.5rem;">
+            <span class="step-badge">PAS 2 DE 4</span>
+            <h3>2. Construir primer una piràmide alineada a l'esquerra</h3>
+            <p>Abans de preocupar-te per alinear la piràmide a la dreta, és molt més fàcil construir primer una piràmide <strong>alineada a l'esquerra</strong>, com aquesta (per a altura 4):</p>
+
+            <div class="terminal-box"><span class="brick">#</span>
+<span class="brick">##</span>
+<span class="brick">###</span>
+<span class="brick">####</span></div>
+
+            <p>Fixa't en la relació entre el número de fila i quants coixinets (<code>#</code>) s'imprimeixen:</p>
+            <ul>
+                <li>A la primera fila (si comencem a comptar per <code>fila = 0</code>), imprimim <strong>1</strong> coixinet (<code>fila + 1</code>).</li>
+                <li>A la segona fila (<code>fila = 1</code>), imprimim <strong>2</strong> coixinets (<code>fila + 1</code>).</li>
+                <li>A l'última fila (<code>fila = n - 1</code>), imprimim <strong>$n$</strong> coixinets.</li>
+                <li>No oblides imprimir un salt de línia (<code>\n</code>) al final de cada fila!</li>
+            </ul>
+
+            <details class="hint-box">
+                <summary>💡 Pista per al Pas 2: Bucles Imbricats i Funcions</summary>
+                <div class="hint-content">
+                    <p>Necessitaràs un bucle exterior per recórrer cada <strong>fila</strong> (de <code>0</code> fins a <code>n - 1</code>) i un bucle interior (o una funció auxiliar!) que imprimeisca els <code>#</code> d'aquella fila:</p>
+                    <pre><code><span class="comment">// Bucle exterior: recorre cadascuna de les 'n' files</span>
+<span class="keyword">for</span> (<span class="keyword">int</span> <span class="var">fila</span> = 0; <span class="var">fila</span> &lt; <span class="var">n</span>; <span class="var">fila</span>++)
+{
+    <span class="comment">// Bucle interior: imprimeix els maons d'aquesta fila</span>
+    <span class="keyword">for</span> (<span class="keyword">int</span> <span class="var">col</span> = 0; <span class="var">col</span> &lt;= <span class="var">fila</span>; <span class="var">col</span>++)
+    {
+        <span class="func">printf</span>(<span class="string">"#"</span>);
+    }
+    <span class="comment">// Al final de la fila, saltem de línia</span>
+    <span class="func">printf</span>(<span class="string">"\n"</span>);
+}</code></pre>
+                </div>
+            </details>
+        </div>
+
+        <!-- PAS 3 -->
+        <div class="card" style="margin-bottom: 1.5rem;">
+            <span class="step-badge">PAS 3 DE 4</span>
+            <h3>3. Alinear a la dreta utilitzant punts (<code>.</code>) com a guia visual</h3>
+            <p>Ara hem d'empènyer els coixinets cap a la dreta posant espais abans d'ells. Però com que els espais en blanc són invisibles a la pantalla, <strong>un truc genial de CS50 és imprimir punts (<code>.</code>) temporalment</strong> en lloc d'espais per veure exactament quants n'estàs posant:</p>
+
+            <div class="terminal-box"><span class="dot-helper">.......</span><span class="brick">#</span>
+<span class="dot-helper">......</span><span class="brick">##</span>
+<span class="dot-helper">.....</span><span class="brick">###</span>
+<span class="dot-helper">....</span><span class="brick">####</span>
+<span class="dot-helper">...</span><span class="brick">#####</span>
+<span class="dot-helper">..</span><span class="brick">######</span>
+<span class="dot-helper">.</span><span class="brick">#######</span>
+<span class="brick">########</span></div>
+
+            <p>Analitza la matemàtica d'una piràmide d'altura $n = 8$:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fila (<code>fila</code> començant en 0)</th>
+                        <th>Nombre de Punts / Espais</th>
+                        <th>Nombre de Coixinets (<code>#</code>)</th>
+                        <th>Suma Total per Fila</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Fila 0 (1r pis)</td>
+                        <td>7 punts</td>
+                        <td>1 coixinet</td>
+                        <td>7 + 1 = 8 (<code>n</code>)</td>
+                    </tr>
+                    <tr>
+                        <td>Fila 1 (2n pis)</td>
+                        <td>6 punts</td>
+                        <td>2 coixinets</td>
+                        <td>6 + 2 = 8 (<code>n</code>)</td>
+                    </tr>
+                    <tr>
+                        <td>Fila 2 (3r pis)</td>
+                        <td>5 punts</td>
+                        <td>3 coixinets</td>
+                        <td>5 + 3 = 8 (<code>n</code>)</td>
+                    </tr>
+                    <tr>
+                        <td>...</td>
+                        <td>...</td>
+                        <td>...</td>
+                        <td>...</td>
+                    </tr>
+                    <tr>
+                        <td>Fila 7 (8è pis)</td>
+                        <td>0 punts</td>
+                        <td>8 coixinets</td>
+                        <td>0 + 8 = 8 (<code>n</code>)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <details class="hint-box">
+                <summary>💡 Quina és la fórmula exacta d'espais per a cada fila?</summary>
+                <div class="hint-content">
+                    <p>Si en una fila tenim <code>maons = fila + 1</code> coixinets i l'amplada total és <code>n</code>, aleshores el nombre d'espais (o punts) a l'esquerra és exactament:</p>
+                    <p><code>espais = n - maons</code> &nbsp;(o bé <code>n - fila - 1</code> si <code>fila</code> comença en <code>0</code>).</p>
+                    <p>Per tant, dins del bucle de cada fila, primer has de fer un bucle que imprimeisca <code>n - fila - 1</code> punts, seguit immediatament del bucle que imprimeix <code>fila + 1</code> coixinets, i finalment el <code>\n</code>!</p>
+                </div>
+            </details>
+        </div>
+
+        <!-- PAS 4 -->
+        <div class="card">
+            <span class="step-badge">PAS 4 DE 4</span>
+            <h3>4. Substituir els punts per espais en blanc i modularitzar!</h3>
+            <p>Un cop els punts (<code>.</code>) i els coixinets (<code>#</code>) quadren a la perfecció per a qualsevol altura entre 1 i 8, només has de canviar <code>printf(".");</code> per un espai en blanc: <code>printf(" ");</code>!</p>
+            <div class="callout">
+                <strong>💡 Consell de Disseny amb Funcions:</strong> Pots crear una funció auxiliar com <code>void imprimir_fila(int espais, int maons);</code> que s'encarregue d'imprimir els espais, els maons i el salt de línia d'una fila. Així el teu <code>main</code> quedarà super net i llegible!
+            </div>
+        </div>
+    </section>
+
+    <hr>
+
+    <div class="section-badge">
+        <span>VERSIÓ 2 · MARIO MORE COMFORTABLE (MÉS CÒMODE)</span>
+    </div>
+
+    <!-- MARIO MORE -->
+    <section id="mario-more">
+        <h2>🟠 Repte 2: Mario More — La Doble Piràmide amb Bretxa Central (<code>mario_more.c</code>)</h2>
+        <p>Cap al principi del <strong>Món 1-1</strong> de <em>Super Mario Bros.</em>, abans d'arribar al final del nivell, Mario es troba amb <strong>dues piràmides adjacents</strong> separades per un fossat (bretxa) pel qual ha de saltar sense caure.</p>
+
+        <p>En aquest segon repte (<code>mario_more.c</code>), recrearàs totes dues piràmides de costat: la primera alineada a la dreta, seguida d'una <strong>bretxa fixa de 2 espais en blanc</strong>, i tot seguit la segona piràmide simètrica alineada a l'esquerra.</p>
+
+        <div class="callout warning">
+            <strong>Especificació del Problema (Mario More):</strong>
+            <ul>
+                <li>Igual que abans, demana a l'usuari l'altura (<code>Height: </code>) amb <code>get_int</code> i accepta únicament enters positius <strong>entre 1 i 8, ambdós inclosos</strong> (tornant a preguntar si l'entrada és invàlida).</li>
+                <li>Per a cada fila, imprimeix la semimiràmide esquerra (amb els seus espais inicials i els seus <code>#</code>), seguida d'<strong>exactament dos espais (<code>"  "</code>)</strong>, i finalment els <code>#</code> de la semipiràmide dreta.</li>
+                <li><strong style="color: var(--danger);">Molt Important:</strong> <strong>NO</strong> s'han d'imprimir espais en blanc a la dreta de la segona piràmide! Després de l'últim <code>#</code> de la dreta ha d'anar directament el salt de línia (<code>\n</code>).</li>
+            </ul>
+        </div>
+
+        <h3>Visualització de la Doble Piràmide segons l'altura</h3>
+
+        <div class="grid-2">
+            <div class="terminal-box"><div class="terminal-header"><span class="terminal-btn btn-close"></span><span class="terminal-btn btn-min"></span><span class="terminal-btn btn-max"></span></div><span class="comment">// Altura = 8</span>
+$ ./mario_more
+Height: <span class="input-user">8</span>
+       <span class="brick">#</span>  <span class="brick">#</span>
+      <span class="brick">##</span>  <span class="brick">##</span>
+     <span class="brick">###</span>  <span class="brick">###</span>
+    <span class="brick">####</span>  <span class="brick">####</span>
+   <span class="brick">#####</span>  <span class="brick">#####</span>
+  <span class="brick">######</span>  <span class="brick">######</span>
+ <span class="brick">#######</span>  <span class="brick">#######</span>
+<span class="brick">########</span>  <span class="brick">########</span></div>
+
+            <div class="terminal-box"><div class="terminal-header"><span class="terminal-btn btn-close"></span><span class="terminal-btn btn-min"></span><span class="terminal-btn btn-max"></span></div><span class="comment">// Altres altures (4, 2 i 1)</span>
+$ ./mario_more
+Height: <span class="input-user">4</span>
+   <span class="brick">#</span>  <span class="brick">#</span>
+  <span class="brick">##</span>  <span class="brick">##</span>
+ <span class="brick">###</span>  <span class="brick">###</span>
+<span class="brick">####</span>  <span class="brick">####</span>
+
+$ ./mario_more
+Height: <span class="input-user">1</span>
+<span class="brick">#</span>  <span class="brick">#</span></div>
+        </div>
+    </section>
+
+    <!-- PISTES PER A MARIO MORE -->
+    <section id="pistes-more">
+        <h2>🧩 Pistes per passar de Mario Less a Mario More</h2>
+        <p>Si ja tens resolt <code>mario_less.c</code>, transformar-lo en <code>mario_more.c</code> és més senzill del que sembla! Analitzem què passa dins de cada fila:</p>
+
+        <div class="grid-2">
+            <div class="card">
+                <h3>Anatomia d'una Fila en Mario More</h3>
+                <p>En <code>mario_less.c</code>, cada fila feia 3 coses:</p>
+                <ol>
+                    <li>Imprimir <code>n - fila - 1</code> espais a l'esquerra.</li>
+                    <li>Imprimir <code>fila + 1</code> coixinets (<code>#</code>) de la piràmide esquerra.</li>
+                    <li>Imprimir el salt de línia <code>\n</code>.</li>
+                </ol>
+                <p>En <code>mario_more.c</code>, <strong>abans d'imprimir el salt de línia <code>\n</code></strong>, només cal afegir dos passos més a cada fila:</p>
+                <ol start="3">
+                    <li>Imprimir la bretxa central fixa de <strong>2 espais</strong>: <code>printf("  ");</code>.</li>
+                    <li>Tornar a imprimir <code>fila + 1</code> coixinets (<code>#</code>) per a la piràmide dreta.</li>
+                    <li>I ara sí, tancar la fila amb <code>printf("\n");</code>!</li>
+                </ol>
+            </div>
+
+            <div class="card">
+                <h3>Visualització amb Punts Guia</h3>
+                <p>Fixa't com l'amplada de la bretxa central sempre és de <strong>2 espais</strong> independentment de la fila o de l'altura total, i que a la dreta del tot no hi ha punts:</p>
+                <div class="terminal-box"><span class="dot-helper">...</span><span class="brick">#</span><span class="dot-helper">..</span><span class="brick">#</span>
+<span class="dot-helper">..</span><span class="brick">##</span><span class="dot-helper">..</span><span class="brick">##</span>
+<span class="dot-helper">.</span><span class="brick">###</span><span class="dot-helper">..</span><span class="brick">###</span>
+<span class="brick">####</span><span class="dot-helper">..</span><span class="brick">####</span></div>
+                <p>Observa que tant el costat esquerre com el dret d'una mateixa fila tenen <strong>exactament el mateix nombre de maons (<code>#</code>)</strong>!</p>
+            </div>
+        </div>
+
+        <div class="callout danger">
+            <strong>⚠️ Error freqüent a evitar en Mario More:</strong><br>
+            No afegeixis espais en blanc després de la piràmide de la dreta. Encara que a la pantalla no es vegen a simple vista, els correctors automàtics comproven caràcter per caràcter i donaran error si troben espais sobrants abans del <code>\n</code>.
+        </div>
+    </section>
+
+    <hr>
+
+    <!-- RESUM COMPARATIU I AUTOAVALUACIÓ -->
+    <section id="resum">
+        <h2>📋 Llista de Control abans d'Entregar</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Comprovació</th>
+                    <th>Mario Less (<code>mario_less.c</code>)</th>
+                    <th>Mario More (<code>mario_more.c</code>)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Validació d'Altura</strong></td>
+                    <td>Rebutja <code>&lt; 1</code> i <code>&gt; 8</code> (ex: <code>-1</code>, <code>0</code>, <code>9</code>) i torna a preguntar.</td>
+                    <td>Rebutja <code>&lt; 1</code> i <code>&gt; 8</code> (ex: <code>-1</code>, <code>0</code>, <code>9</code>) i torna a preguntar.</td>
+                </tr>
+                <tr>
+                    <td><strong>Altura Mínima (<code>1</code>)</strong></td>
+                    <td>Imprimeix un únic <code>#</code> sense espais a l'esquerra.</td>
+                    <td>Imprimeix <code>#  #</code> (sense espais a l'esquerra i amb 2 espais al mig).</td>
+                </tr>
+                <tr>
+                    <td><strong>Altura Màxima (<code>8</code>)</strong></td>
+                    <td>La base té 8 <code>#</code> i el cim té 7 espais + 1 <code>#</code>.</td>
+                    <td>La base té <code>########  ########</code> i el cim té 7 espais + <code>#  #</code>.</td>
+                </tr>
+                <tr>
+                    <td><strong>Espais finals a la dreta</strong></td>
+                    <td>Cap espai després de l'últim <code>#</code> de cada fila.</td>
+                    <td>Cap espai després de l'últim <code>#</code> de la piràmide dreta.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <footer>
+        <p>Departament de Tecnologia i Informàtica · Programació i Tractament de Dades 1 (Adaptació CS50x Harvard: Mario Less &amp; More) · Prof. Vicent.</p>
+    </footer>
+</main>
+
+</body>
+</html>
+

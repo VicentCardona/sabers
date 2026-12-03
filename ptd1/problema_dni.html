@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repte UP3: Validador de DNI (dni.c) · Programació en C</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-body: #0b1120;
+            --bg-card: #151f32;
+            --code-bg: #030712;
+            --border: #1e293b;
+            --text-main: #cbd5e1;
+            --text-muted: #94a3b8;
+            --primary: #38bdf8;
+            --primary-rgb: 56, 189, 248;
+            --accent: #a855f7;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #f43f5e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.65;
+            padding-bottom: 5rem;
+        }
+
+        nav {
+            background-color: rgba(15, 23, 42, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 0.75rem 1.5rem;
+        }
+
+        nav .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        nav .brand {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.1rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1rem;
+            overflow-x: auto;
+            padding-bottom: 2px;
+        }
+
+        nav ul li a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+            white-space: nowrap;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem;
+        }
+
+        header.course-header {
+            margin-bottom: 3rem;
+        }
+
+        .breadcrumbs {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+
+        .breadcrumbs a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .header-icon {
+            font-size: 2.75rem;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        h1 {
+            font-size: 2.35rem;
+            font-weight: 800;
+            line-height: 1.25;
+            color: #ffffff;
+            margin-bottom: 1rem;
+        }
+
+        .subtitle {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 850px;
+            margin-bottom: 1.5rem;
+        }
+
+        .tag-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .tag {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--primary);
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.3rem 0.8rem;
+            border-radius: 9999px;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+
+        .tag.accent {
+            color: var(--accent);
+            border-color: rgba(168, 85, 247, 0.35);
+        }
+
+        .tag.easy {
+            color: var(--success);
+            border-color: rgba(16, 185, 129, 0.3);
+        }
+
+        .tag.hard {
+            color: var(--warning);
+            border-color: rgba(245, 158, 11, 0.3);
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: var(--border);
+            margin: 2.5rem 0;
+        }
+
+        .section-badge {
+            display: inline-block;
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.82rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        section {
+            margin-bottom: 3.5rem;
+            scroll-margin-top: 5rem;
+        }
+
+        h2 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: #f1f5f9;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: #cbd5e1;
+        }
+
+        ul, ol {
+            margin-bottom: 1.25rem;
+            padding-left: 1.5rem;
+            color: #cbd5e1;
+        }
+
+        li {
+            margin-bottom: 0.45rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(var(--primary-rgb), 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* Visualització estructura del DNI com a array de caràcters */
+        .memory-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin: 1.25rem 0;
+            padding: 1.25rem;
+            background-color: var(--code-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mem-cell {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 66px;
+            background-color: var(--bg-card);
+            border: 1px solid rgba(var(--primary-rgb), 0.4);
+            border-radius: 8px;
+            padding: 0.5rem 0.6rem;
+            font-family: 'Fira Code', monospace;
+        }
+
+        .mem-cell.letter-cell {
+            border-color: rgba(245, 158, 11, 0.7);
+            background-color: rgba(245, 158, 11, 0.1);
+        }
+
+        .mem-cell.null-cell {
+            border-color: rgba(244, 63, 94, 0.55);
+            background-color: rgba(244, 63, 94, 0.08);
+        }
+
+        .mem-index {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-bottom: 0.2rem;
+        }
+
+        .mem-val {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .mem-cell.letter-cell .mem-val {
+            color: var(--warning);
+        }
+
+        .mem-cell.null-cell .mem-val {
+            color: var(--danger);
+        }
+
+        .mem-sub {
+            font-size: 0.68rem;
+            color: var(--primary);
+            margin-top: 0.2rem;
+        }
+
+        .mem-cell.letter-cell .mem-sub {
+            color: var(--warning);
+        }
+
+        .mem-cell.null-cell .mem-sub {
+            color: var(--danger);
+        }
+
+        /* Graella de les 23 lletres oficials */
+        .mod23-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+            gap: 0.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .mod23-cell {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.5rem 0.35rem;
+            text-align: center;
+            font-family: 'Fira Code', monospace;
+            transition: border-color 0.15s ease, transform 0.15s ease;
+        }
+
+        .mod23-cell:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .mod23-cell.highlight {
+            border-color: var(--success);
+            background-color: rgba(16, 185, 129, 0.12);
+        }
+
+        .mod23-rem {
+            display: block;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+
+        .mod23-char {
+            display: block;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-top: 0.15rem;
+        }
+
+        .mod23-cell.highlight .mod23-char {
+            color: var(--success);
+        }
+
+        .formula-box {
+            background-color: var(--code-bg);
+            border: 1px solid rgba(var(--primary-rgb), 0.4);
+            border-radius: 10px;
+            padding: 1.15rem 1.5rem;
+            margin: 1.25rem 0;
+            text-align: center;
+            font-family: 'Fira Code', monospace;
+            font-size: 1.1rem;
+            color: #ffffff;
+        }
+
+        .formula-box .formula-sub {
+            display: block;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-top: 0.45rem;
+        }
+
+        .terminal-box {
+            background-color: var(--code-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.25rem;
+            margin: 1.25rem 0;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.88rem;
+            position: relative;
+            white-space: pre;
+            overflow-x: auto;
+            line-height: 1.5;
+        }
+
+        .terminal-header {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 0.85rem;
+        }
+
+        .terminal-btn {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .btn-close { background-color: #ef4444; }
+        .btn-min { background-color: #f59e0b; }
+        .btn-max { background-color: #10b981; }
+
+        pre {
+            background-color: var(--code-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.25rem;
+            margin: 1.25rem 0;
+            overflow-x: auto;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.88rem;
+            color: #e2e8f0;
+            line-height: 1.55;
+        }
+
+        code {
+            font-family: 'Fira Code', monospace;
+            color: var(--primary);
+            background-color: rgba(56, 189, 248, 0.1);
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+            color: inherit;
+        }
+
+        .comment { color: #64748b; font-style: italic; }
+        .keyword { color: #f43f5e; font-weight: 600; }
+        .string { color: #34d399; }
+        .func { color: #38bdf8; }
+        .var { color: #facc15; }
+        .input-user { color: #facc15; font-weight: 600; }
+        .valid-out { color: #10b981; font-weight: 600; }
+        .invalid-out { color: #f43f5e; font-weight: 600; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background-color: var(--bg-card);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        th, td {
+            padding: 0.85rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.92rem;
+        }
+
+        th {
+            background-color: #162032;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .callout {
+            border-left: 4px solid var(--primary);
+            background: rgba(56, 189, 248, 0.08);
+            padding: 1rem 1.25rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1.5rem 0;
+        }
+
+        .callout.warning {
+            border-left-color: var(--warning);
+            background: rgba(245, 158, 11, 0.08);
+        }
+
+        .callout.success {
+            border-left-color: var(--success);
+            background: rgba(16, 185, 129, 0.08);
+        }
+
+        .callout.danger {
+            border-left-color: var(--danger);
+            background: rgba(244, 63, 94, 0.08);
+        }
+
+        .callout strong {
+            color: #fff;
+        }
+
+        details.hint-box {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        details.hint-box summary {
+            padding: 1rem 1.25rem;
+            font-weight: 600;
+            color: var(--primary);
+            cursor: pointer;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: rgba(21, 31, 50, 0.9);
+            transition: background-color 0.2s ease;
+        }
+
+        details.hint-box summary:hover {
+            background-color: #1e293b;
+        }
+
+        details.hint-box .hint-content {
+            padding: 1.25rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .step-badge {
+            display: inline-block;
+            background-color: rgba(56, 189, 248, 0.15);
+            color: var(--primary);
+            font-family: 'Fira Code', monospace;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            margin-bottom: 0.5rem;
+        }
+
+        footer {
+            margin-top: 4rem;
+            border-top: 1px solid var(--border);
+            padding-top: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-container">
+        <a href="../index.html" class="brand">👨‍🏫 Prof. Vicent</a>
+        <ul>
+            <li><a href="teoria_up3_arrays.html">← Apunts UP3</a></li>
+            <li><a href="problema_scrabble.html">Scrabble</a></li>
+            <li><a href="problema_caesar.html">Caesar</a></li>
+            <li><a href="#algorisme">Algorisme Oficial</a></li>
+            <li><a href="#enunciat">Enunciat</a></li>
+            <li><a href="#pistes">Pistes Pas a Pas</a></li>
+            <li><a href="#checklist">Checklist</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main>
+    <header class="course-header">
+        <div class="breadcrumbs">
+            <a href="../index.html">Cursos</a> / <a href="teoria_up3_arrays.html">PTD1 · UP3 (Arrays)</a> /
+            <span>Repte 3 · Validador de DNI</span>
+        </div>
+        <div class="header-icon">🪪</div>
+        <h1>Repte 3 (UP3): Validador de DNI (<code>dni.c</code>)</h1>
+        <p class="subtitle">Aplica tot el que has après a la UP3 (<code>string</code> com a array de <code>char</code>, <code>strlen()</code>, <code>isdigit()</code>, <code>isalpha()</code>, <code>toupper()</code> i l'operador mòdul <code>%</code>) per construir un validador real de Documents Nacionals d'Identitat espanyols.</p>
+        <div class="tag-group">
+            <span class="tag">Programació i Tractament de Dades 1</span>
+            <span class="tag accent">UP3 · Cas Real</span>
+            <span class="tag hard">Strings · Arrays · Mòdul 23</span>
+        </div>
+    </header>
+
+    <hr>
+
+    <!-- INSTRUCCIONS -->
+    <section id="instruccions">
+        <h2>📥 Instruccions de Treball a <code>cs50.dev</code></h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3>1. Creació i Compilació</h3>
+                <ol>
+                    <li>Obre la terminal de <code>cs50.dev</code> i crea el fitxer escrivint <code>code dni.c</code>.</li>
+                    <li>Inclou les llibreries <code>&lt;cs50.h&gt;</code>, <code>&lt;ctype.h&gt;</code>, <code>&lt;stdio.h&gt;</code> i <code>&lt;string.h&gt;</code>.</li>
+                    <li>Compila amb <code>make dni</code> i prova el programa executant <code>./dni</code>.</li>
+                </ol>
+            </div>
+
+            <div class="card">
+                <h3>2. Proves i Lliurament a Classroom</h3>
+                <ol>
+                    <li>Comprova tant DNI autèntics (fins i tot amb la lletra en minúscula o començant per zeros) com casos d'error (longitud errònia, lletres al mig, lletra de control falsa).</li>
+                    <li>Revisa la llegibilitat i sagnia amb <code>style50 dni.c</code>.</li>
+                    <li>Fes <strong>clic dret sobre <code>dni.c</code> &rarr; Download</strong> i puja'l a <strong>Google Classroom</strong>.</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <hr>
+
+    <div class="section-badge">
+        <span>COM FUNCIONA EL DNI REAL? · L'ALGORISME DEL MÒDUL 23</span>
+    </div>
+
+    <!-- ALGORISME OFICIAL -->
+    <section id="algorisme">
+        <h2>🏛️ Estructura i Lletra de Control del DNI Espanyol</h2>
+        <p>La lletra final d'un DNI no és aleatòria: és un <strong>dígit de control</strong> (<em>checksum</em>) dissenyat per detectar errors humans en escriure el número en formularis, bancs o administracions públiques.</p>
+
+        <p>Un DNI espanyol estàndard té sempre exactament <strong>9 caràcters</strong>: <strong>8 dígits numèrics</strong> (índexs <code>0</code> al <code>7</code>) seguits d'<strong>1 lletra majúscula o minúscula</strong> (índex <code>8</code>):</p>
+
+        <div class="memory-strip">
+            <div class="mem-cell"><span class="mem-index">dni[0]</span><span class="mem-val">'1'</span><span class="mem-sub">dígit</span></div>
+            <div class="mem-cell"><span class="mem-index">dni[1]</span><span class="mem-val">'2'</span><span class="mem-sub">dígit</span></div>
+            <div class="mem-cell"><span class="mem-index">dni[2]</span><span class="mem-val">'3'</span><span class="mem-sub">dígit</span></div>
+            <div class="mem-cell"><span class="mem-index">dni[3]</span><span class="mem-val">'4'</span><span class="mem-sub">dígit</span></div>
+            <div class="mem-cell"><span class="mem-index">dni[4]</span><span class="mem-val">'5'</span><span class="mem-sub">dígit</span></div>
+            <div class="mem-cell"><span class="mem-index">dni[5]</span><span class="mem-val">'6'</span><span class="mem-sub">dígit</span></div>
+            <div class="mem-cell"><span class="mem-index">dni[6]</span><span class="mem-val">'7'</span><span class="mem-sub">dígit</span></div>
+            <div class="mem-cell"><span class="mem-index">dni[7]</span><span class="mem-val">'8'</span><span class="mem-sub">dígit</span></div>
+            <div class="mem-cell letter-cell"><span class="mem-index">dni[8]</span><span class="mem-val">'Z'</span><span class="mem-sub">lletra</span></div>
+            <div class="mem-cell null-cell"><span class="mem-index">dni[9]</span><span class="mem-val">'\0'</span><span class="mem-sub">NUL</span></div>
+        </div>
+
+        <div class="formula-box">
+            residu = numero % 23 &nbsp;&rarr;&nbsp; lletra_esperada = LLETRES[residu]
+            <span class="formula-sub">Es divideix el nombre de 8 xifres entre <strong>23</strong> i el <strong>residu</strong> (entre <code>0</code> i <code>22</code>) indica la posició exacta de la lletra a la taula oficial del Ministeri de l'Interior.</span>
+        </div>
+
+        <h3>Taula Oficial de Correspondència (Residu <code>0</code> a <code>22</code>)</h3>
+        <p>Per evitar confusions visuals amb números o altres lletres, l'algorisme oficial <strong>exclou</strong> la <code>I</code> (semblant a l'1), la <code>O</code> (semblant al 0), la <code>U</code> (semblant a la V) i la <code>Ñ</code>. Per exemple, per a <code>12345678</code>, tenim <code>12345678 % 23 = 14</code>, que correspon a la lletra <strong><code>Z</code></strong>:</p>
+
+        <div class="mod23-grid">
+            <div class="mod23-cell"><span class="mod23-rem">0</span><span class="mod23-char">T</span></div>
+            <div class="mod23-cell"><span class="mod23-rem">1</span><span class="mod23-char">R</span></div>
+            <div class="mod23-cell"><span class="mod23-rem">2</span><span class="mod23-char">W</span></div>
+            <div class="mod23-cell"><span class="mod23-rem">3</span><span class="mod23-char">A</span></div>
+            <div class="mod23-cell"><span class="mod23-rem">4</span><span class="mod23-char">G</span></div>
+            <div class="mod23-cell"><span class="mod23-rem">5</span><span class="mod23-char">M</span></div>
+            <div class="mod23-cell"><span class="mod23-rem">6</span><span class="mod23-char">Y</span></div>
+            <div class="mod23-cell"><span class="mod23-rem">7</span><span class="mod23-char">F</span></div>
+            <div class="mod23-cell"><span class="mod23-rem">8</span><span class="mod23-char">P</span></div>
+            <div class="mod23-cell"><span class="mod23-rem">9</span><span class="mod23-char">D</span></div>
+            <div class="mod23-cell"><span class="mod23-rem">10</span><span class="mod23-char">X</span></div>
+            <div class="mod23-cell"><span class="mod23-rem">11</span><span class="mod23-char">B</span></div>
+            <div class="mod23-cell"><span class="mod23-rem">12</span><span class="mod23-char">N</span></div>
+            <div class="mod23-cell"><span class="mod23-rem">13</span><span class="mod23-char">J</span></div>
+            <div class="mod23-cell highlight"><span class="mod23-rem">14</span><span class="mod23-char">Z</span></div>
+            <div class="mod23-cell"><span class="mod23-rem">15</span><span class="mod23-char">S</span></div>
+            <div class="mod23-cell"><span class="mod23-rem">16</span><span class="mod23-char">Q</span></div>
+            <div class="mod23-cell"><span class="mod23-rem">17</span><span class="mod23-char">V</span></div>
+            <div class="mod23-cell"><span class="mod23-rem">18</span><span class="mod23-char">H</span></div>
+            <div class="mod23-cell"><span class="mod23-rem">19</span><span class="mod23-char">L</span></div>
+            <div class="mod23-cell"><span class="mod23-rem">20</span><span class="mod23-char">C</span></div>
+            <div class="mod23-cell"><span class="mod23-rem">21</span><span class="mod23-char">K</span></div>
+            <div class="mod23-cell"><span class="mod23-rem">22</span><span class="mod23-char">E</span></div>
+        </div>
+    </section>
+
+    <hr>
+
+    <div class="section-badge">
+        <span>ESPECIFICACIÓ DEL PROGRAMA</span>
+    </div>
+
+    <!-- ENUNCIAT -->
+    <section id="enunciat">
+        <h2>🎯 Enunciat: Validador de DNI (<code>dni.c</code>)</h2>
+        <p>Escriu un programa en C anomenat <code>dni.c</code> que llija un DNI sencer com a un <strong>únic <code>string</code></strong> (per exemple, <code>"12345678Z"</code>), valide el seu format i comprovi si la lletra de control correspon realment al número.</p>
+
+        <div class="callout success">
+            <strong>Especificacions Obligatòries de <code>dni.c</code>:</strong>
+            <ol>
+                <li>Demana el DNI a l'usuari amb <code>get_string("Introdueix el DNI: ")</code>.</li>
+                <li><strong>Comprovació de longitud:</strong> verifica que la cadena tinga <strong>exactament 9 caràcters</strong> (<code>strlen(dni) == 9</code>).</li>
+                <li><strong>Comprovació de dígits:</strong> verifica que tots els caràcters des de la posició <code>0</code> fins a la <code>7</code> (els 8 primers) siguen dígits numèrics (<code>isdigit</code>).</li>
+                <li><strong>Comprovació de la lletra final:</strong> verifica que el caràcter a la posició <code>8</code> (el novè) siga una lletra (<code>isalpha</code>). El programa ha d'acceptar <strong>tant majúscules com minúscules</strong> (p. ex., <code>12345678Z</code> i <code>12345678z</code> han de ser vàlids).</li>
+                <li><strong>Verificació matemàtica (mòdul 23):</strong> obté el nombre enter de 8 xifres, calcula <code>numero % 23</code> i comprova si la lletra introduïda (convertida a majúscula amb <code>toupper</code>) coincideix amb la de la taula oficial <code>"TRWAGMYFPDXBNJZSQVHLCKE"</code>.</li>
+                <li>Mostra <code>DNI VÀLID</code> si supera totes les comprovacions, o <code>DNI INVÀLID</code> (indicant breument el motiu) si en falla alguna.</li>
+            </ol>
+        </div>
+
+        <h3>Exemples d'Execució Esperada</h3>
+        <div class="grid-2">
+            <div class="terminal-box"><div class="terminal-header"><span class="terminal-btn btn-close"></span><span class="terminal-btn btn-min"></span><span class="terminal-btn btn-max"></span></div><span class="comment">// DNI vàlids (majúscula, minúscula i zeros inicials)</span>
+$ ./dni
+Introdueix el DNI: <span class="input-user">12345678Z</span>
+<span class="valid-out">DNI VÀLID</span>
+
+$ ./dni
+Introdueix el DNI: <span class="input-user">12345678z</span>
+<span class="valid-out">DNI VÀLID</span>
+
+$ ./dni
+Introdueix el DNI: <span class="input-user">00000000T</span>
+<span class="valid-out">DNI VÀLID</span></div>
+
+            <div class="terminal-box"><div class="terminal-header"><span class="terminal-btn btn-close"></span><span class="terminal-btn btn-min"></span><span class="terminal-btn btn-max"></span></div><span class="comment">// DNI invàlids (longitud, format o lletra errònia)</span>
+$ ./dni
+Introdueix el DNI: <span class="input-user">1234567Z</span>
+<span class="invalid-out">DNI INVÀLID (longitud incorrecta)</span>
+
+$ ./dni
+Introdueix el DNI: <span class="input-user">1234A678Z</span>
+<span class="invalid-out">DNI INVÀLID (els 8 primers caràcters han de ser dígits)</span>
+
+$ ./dni
+Introdueix el DNI: <span class="input-user">12345678A</span>
+<span class="invalid-out">DNI INVÀLID (la lletra no correspon al número)</span></div>
+        </div>
+    </section>
+
+    <hr>
+
+    <!-- PISTES PAS A PAS -->
+    <section id="pistes">
+        <h2>🧭 Guia i Pistes Pas a Pas (4 Passos)</h2>
+        <p>Aborda el problema de manera ordenada: primer valida la forma del <code>string</code> i només quan estigues segur que té 8 dígits i 1 lletra, calcula el mòdul 23!</p>
+
+        <!-- PAS 1 -->
+        <div class="card" style="margin-bottom: 1.5rem;">
+            <span class="step-badge">PAS 1 DE 4</span>
+            <h3>1. Comprovar primer la longitud exacta (9 caràcters)</h3>
+            <p>Abans de mirar <code>dni[0]</code>..<code>dni[8]</code>, comprova sempre que <code>strlen(dni) == 9</code>. Per què és tan important fer això <strong>el primer de tot</strong>?</p>
+            <div class="callout danger">
+                <strong>⚠️ Evita accessos fora de límits!</strong><br>
+                Si l'usuari escriu només <code>"123"</code> i el teu programa intenta llegir directament <code>dni[8]</code> sense haver comprovat la longitud abans, estaràs llegint memòria fora de l'array! Si <code>strlen(dni) != 9</code>, imprimeix el missatge d'error i atura el programa (o retorna <code>false</code> des d'una funció).
+            </div>
+        </div>
+
+        <!-- PAS 2 -->
+        <div class="card" style="margin-bottom: 1.5rem;">
+            <span class="step-badge">PAS 2 DE 4</span>
+            <h3>2. Validar els 8 dígits inicials i la lletra final</h3>
+            <p>Un cop garantit que <code>dni</code> té 9 caràcters:</p>
+            <ul>
+                <li>Fes un bucle <code>for (int i = 0; i &lt; 8; i++)</code> que comprove <code>if (!isdigit(dni[i]))</code>. Si algun dels 8 primers caràcters no és un dígit, el DNI és invàlid!</li>
+                <li>Després comprova la novena posició (índex <code>8</code>): <code>if (!isalpha(dni[8]))</code>, el DNI és invàlid!</li>
+            </ul>
+        </div>
+
+        <!-- PAS 3 -->
+        <div class="card" style="margin-bottom: 1.5rem;">
+            <span class="step-badge">PAS 3 DE 4</span>
+            <h3>3. Convertir els 8 primers caràcters en un <code>int numero</code></h3>
+            <p>Tenim els dígits guardats com a <strong>caràcters</strong> dins d'un <code>string</code> (per exemple <code>'4'</code>, <code>'1'</code>, <code>'5'</code>...), però necessitem un <strong>nombre enter</strong> (<code>int</code>) per poder calcular <code>numero % 23</code>. Com construïm el número enter dígit a dígit usant aritmètica ASCII?</p>
+
+            <p>Cada vegada que afegim un dígit nou a la dreta d'un número, multipliquem el que portàvem per <code>10</code> i hi sumem el nou dígit (recordant que <code>dni[i] - '0'</code> transforma el caràcter <code>'5'</code> en el número <code>5</code>!):</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Iteració (exemple curt <code>"415"</code>)</th>
+                        <th>Caràcter <code>dni[i]</code></th>
+                        <th>Dígit numèric (<code>dni[i] - '0'</code>)</th>
+                        <th>Operació <code>numero = numero * 10 + digit</code></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Abans del bucle</td>
+                        <td>—</td>
+                        <td>—</td>
+                        <td><code>numero = 0</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>i = 0</code></td>
+                        <td><code>'4'</code> (ASCII 52)</td>
+                        <td><code>52 - 48 = 4</code></td>
+                        <td><code>0 * 10 + 4 = 4</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>i = 1</code></td>
+                        <td><code>'1'</code> (ASCII 49)</td>
+                        <td><code>49 - 48 = 1</code></td>
+                        <td><code>4 * 10 + 1 = 41</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>i = 2</code></td>
+                        <td><code>'5'</code> (ASCII 53)</td>
+                        <td><code>53 - 48 = 5</code></td>
+                        <td><code>41 * 10 + 5 = 415</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <details class="hint-box">
+                <summary>💡 Pista de codi per obtenir el número de 8 xifres (Desplega)</summary>
+                <div class="hint-content">
+                    <p><strong>Mètode 1 (Manual amb ASCII — molt recomanat!):</strong></p>
+                    <pre><code><span class="keyword">int</span> <span class="var">numero</span> = 0;
+<span class="keyword">for</span> (<span class="keyword">int</span> <span class="var">i</span> = 0; <span class="var">i</span> &lt; 8; <span class="var">i</span>++)
+{
+    <span class="var">numero</span> = <span class="var">numero</span> * 10 + (<span class="var">dni</span>[<span class="var">i</span>] - <span class="string">'0'</span>);
+}</code></pre>
+                    <p><strong>Mètode 2 (Alternatiu amb <code>&lt;stdlib.h&gt;</code>):</strong> Com que ja has comprovat al Pas 2 que els 8 primers caràcters són dígits i el novè és una lletra, també podries fer <code>int numero = atoi(dni);</code>, ja que <code>atoi()</code> llegeix els dígits inicials i s'atura automàticament en trobar la lletra!</p>
+                </div>
+            </details>
+        </div>
+
+        <!-- PAS 4 -->
+        <div class="card">
+            <span class="step-badge">PAS 4 DE 4</span>
+            <h3>4. Consultar la taula de 23 lletres i comparar amb <code>toupper(dni[8])</code></h3>
+            <p>Recorda el gran secret de la UP3: <strong>un <code>string</code> és un array de <code>char</code>!</strong> Això vol dir que podem guardar tota la taula oficial en una sola línia de codi i accedir directament amb l'índex <code>residu</code>:</p>
+
+            <details class="hint-box">
+                <summary>💡 Pista de codi per a la verificació de la lletra (Desplega)</summary>
+                <div class="hint-content">
+                    <pre><code><span class="comment">// Un string de 23 caràcters funciona directament com un array de consulta!</span>
+<span class="keyword">string</span> <span class="var">LLETRES</span> = <span class="string">"TRWAGMYFPDXBNJZSQVHLCKE"</span>;
+
+<span class="keyword">int</span> <span class="var">residu</span> = <span class="var">numero</span> % 23;
+<span class="keyword">char</span> <span class="var">lletra_esperada</span> = <span class="var">LLETRES</span>[<span class="var">residu</span>];
+<span class="keyword">char</span> <span class="var">lletra_usuari</span> = <span class="func">toupper</span>(<span class="var">dni</span>[8]);
+
+<span class="keyword">if</span> (<span class="var">lletra_usuari</span> == <span class="var">lletra_esperada</span>)
+{
+    <span class="func">printf</span>(<span class="string">"DNI VÀLID\n"</span>);
+}
+<span class="keyword">else</span>
+{
+    <span class="func">printf</span>(<span class="string">"DNI INVÀLID (la lletra no correspon al número)\n"</span>);
+}</code></pre>
+                    <p><strong>Consell de Disseny Modular:</strong> Encara quedarà més elegant si separes la lògica en dues funcions auxiliars amb prototip a dalt de <code>main</code>: <code>bool format_valid(string dni);</code> i <code>char calcular_lletra(string dni);</code>!</p>
+                </div>
+            </details>
+        </div>
+    </section>
+
+    <hr>
+
+    <!-- CHECKLIST -->
+    <section id="checklist">
+        <h2>📋 Llista de Control i Casos de Prova</h2>
+        <p>Comprova que el teu programa <code>./dni</code> respon correctament en tots aquests casos abans de lliurar-lo:</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Cas de prova</th>
+                    <th>Entrada</th>
+                    <th>Resultat esperat</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>DNI estàndard vàlid</strong></td>
+                    <td><code>12345678Z</code> (residu 14)</td>
+                    <td><code>DNI VÀLID</code></td>
+                </tr>
+                <tr>
+                    <td><strong>Lletra en minúscula</strong></td>
+                    <td><code>41526374n</code> (residu 12 &rarr; <code>N</code>)</td>
+                    <td><code>DNI VÀLID</code></td>
+                </tr>
+                <tr>
+                    <td><strong>Zeros a l'esquerra</strong></td>
+                    <td><code>01234567L</code> (residu 19) i <code>00000000T</code> (residu 0)</td>
+                    <td><code>DNI VÀLID</code></td>
+                </tr>
+                <tr>
+                    <td><strong>Lletra de control falsa</strong></td>
+                    <td><code>87654321A</code> (la real seria <code>X</code>, residu 10)</td>
+                    <td><code>DNI INVÀLID</code></td>
+                </tr>
+                <tr>
+                    <td><strong>Longitud incorrecta</strong></td>
+                    <td><code>1234Z</code> (curt) o <code>123456789Z</code> (llarg)</td>
+                    <td><code>DNI INVÀLID</code> (sense error de memòria)</td>
+                </tr>
+                <tr>
+                    <td><strong>Caràcters fora de lloc</strong></td>
+                    <td><code>1234A678Z</code> o <code>123456789</code></td>
+                    <td><code>DNI INVÀLID</code></td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <footer>
+        <p>Departament de Tecnologia i Informàtica · Programació i Tractament de Dades 1 (UP3 · Validador de DNI en C) · Prof. Vicent.</p>
+    </footer>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repte UP3: Scrabble (scrabble.c) · Programació en C</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-body: #0b1120;
+            --bg-card: #151f32;
+            --code-bg: #030712;
+            --border: #1e293b;
+            --text-main: #cbd5e1;
+            --text-muted: #94a3b8;
+            --primary: #38bdf8;
+            --primary-rgb: 56, 189, 248;
+            --accent: #a855f7;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #f43f5e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.65;
+            padding-bottom: 5rem;
+        }
+
+        nav {
+            background-color: rgba(15, 23, 42, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 0.75rem 1.5rem;
+        }
+
+        nav .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        nav .brand {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.1rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1rem;
+            overflow-x: auto;
+            padding-bottom: 2px;
+        }
+
+        nav ul li a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+            white-space: nowrap;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem;
+        }
+
+        header.course-header {
+            margin-bottom: 3rem;
+        }
+
+        .breadcrumbs {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+
+        .breadcrumbs a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .header-icon {
+            font-size: 2.75rem;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        h1 {
+            font-size: 2.35rem;
+            font-weight: 800;
+            line-height: 1.25;
+            color: #ffffff;
+            margin-bottom: 1rem;
+        }
+
+        .subtitle {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 850px;
+            margin-bottom: 1.5rem;
+        }
+
+        .tag-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .tag {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--primary);
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.3rem 0.8rem;
+            border-radius: 9999px;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+
+        .tag.easy {
+            color: var(--success);
+            border-color: rgba(16, 185, 129, 0.3);
+        }
+
+        .tag.accent {
+            color: var(--accent);
+            border-color: rgba(168, 85, 247, 0.35);
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: var(--border);
+            margin: 2.5rem 0;
+        }
+
+        .section-badge {
+            display: inline-block;
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.82rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        section {
+            margin-bottom: 3.5rem;
+            scroll-margin-top: 5rem;
+        }
+
+        h2 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: #f1f5f9;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: #cbd5e1;
+        }
+
+        ul, ol {
+            margin-bottom: 1.25rem;
+            padding-left: 1.5rem;
+            color: #cbd5e1;
+        }
+
+        li {
+            margin-bottom: 0.45rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.25rem;
+            margin: 1.5rem 0;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(var(--primary-rgb), 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* Fitxes visuals de Scrabble */
+        .tile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+            gap: 0.6rem;
+            margin: 1.5rem 0;
+        }
+
+        .scrabble-tile {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            border-radius: 10px;
+            padding: 0.65rem 0.5rem 0.5rem;
+            text-align: center;
+            position: relative;
+            font-family: 'Fira Code', monospace;
+            transition: transform 0.15s ease, border-color 0.15s ease;
+        }
+
+        .scrabble-tile:hover {
+            transform: translateY(-2px);
+            border-color: var(--warning);
+        }
+
+        .scrabble-tile .tile-letter {
+            display: block;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.1;
+        }
+
+        .scrabble-tile .tile-pts {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--warning);
+            margin-top: 0.25rem;
+        }
+
+        .scrabble-tile .tile-idx {
+            display: block;
+            font-size: 0.66rem;
+            color: var(--text-muted);
+            margin-top: 0.1rem;
+        }
+
+        .terminal-box {
+            background-color: var(--code-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.25rem;
+            margin: 1.25rem 0;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.88rem;
+            position: relative;
+            white-space: pre;
+            overflow-x: auto;
+            line-height: 1.5;
+        }
+
+        .terminal-header {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 0.85rem;
+        }
+
+        .terminal-btn {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .btn-close { background-color: #ef4444; }
+        .btn-min { background-color: #f59e0b; }
+        .btn-max { background-color: #10b981; }
+
+        pre {
+            background-color: var(--code-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.25rem;
+            margin: 1.25rem 0;
+            overflow-x: auto;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.88rem;
+            color: #e2e8f0;
+            line-height: 1.55;
+        }
+
+        code {
+            font-family: 'Fira Code', monospace;
+            color: var(--primary);
+            background-color: rgba(56, 189, 248, 0.1);
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+            color: inherit;
+        }
+
+        .comment { color: #64748b; font-style: italic; }
+        .keyword { color: #f43f5e; font-weight: 600; }
+        .string { color: #34d399; }
+        .func { color: #38bdf8; }
+        .var { color: #facc15; }
+        .input-user { color: #facc15; font-weight: 600; }
+        .winner { color: #10b981; font-weight: 600; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background-color: var(--bg-card);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        th, td {
+            padding: 0.85rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.92rem;
+        }
+
+        th {
+            background-color: #162032;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .callout {
+            border-left: 4px solid var(--primary);
+            background: rgba(56, 189, 248, 0.08);
+            padding: 1rem 1.25rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1.5rem 0;
+        }
+
+        .callout.warning {
+            border-left-color: var(--warning);
+            background: rgba(245, 158, 11, 0.08);
+        }
+
+        .callout.success {
+            border-left-color: var(--success);
+            background: rgba(16, 185, 129, 0.08);
+        }
+
+        .callout.danger {
+            border-left-color: var(--danger);
+            background: rgba(244, 63, 94, 0.08);
+        }
+
+        .callout strong {
+            color: #fff;
+        }
+
+        details.hint-box {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        details.hint-box summary {
+            padding: 1rem 1.25rem;
+            font-weight: 600;
+            color: var(--primary);
+            cursor: pointer;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: rgba(21, 31, 50, 0.9);
+            transition: background-color 0.2s ease;
+        }
+
+        details.hint-box summary:hover {
+            background-color: #1e293b;
+        }
+
+        details.hint-box .hint-content {
+            padding: 1.25rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .step-badge {
+            display: inline-block;
+            background-color: rgba(56, 189, 248, 0.15);
+            color: var(--primary);
+            font-family: 'Fira Code', monospace;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            margin-bottom: 0.5rem;
+        }
+
+        footer {
+            margin-top: 4rem;
+            border-top: 1px solid var(--border);
+            padding-top: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-container">
+        <a href="../index.html" class="brand">👨‍🏫 Prof. Vicent</a>
+        <ul>
+            <li><a href="teoria_up3_arrays.html">← Apunts UP3</a></li>
+            <li><a href="#instruccions">Com Entregar</a></li>
+            <li><a href="#enunciat">Enunciat</a></li>
+            <li><a href="#puntuacions">Taula de Punts</a></li>
+            <li><a href="#pistes">Pistes Pas a Pas</a></li>
+            <li><a href="problema_caesar.html">Següent: Caesar &rarr;</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main>
+    <header class="course-header">
+        <div class="breadcrumbs">
+            <a href="../index.html">Cursos</a> / <a href="teoria_up3_arrays.html">PTD1 · UP3 (Arrays)</a> /
+            <span>Repte 1 · Scrabble</span>
+        </div>
+        <div class="header-icon">🎲</div>
+        <h1>Repte 1 (UP3): Scrabble (<code>scrabble.c</code>)</h1>
+        <p class="subtitle">Adaptació en català del problema <strong>Scrabble</strong> de <em>Harvard CS50x (Problem Set 2)</em>. Posa en pràctica els arrays d'enters, el recorregut de <code>string</code>, les funcions de <code>&lt;ctype.h&gt;</code> i l'aritmètica ASCII per determinar quin jugador forma la paraula amb més punts.</p>
+        <div class="tag-group">
+            <span class="tag">Programació i Tractament de Dades 1</span>
+            <span class="tag accent">UP3 · Arrays i Strings</span>
+            <span class="tag easy">Nivell 1 · Guiat</span>
+        </div>
+    </header>
+
+    <hr>
+
+    <!-- INSTRUCCIONS -->
+    <section id="instruccions">
+        <h2>📥 Instruccions de Treball a <code>cs50.dev</code></h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3>1. Creació i Compilació</h3>
+                <ol>
+                    <li>Obre la terminal de <code>cs50.dev</code> i crea el fitxer escrivint <code>code scrabble.c</code>.</li>
+                    <li>Inclou les llibreries <code>&lt;cs50.h&gt;</code>, <code>&lt;ctype.h&gt;</code>, <code>&lt;stdio.h&gt;</code> i <code>&lt;string.h&gt;</code>.</li>
+                    <li>Compila amb <code>make scrabble</code> i prova'l executant <code>./scrabble</code>.</li>
+                </ol>
+            </div>
+
+            <div class="card">
+                <h3>2. Revisió i Lliurament a Classroom</h3>
+                <ol>
+                    <li>Comprova majúscules, minúscules, empats i paraules amb signes de puntuació (<code>!</code>, <code>?</code>, <code>,</code>).</li>
+                    <li>Revisa l'estil del codi amb <code>style50 scrabble.c</code>.</li>
+                    <li>Fes <strong>clic dret sobre <code>scrabble.c</code> &rarr; Download</strong> i lliura el fitxer <code>.c</code> a <strong>Google Classroom</strong>.</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <hr>
+
+    <div class="section-badge">
+        <span>DESCRIPCIÓ DEL PROBLEMA</span>
+    </div>
+
+    <!-- ENUNCIAT -->
+    <section id="enunciat">
+        <h2>🎯 Enunciat: Qui guanya la partida d'Scrabble?</h2>
+        <p>En el clàssic joc de taula <em>Scrabble</em>, els jugadors creen paraules per sumar punts, i el valor total de cada paraula és la suma dels punts assignats a cadascuna de les seves lletres.</p>
+
+        <p>En el fitxer <code>scrabble.c</code>, has d'escriure un programa en C que demane una paraula a dos jugadors, calcule la puntuació de cadascuna i anuncie qui ha guanyat (o si hi ha hagut un empat).</p>
+
+        <div class="callout success">
+            <strong>Especificacions Obligatòries de <code>scrabble.c</code>:</strong>
+            <ul>
+                <li>Demana dues paraules utilitzant <code>get_string</code> amb els missatges exactes: <code>Jugador 1: </code> i <code>Jugador 2: </code>.</li>
+                <li>Crea i utilitza una funció pròpia anomenada <code>int calcular_puntuacio(string paraula);</code> que reba un <code>string</code> i retorne la seva puntuació total com a <code>int</code>.</li>
+                <li><strong>Majúscules i minúscules valen exactament el mateix:</strong> tant <code>'A'</code> com <code>'a'</code> sumen <code>1</code> punt; tant <code>'Z'</code> com <code>'z'</code> sumen <code>10</code> punts.</li>
+                <li><strong>Caràcters no alfabètics:</strong> signes de puntuació (<code>!</code>, <code>?</code>, <code>.</code>), espais o números han de sumar <strong>0 punts</strong> (i mai no poden fer fallar el programa!).</li>
+                <li>Mostra exactament un d'aquests tres resultats finals:
+                    <ul>
+                        <li><code>Guanya el Jugador 1!</code> si el Jugador 1 té més punts.</li>
+                        <li><code>Guanya el Jugador 2!</code> si el Jugador 2 té més punts.</li>
+                        <li><code>Empat!</code> si tots dos jugadors tenen la mateixa puntuació.</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <div class="callout warning">
+            <strong>Nota sobre accents (ASCII estàndard):</strong> Com que treballem amb el joc de caràcters ASCII bàsic en C (<code>A-Z</code> i <code>a-z</code>), introdueix les paraules de prova <strong>sense accents ni <code>ç</code></strong> (per exemple, <code>Informatica</code> o <code>Quimica</code>).
+        </div>
+    </section>
+
+    <!-- TAULA DE PUNTS -->
+    <section id="puntuacions">
+        <h2>🔠 Valor de Cada Lletra (Taula CS50)</h2>
+        <p>Cada lletra de l'alfabet (de la <code>A</code> a la <code>Z</code>) correspon a una posició (índex <code>0</code> a <code>25</code>) dins d'un array de 26 enters:</p>
+
+        <div class="tile-grid">
+            <div class="scrabble-tile"><span class="tile-letter">A</span><span class="tile-pts">1 pt</span><span class="tile-idx">[0]</span></div>
+            <div class="scrabble-tile"><span class="tile-letter">B</span><span class="tile-pts">3 pts</span><span class="tile-idx">[1]</span></div>
+            <div class="scrabble-tile"><span class="tile-letter">C</span><span class="tile-pts">3 pts</span><span class="tile-idx">[2]</span></div>
+            <div class="scrabble-tile"><span class="tile-letter">D</span><span class="tile-pts">2 pts</span><span class="tile-idx">[3]</span></div>
+            <div class="scrabble-tile"><span class="tile-letter">E</span><span class="tile-pts">1 pt</span><span class="tile-idx">[4]</span></div>
+            <div class="scrabble-tile"><span class="tile-letter">F</span><span class="tile-pts">4 pts</span><span class="tile-idx">[5]</span></div>
+            <div class="scrabble-tile"><span class="tile-letter">G</span><span class="tile-pts">2 pts</span><span class="tile-idx">[6]</span></div>
+            <div class="scrabble-tile"><span class="tile-letter">H</span><span class="tile-pts">4 pts</span><span class="tile-idx">[7]</span></div>
+            <div class="scrabble-tile"><span class="tile-letter">I</span><span class="tile-pts">1 pt</span><span class="tile-idx">[8]</span></div>
+            <div class="scrabble-tile"><span class="tile-letter">J</span><span class="tile-pts">8 pts</span><span class="tile-idx">[9]</span></div>
+            <div class="scrabble-tile"><span class="tile-letter">K</span><span class="tile-pts">5 pts</span><span class="tile-idx">[10]</span></div>
+            <div class="scrabble-tile"><span class="tile-letter">L</span><span class="tile-pts">1 pt</span><span class="tile-idx">[11]</span></div>
+            <div class="scrabble-tile"><span class="tile-letter">M</span><span class="tile-pts">3 pts</span><span class="tile-idx">[12]</span></div>
+            <div class="scrabble-tile"><span class="tile-letter">N</span><span class="tile-pts">1 pt</span><span class="tile-idx">[13]</span></div>
+            <div class="scrabble-tile"><span class="tile-letter">O</span><span class="tile-pts">1 pt</span><span class="tile-idx">[14]</span></div>
+            <div class="scrabble-tile"><span class="tile-letter">P</span><span class="tile-pts">3 pts</span><span class="tile-idx">[15]</span></div>
+            <div class="scrabble-tile"><span class="tile-letter">Q</span><span class="tile-pts">10 pts</span><span class="tile-idx">[16]</span></div>
+            <div class="scrabble-tile"><span class="tile-letter">R</span><span class="tile-pts">1 pt</span><span class="tile-idx">[17]</span></div>
+            <div class="scrabble-tile"><span class="tile-letter">S</span><span class="tile-pts">1 pt</span><span class="tile-idx">[18]</span></div>
+            <div class="scrabble-tile"><span class="tile-letter">T</span><span class="tile-pts">1 pt</span><span class="tile-idx">[19]</span></div>
+            <div class="scrabble-tile"><span class="tile-letter">U</span><span class="tile-pts">1 pt</span><span class="tile-idx">[20]</span></div>
+            <div class="scrabble-tile"><span class="tile-letter">V</span><span class="tile-pts">4 pts</span><span class="tile-idx">[21]</span></div>
+            <div class="scrabble-tile"><span class="tile-letter">W</span><span class="tile-pts">4 pts</span><span class="tile-idx">[22]</span></div>
+            <div class="scrabble-tile"><span class="tile-letter">X</span><span class="tile-pts">8 pts</span><span class="tile-idx">[23]</span></div>
+            <div class="scrabble-tile"><span class="tile-letter">Y</span><span class="tile-pts">4 pts</span><span class="tile-idx">[24]</span></div>
+            <div class="scrabble-tile"><span class="tile-letter">Z</span><span class="tile-pts">10 pts</span><span class="tile-idx">[25]</span></div>
+        </div>
+
+        <h3>Exemples d'Execució Esperada</h3>
+        <div class="grid-3">
+            <div class="terminal-box"><div class="terminal-header"><span class="terminal-btn btn-close"></span><span class="terminal-btn btn-min"></span><span class="terminal-btn btn-max"></span></div><span class="comment">// 18 punts vs 19 punts</span>
+$ ./scrabble
+Jugador 1: <span class="input-user">Informatica</span>
+Jugador 2: <span class="input-user">Xarxa</span>
+<span class="winner">Guanya el Jugador 2!</span></div>
+
+            <div class="terminal-box"><div class="terminal-header"><span class="terminal-btn btn-close"></span><span class="terminal-btn btn-min"></span><span class="terminal-btn btn-max"></span></div><span class="comment">// Signes de puntuació = 0 pts</span>
+$ ./scrabble
+Jugador 1: <span class="input-user">Hola!</span>
+Jugador 2: <span class="input-user">HOLA?</span>
+<span class="winner">Empat!</span></div>
+
+            <div class="terminal-box"><div class="terminal-header"><span class="terminal-btn btn-close"></span><span class="terminal-btn btn-min"></span><span class="terminal-btn btn-max"></span></div><span class="comment">// 20 punts vs 7 punts</span>
+$ ./scrabble
+Jugador 1: <span class="input-user">Quimica</span>
+Jugador 2: <span class="input-user">Codi</span>
+<span class="winner">Guanya el Jugador 1!</span></div>
+        </div>
+    </section>
+
+    <hr>
+
+    <!-- PISTES PAS A PAS -->
+    <section id="pistes">
+        <h2>🧭 Guia i Pistes Pas a Pas (Estil CS50)</h2>
+        <p>Divideix el problema en aquests <strong>4 passos</strong> per resoldre'l de manera neta i sense 26 <code>if / else if</code> gegants!</p>
+
+        <!-- PAS 1 -->
+        <div class="card" style="margin-bottom: 1.5rem;">
+            <span class="step-badge">PAS 1 DE 4</span>
+            <h3>1. Emmagatzema les puntuacions en un array constant</h3>
+            <p>En lloc d'escriure 26 condicionals (<code>if (c == 'A') ... else if (c == 'B') ...</code>), guarda les 26 puntuacions en un <strong>array d'enters</strong> situat a dalt del fitxer (com a variable global o dins de la funció de càlcul):</p>
+            <pre><code><span class="comment">// Puntuació de cada lletra de la A (índex 0) a la Z (índex 25)</span>
+<span class="keyword">int</span> <span class="var">PUNTS</span>[] = {1, 3, 3, 2, 1, 4, 2, 4, 1, 8, 5, 1, 3, 1, 1, 3, 10, 1, 1, 1, 1, 4, 4, 8, 4, 10};</code></pre>
+        </div>
+
+        <!-- PAS 2 -->
+        <div class="card" style="margin-bottom: 1.5rem;">
+            <span class="step-badge">PAS 2 DE 4</span>
+            <h3>2. Estructura <code>main</code> i el prototip de <code>calcular_puntuacio</code></h3>
+            <p>Dins de <code>main</code>, demana les dues paraules, crida la funció <code>calcular_puntuacio</code> per a cadascuna i desa els resultats en dues variables <code>int</code>.</p>
+
+            <details class="hint-box">
+                <summary>💡 Plantilla d'estructura recomanada per a <code>scrabble.c</code> (Desplega)</summary>
+                <div class="hint-content">
+                    <pre><code><span class="keyword">#include</span> <span class="string">&lt;cs50.h&gt;</span>
+<span class="keyword">#include</span> <span class="string">&lt;ctype.h&gt;</span>
+<span class="keyword">#include</span> <span class="string">&lt;stdio.h&gt;</span>
+<span class="keyword">#include</span> <span class="string">&lt;string.h&gt;</span>
+
+<span class="keyword">int</span> <span class="var">PUNTS</span>[] = {1, 3, 3, 2, 1, 4, 2, 4, 1, 8, 5, 1, 3, 1, 1, 3, 10, 1, 1, 1, 1, 4, 4, 8, 4, 10};
+
+<span class="comment">// Prototip de la funció</span>
+<span class="keyword">int</span> <span class="func">calcular_puntuacio</span>(<span class="keyword">string</span> <span class="var">paraula</span>);
+
+<span class="keyword">int</span> <span class="func">main</span>(<span class="keyword">void</span>)
+{
+    <span class="comment">// 1. Demanar les dues paraules als jugadors</span>
+    <span class="keyword">string</span> <span class="var">paraula1</span> = <span class="func">get_string</span>(<span class="string">"Jugador 1: "</span>);
+    <span class="keyword">string</span> <span class="var">paraula2</span> = <span class="func">get_string</span>(<span class="string">"Jugador 2: "</span>);
+
+    <span class="comment">// 2. Calcular la puntuació de cada paraula</span>
+    <span class="keyword">int</span> <span class="var">punts1</span> = <span class="func">calcular_puntuacio</span>(<span class="var">paraula1</span>);
+    <span class="keyword">int</span> <span class="var">punts2</span> = <span class="func">calcular_puntuacio</span>(<span class="var">paraula2</span>);
+
+    <span class="comment">// 3. TODO: Comparar punts1 i punts2 i imprimir el guanyador</span>
+}
+
+<span class="keyword">int</span> <span class="func">calcular_puntuacio</span>(<span class="keyword">string</span> <span class="var">paraula</span>)
+{
+    <span class="comment">// TODO: Recórrer la paraula i acumular els punts</span>
+}</code></pre>
+                </div>
+            </details>
+        </div>
+
+        <!-- PAS 3 -->
+        <div class="card" style="margin-bottom: 1.5rem;">
+            <span class="step-badge">PAS 3 DE 4</span>
+            <h3>3. El truc ASCII: transformar cada lletra en el seu índex <code>0..25</code></h3>
+            <p>Com podem saber quina posició de l'array <code>PUNTS[]</code> correspon a una lletra qualsevol <code>paraula[i]</code>?</p>
+            <p>Recorda els codis ASCII que hem vist als <a href="teoria_up3_arrays.html#ascii-ctype" style="color: var(--primary);">apunts de la UP3</a>: les majúscules van del <code>65</code> (<code>'A'</code>) al <code>90</code> (<code>'Z'</code>), i les minúscules del <code>97</code> (<code>'a'</code>) al <code>122</code> (<code>'z'</code>). Si restem <code>'A'</code> a una majúscula (o <code>'a'</code> a una minúscula), obtenim exactament el seu índex entre <code>0</code> i <code>25</code>!</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Caràcter <code>paraula[i]</code></th>
+                        <th>Operació ASCII</th>
+                        <th>Índex resultant</th>
+                        <th>Valor consultat a <code>PUNTS[]</code></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>'A'</code> (ASCII 65)</td>
+                        <td><code>'A' - 'A'</code> (65 - 65)</td>
+                        <td><code>0</code></td>
+                        <td><code>PUNTS[0]</code> &rarr; <strong>1</strong></td>
+                    </tr>
+                    <tr>
+                        <td><code>'c'</code> (ASCII 99)</td>
+                        <td><code>'c' - 'a'</code> (99 - 97)</td>
+                        <td><code>2</code></td>
+                        <td><code>PUNTS[2]</code> &rarr; <strong>3</strong></td>
+                    </tr>
+                    <tr>
+                        <td><code>'Z'</code> (ASCII 90)</td>
+                        <td><code>'Z' - 'A'</code> (90 - 65)</td>
+                        <td><code>25</code></td>
+                        <td><code>PUNTS[25]</code> &rarr; <strong>10</strong></td>
+                    </tr>
+                    <tr>
+                        <td><code>'!'</code> (ASCII 33)</td>
+                        <td>No és lletra! (<code>!isalpha</code>)</td>
+                        <td><em>S'ignora</em></td>
+                        <td><strong>0 punts</strong> (evitem accedir fora de l'array!)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <details class="hint-box">
+                <summary>💡 Pista de codi per a l'interior de <code>calcular_puntuacio</code> (Desplega)</summary>
+                <div class="hint-content">
+                    <p>Inicialitza <code>int suma = 0;</code>, recorre tots els caràcters amb un <code>for</code> i utilitza <code>isupper()</code> i <code>islower()</code> de <code>&lt;ctype.h&gt;</code> (o bé <code>isalpha()</code> combinat amb <code>toupper()</code>):</p>
+                    <pre><code><span class="keyword">int</span> <span class="var">suma</span> = 0;
+
+<span class="keyword">for</span> (<span class="keyword">int</span> <span class="var">i</span> = 0, <span class="var">n</span> = <span class="func">strlen</span>(<span class="var">paraula</span>); <span class="var">i</span> &lt; <span class="var">n</span>; <span class="var">i</span>++)
+{
+    <span class="keyword">if</span> (<span class="func">isupper</span>(<span class="var">paraula</span>[<span class="var">i</span>]))
+    {
+        <span class="var">suma</span> += <span class="var">PUNTS</span>[<span class="var">paraula</span>[<span class="var">i</span>] - <span class="string">'A'</span>];
+    }
+    <span class="keyword">else if</span> (<span class="func">islower</span>(<span class="var">paraula</span>[<span class="var">i</span>]))
+    {
+        <span class="var">suma</span> += <span class="var">PUNTS</span>[<span class="var">paraula</span>[<span class="var">i</span>] - <span class="string">'a'</span>];
+    }
+}
+<span class="keyword">return</span> <span class="var">suma</span>;</code></pre>
+                    <p><em>Alternativa encara més curta:</em> <code>if (isalpha(paraula[i])) { suma += PUNTS[toupper(paraula[i]) - 'A']; }</code></p>
+                </div>
+            </details>
+        </div>
+
+        <!-- PAS 4 -->
+        <div class="card">
+            <span class="step-badge">PAS 4 DE 4</span>
+            <h3>4. Comparar puntuacions i anunciar el resultat</h3>
+            <p>De tornada a <code>main</code>, només et queda fer un condicional <code>if / else if / else</code> comparant <code>punts1</code> i <code>punts2</code> per imprimir <code>Guanya el Jugador 1!\n</code>, <code>Guanya el Jugador 2!\n</code> o <code>Empat!\n</code>.</p>
+        </div>
+    </section>
+
+    <hr>
+
+    <!-- CHECKLIST -->
+    <section id="checklist">
+        <h2>📋 Llista de Control abans d'Entregar</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Prova</th>
+                    <th>Entrades suggerides</th>
+                    <th>Sortida esperada</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Victòria Jugador 1</strong></td>
+                    <td><code>Quimica</code> vs <code>Codi</code></td>
+                    <td><code>Guanya el Jugador 1!</code></td>
+                </tr>
+                <tr>
+                    <td><strong>Victòria Jugador 2</strong></td>
+                    <td><code>Informatica</code> vs <code>Xarxa</code></td>
+                    <td><code>Guanya el Jugador 2!</code></td>
+                </tr>
+                <tr>
+                    <td><strong>Majúscules, minúscules i signes</strong></td>
+                    <td><code>Hola!</code> vs <code>HOLA?</code></td>
+                    <td><code>Empat!</code></td>
+                </tr>
+                <tr>
+                    <td><strong>Només símbols / números</strong></td>
+                    <td><code>1234!</code> vs <code>???</code></td>
+                    <td><code>Empat!</code> (tots dos valen 0 punts, sense error de memòria)</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <footer>
+        <p>Departament de Tecnologia i Informàtica · Programació i Tractament de Dades 1 (UP3 · Adaptació CS50x: Scrabble) · Prof. Vicent.</p>
+    </footer>
+</main>
+
+</body>
+</html>

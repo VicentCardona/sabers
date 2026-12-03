@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solucionari Docent · UP3 Repte 3: Validador de DNI (dni.c)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-body: #0b1120;
+            --bg-card: #151f32;
+            --code-bg: #030712;
+            --border: #1e293b;
+            --text-main: #cbd5e1;
+            --text-muted: #94a3b8;
+            --primary: #38bdf8;
+            --primary-rgb: 56, 189, 248;
+            --accent: #a855f7;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #f43f5e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.65;
+            padding-bottom: 5rem;
+        }
+
+        nav {
+            background-color: rgba(15, 23, 42, 0.94);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 0.75rem 1.5rem;
+        }
+
+        nav .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        nav .brand {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.05rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .teacher-pill {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            background: rgba(244, 63, 94, 0.16);
+            color: var(--danger);
+            border: 1px solid rgba(244, 63, 94, 0.4);
+            padding: 0.18rem 0.55rem;
+            border-radius: 9999px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 0.9rem;
+            overflow-x: auto;
+            align-items: center;
+        }
+
+        nav ul li a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.86rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+            white-space: nowrap;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+
+        .btn-action {
+            background-color: rgba(56, 189, 248, 0.12);
+            color: var(--primary);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            border-radius: 8px;
+            padding: 0.4rem 0.8rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+            white-space: nowrap;
+        }
+
+        .btn-action:hover {
+            background-color: rgba(56, 189, 248, 0.22);
+            transform: translateY(-1px);
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem;
+        }
+
+        header.course-header {
+            margin-bottom: 2.5rem;
+        }
+
+        .breadcrumbs {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+
+        .breadcrumbs a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .header-icon {
+            font-size: 2.6rem;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        h1 {
+            font-size: 2.25rem;
+            font-weight: 800;
+            line-height: 1.25;
+            color: #ffffff;
+            margin-bottom: 0.85rem;
+        }
+
+        .subtitle {
+            font-size: 1.08rem;
+            color: var(--text-muted);
+            max-width: 860px;
+            margin-bottom: 1.4rem;
+        }
+
+        .tag-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .tag {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--primary);
+            font-size: 0.76rem;
+            font-weight: 600;
+            padding: 0.3rem 0.8rem;
+            border-radius: 9999px;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+
+        .tag.danger { color: var(--danger); border-color: rgba(244, 63, 94, 0.4); }
+        .tag.warning { color: var(--warning); border-color: rgba(245, 158, 11, 0.35); }
+        .tag.success { color: var(--success); border-color: rgba(16, 185, 129, 0.35); }
+        .tag.accent { color: var(--accent); border-color: rgba(168, 85, 247, 0.35); }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: var(--border);
+            margin: 2.5rem 0;
+        }
+
+        .section-badge {
+            display: inline-block;
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.82rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 0.9rem;
+        }
+
+        section {
+            margin-bottom: 3.25rem;
+            scroll-margin-top: 5rem;
+        }
+
+        h2 {
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 1.15rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.65rem;
+            color: #f1f5f9;
+        }
+
+        p {
+            margin-bottom: 0.95rem;
+            color: #cbd5e1;
+        }
+
+        ul, ol {
+            margin-bottom: 1.15rem;
+            padding-left: 1.5rem;
+            color: #cbd5e1;
+        }
+
+        li {
+            margin-bottom: 0.4rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.25rem;
+            margin: 1.25rem 0;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.4rem;
+        }
+
+        .level-banner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 1rem 1.35rem;
+            border-radius: 12px 12px 0 0;
+            border: 1px solid var(--border);
+            border-bottom: none;
+            background: rgba(21, 31, 50, 0.95);
+        }
+
+        .level-banner.l1 { border-left: 5px solid var(--warning); }
+        .level-banner.l2 { border-left: 5px solid var(--primary); }
+        .level-banner.l3 { border-left: 5px solid var(--success); }
+
+        .level-score {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 0.28rem 0.75rem;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.06);
+            color: #ffffff;
+        }
+
+        .code-wrapper {
+            position: relative;
+            margin: 0 0 1.25rem;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+            background: rgba(21, 31, 50, 0.9);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.3rem 0.65rem;
+            font-size: 0.76rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .copy-btn:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        pre {
+            background-color: var(--code-bg);
+            border: 1px solid var(--border);
+            border-radius: 0 0 12px 12px;
+            padding: 1.35rem;
+            overflow-x: auto;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.86rem;
+            color: #e2e8f0;
+            line-height: 1.55;
+        }
+
+        code {
+            font-family: 'Fira Code', monospace;
+            color: var(--primary);
+            background-color: rgba(56, 189, 248, 0.1);
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+            color: inherit;
+        }
+
+        .comment { color: #64748b; font-style: italic; }
+        .keyword { color: #f43f5e; font-weight: 600; }
+        .string { color: #34d399; }
+        .func { color: #38bdf8; }
+        .var { color: #facc15; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.25rem 0;
+            background-color: var(--bg-card);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        th, td {
+            padding: 0.8rem 0.95rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.9rem;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #162032;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .callout {
+            border-left: 4px solid var(--primary);
+            background: rgba(56, 189, 248, 0.08);
+            padding: 1rem 1.25rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1.25rem 0;
+        }
+
+        .callout.warning { border-left-color: var(--warning); background: rgba(245, 158, 11, 0.08); }
+        .callout.success { border-left-color: var(--success); background: rgba(16, 185, 129, 0.08); }
+        .callout strong { color: #fff; }
+
+        .docent-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+        }
+
+        .docent-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--primary);
+            text-decoration: none;
+            padding: 0.55rem 1rem;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: border-color 0.2s ease;
+        }
+
+        .docent-link:hover {
+            border-color: var(--primary);
+        }
+
+        footer {
+            margin-top: 4rem;
+            border-top: 1px solid var(--border);
+            padding-top: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        @media print {
+            body { background: #ffffff; color: #0f172a; padding-bottom: 0; font-size: 11pt; }
+            nav, .copy-btn, .docent-links { display: none !important; }
+            main { max-width: 100%; padding: 0; }
+            h1, h2, h3, .callout strong { color: #0f172a !important; }
+            p, li, .subtitle, .breadcrumbs, td { color: #1e293b !important; }
+            .card, table, .level-banner, pre { background: #ffffff !important; border-color: #cbd5e1 !important; color: #0f172a !important; }
+            th { background: #f1f5f9 !important; color: #0f172a !important; }
+            .tag, .level-score { background: #f1f5f9 !important; color: #0f172a !important; border-color: #94a3b8 !important; }
+            .callout { background: #f8fafc !important; }
+            pre { font-size: 8.5pt; white-space: pre-wrap; word-break: break-word; }
+            .comment { color: #475569 !important; }
+            .keyword { color: #be123c !important; }
+            .string { color: #047857 !important; }
+            .func { color: #0369a1 !important; }
+            .var { color: #92400e !important; }
+            code { background: #f1f5f9 !important; color: #0f172a !important; }
+            section, .card, .code-wrapper { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-container">
+        <a href="../teoria_up3_arrays.html" class="brand">👨‍🏫 Prof. Vicent <span class="teacher-pill">🔒 Ús Docent</span></a>
+        <ul>
+            <li><a href="../problema_dni.html">← Enunciat DNI</a></li>
+            <li><a href="rubrica_dni.html">📋 Rúbrica DNI</a></li>
+            <li><a href="#nivell1">Nivell 1</a></li>
+            <li><a href="#nivell2">Nivell 2</a></li>
+            <li><a href="#nivell3">Nivell 3</a></li>
+            <li><a href="#errors">Errors Freqüents</a></li>
+            <li><a href="solucionari_scrabble.html">Sol. Scrabble</a></li>
+            <li><button class="btn-action" onclick="window.print()">🖨️ Imprimir / PDF</button></li>
+        </ul>
+    </div>
+</nav>
+
+<main>
+    <header class="course-header">
+        <div class="breadcrumbs">
+            <a href="../teoria_up3_arrays.html">PTD1 · UP3</a> / <a href="../problema_dni.html">Validador de DNI</a> /
+            <span>🔒 Solucionari Multinivell (Docent)</span>
+        </div>
+        <div class="header-icon">🔑</div>
+        <h1>Solucionari Multinivell · Repte 3: Validador de DNI (<code>dni.c</code>)</h1>
+        <p class="subtitle">Tres nivells progressius de resolució per a <code>dni.c</code> (tots compilats i verificats amb <code>clang -Wall -Wextra -Werror</code>), des d'una validació seqüencial amb <code>atoi()</code> fins a una implementació modular amb aritmètica ASCII, constants i diagnòstic detallat d'errors.</p>
+        <div class="tag-group">
+            <span class="tag danger">🔒 Material Docent</span>
+            <span class="tag accent">UP3 · Mòdul 23 i Strings</span>
+            <span class="tag warning">Nivell 1: Bàsic (5,5–6,5)</span>
+            <span class="tag">Nivell 2: Estàndard (8–9)</span>
+            <span class="tag success">Nivell 3: Excel·lent (9,5–10)</span>
+        </div>
+        <div class="docent-links">
+            <a class="docent-link" href="rubrica_dni.html">📋 Obrir Rúbrica d'Avaluació del DNI</a>
+            <a class="docent-link" href="../problema_dni.html">📄 Veure Enunciat d'Alumnes</a>
+            <a class="docent-link" href="solucionari_scrabble.html">🎲 Solucionari Scrabble</a>
+            <a class="docent-link" href="solucionari_caesar.html">🔐 Solucionari Caesar</a>
+        </div>
+    </header>
+
+    <hr>
+
+    <!-- COMPARATIVA -->
+    <section id="comparativa">
+        <h2>📊 Visió Comparativa dels 3 Nivells de Resolució</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Aspecte</th>
+                    <th>Nivell 1 · Bàsic (5,5 – 6,5)</th>
+                    <th>Nivell 2 · Estàndard (8,0 – 9,0)</th>
+                    <th>Nivell 3 · Excel·lent (9,5 – 10)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Estructura i Funcions</strong></td>
+                    <td>Tot seqüencial dins de <code>main()</code> amb sortides anticipades <code>return 0;</code>.</td>
+                    <td>Dues funcions pròpies: <code>format_valid()</code> i <code>extreure_numero()</code>.</td>
+                    <td>Descomposició completa (<code>te_digits_valids</code>, <code>extreure_numero</code>, <code>calcular_lletra</code>) i constants <code>const</code>.</td>
+                </tr>
+                <tr>
+                    <td><strong>Extracció del número</strong></td>
+                    <td>Delega en <code>atoi(dni)</code> de <code>&lt;stdlib.h&gt;</code> (vàlid un cop comprovat el format).</td>
+                    <td>Construeix el número manualment dígit a dígit amb aritmètica ASCII (<code>dni[i] - '0'</code>).</td>
+                    <td>Extracció manual amb constants simbòliques (<code>NUM_DIGITS</code>) sense números màgics.</td>
+                </tr>
+                <tr>
+                    <td><strong>Feedback a l'usuari</strong></td>
+                    <td>Només mostra <code>DNI VÀLID</code> o <code>DNI INVÀLID</code> sense indicar el motiu.</td>
+                    <td>Distingeix entre error de format i error de lletra de control.</td>
+                    <td>Diagnòstic específic per a cada tipus d'error, incloent quina lletra correspondria realment.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <hr>
+
+    <!-- NIVELL 1 -->
+    <section id="nivell1">
+        <div class="section-badge"><span>SOLUCIÓ 1 · NIVELL BÀSIC / FUNCIONAL</span></div>
+        <h2>🟡 Nivell 1: Validació Seqüencial en <code>main()</code> amb <code>atoi()</code></h2>
+
+        <div class="grid-2">
+            <div class="card">
+                <h3>✅ Què demostra l'alumne/a?</h3>
+                <ul>
+                    <li>Valida primer la longitud <code>9</code> (evitant <em>out of bounds</em>), els 8 dígits i la lletra final.</li>
+                    <li>Aplica correctament <code>numero % 23</code> sobre el string oficial de 23 lletres i normalitza amb <code>toupper()</code>.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>🔧 Què li falta per pujar de nivell?</h3>
+                <ul>
+                    <li>No modularitza en funcions auxiliars; tot el flux recau en <code>main()</code>.</li>
+                    <li>Missatges d'error genèrics que no ajuden l'usuari a saber què ha escrit malament.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="level-banner l1">
+            <strong>dni.c — Nivell 1 (Bàsic / Funcional)</strong>
+            <span class="level-score">Nota orientativa: 5,5 – 6,5 / 10</span>
+        </div>
+        <div class="code-wrapper">
+            <button class="copy-btn" onclick="copiarCodi(this)">📋 Copiar codi</button>
+            <pre><code><span class="keyword">#include</span> <span class="string">&lt;cs50.h&gt;</span>
+<span class="keyword">#include</span> <span class="string">&lt;ctype.h&gt;</span>
+<span class="keyword">#include</span> <span class="string">&lt;stdio.h&gt;</span>
+<span class="keyword">#include</span> <span class="string">&lt;stdlib.h&gt;</span>
+<span class="keyword">#include</span> <span class="string">&lt;string.h&gt;</span>
+
+<span class="keyword">int</span> <span class="func">main</span>(<span class="keyword">void</span>)
+{
+    <span class="keyword">string</span> <span class="var">dni</span> = <span class="func">get_string</span>(<span class="string">"Introdueix el DNI: "</span>);
+
+    <span class="comment">// 1. Comprovar longitud exacta de 9 caràcters</span>
+    <span class="keyword">if</span> (<span class="func">strlen</span>(<span class="var">dni</span>) != 9)
+    {
+        <span class="func">printf</span>(<span class="string">"DNI INVÀLID\n"</span>);
+        <span class="keyword">return</span> 0;
+    }
+
+    <span class="comment">// 2. Comprovar que els 8 primers caràcters són dígits</span>
+    <span class="keyword">for</span> (<span class="keyword">int</span> <span class="var">i</span> = 0; <span class="var">i</span> &lt; 8; <span class="var">i</span>++)
+    {
+        <span class="keyword">if</span> (!<span class="func">isdigit</span>(<span class="var">dni</span>[<span class="var">i</span>]))
+        {
+            <span class="func">printf</span>(<span class="string">"DNI INVÀLID\n"</span>);
+            <span class="keyword">return</span> 0;
+        }
+    }
+
+    <span class="comment">// 3. Comprovar que el 9è caràcter és una lletra</span>
+    <span class="keyword">if</span> (!<span class="func">isalpha</span>(<span class="var">dni</span>[8]))
+    {
+        <span class="func">printf</span>(<span class="string">"DNI INVÀLID\n"</span>);
+        <span class="keyword">return</span> 0;
+    }
+
+    <span class="comment">// 4. Obtenir el número amb atoi() i verificar mòdul 23</span>
+    <span class="keyword">string</span> <span class="var">LLETRES</span> = <span class="string">"TRWAGMYFPDXBNJZSQVHLCKE"</span>;
+    <span class="keyword">int</span> <span class="var">numero</span> = <span class="func">atoi</span>(<span class="var">dni</span>);
+    <span class="keyword">char</span> <span class="var">lletra_esperada</span> = <span class="var">LLETRES</span>[<span class="var">numero</span> % 23];
+
+    <span class="keyword">if</span> (<span class="func">toupper</span>(<span class="var">dni</span>[8]) == <span class="var">lletra_esperada</span>)
+    {
+        <span class="func">printf</span>(<span class="string">"DNI VÀLID\n"</span>);
+    }
+    <span class="keyword">else</span>
+    {
+        <span class="func">printf</span>(<span class="string">"DNI INVÀLID\n"</span>);
+    }
+}</code></pre>
+        </div>
+    </section>
+
+    <hr>
+
+    <!-- NIVELL 2 -->
+    <section id="nivell2">
+        <div class="section-badge"><span>SOLUCIÓ 2 · NIVELL ESTÀNDARD / OBJECTIU UP3</span></div>
+        <h2>🔵 Nivell 2: Disseny Modular i Conversió Manual ASCII</h2>
+
+        <div class="callout">
+            <strong>Model de referència de la UP3:</strong> separa la comprovació de format (<code>format_valid</code>) i la conversió numèrica (<code>extreure_numero</code>) en funcions independents, demostra domini de l'aritmètica ASCII (<code>dni[i] - '0'</code>) i informa clarament del motiu d'error.
+        </div>
+
+        <div class="level-banner l2">
+            <strong>dni.c — Nivell 2 (Estàndard / Notable alt)</strong>
+            <span class="level-score">Nota orientativa: 8,0 – 9,0 / 10</span>
+        </div>
+        <div class="code-wrapper">
+            <button class="copy-btn" onclick="copiarCodi(this)">📋 Copiar codi</button>
+            <pre><code><span class="keyword">#include</span> <span class="string">&lt;cs50.h&gt;</span>
+<span class="keyword">#include</span> <span class="string">&lt;ctype.h&gt;</span>
+<span class="keyword">#include</span> <span class="string">&lt;stdio.h&gt;</span>
+<span class="keyword">#include</span> <span class="string">&lt;string.h&gt;</span>
+
+<span class="comment">// Prototips</span>
+<span class="keyword">bool</span> <span class="func">format_valid</span>(<span class="keyword">string</span> <span class="var">dni</span>);
+<span class="keyword">int</span> <span class="func">extreure_numero</span>(<span class="keyword">string</span> <span class="var">dni</span>);
+
+<span class="keyword">int</span> <span class="func">main</span>(<span class="keyword">void</span>)
+{
+    <span class="keyword">string</span> <span class="var">dni</span> = <span class="func">get_string</span>(<span class="string">"Introdueix el DNI: "</span>);
+
+    <span class="keyword">if</span> (!<span class="func">format_valid</span>(<span class="var">dni</span>))
+    {
+        <span class="func">printf</span>(<span class="string">"DNI INVÀLID (format incorrecte: calen 8 dígits i 1 lletra)\n"</span>);
+        <span class="keyword">return</span> 0;
+    }
+
+    <span class="keyword">string</span> <span class="var">LLETRES</span> = <span class="string">"TRWAGMYFPDXBNJZSQVHLCKE"</span>;
+    <span class="keyword">int</span> <span class="var">numero</span> = <span class="func">extreure_numero</span>(<span class="var">dni</span>);
+    <span class="keyword">char</span> <span class="var">lletra_esperada</span> = <span class="var">LLETRES</span>[<span class="var">numero</span> % 23];
+
+    <span class="keyword">if</span> (<span class="func">toupper</span>(<span class="var">dni</span>[8]) == <span class="var">lletra_esperada</span>)
+    {
+        <span class="func">printf</span>(<span class="string">"DNI VÀLID\n"</span>);
+    }
+    <span class="keyword">else</span>
+    {
+        <span class="func">printf</span>(<span class="string">"DNI INVÀLID (la lletra no correspon al número)\n"</span>);
+    }
+}
+
+<span class="comment">// Verifica longitud 9, 8 dígits inicials i lletra final</span>
+<span class="keyword">bool</span> <span class="func">format_valid</span>(<span class="keyword">string</span> <span class="var">dni</span>)
+{
+    <span class="keyword">if</span> (<span class="func">strlen</span>(<span class="var">dni</span>) != 9)
+    {
+        <span class="keyword">return</span> <span class="keyword">false</span>;
+    }
+
+    <span class="keyword">for</span> (<span class="keyword">int</span> <span class="var">i</span> = 0; <span class="var">i</span> &lt; 8; <span class="var">i</span>++)
+    {
+        <span class="keyword">if</span> (!<span class="func">isdigit</span>(<span class="var">dni</span>[<span class="var">i</span>]))
+        {
+            <span class="keyword">return</span> <span class="keyword">false</span>;
+        }
+    }
+
+    <span class="keyword">return</span> <span class="func">isalpha</span>(<span class="var">dni</span>[8]);
+}
+
+<span class="comment">// Construeix l'enter de 8 xifres mitjançant aritmètica ASCII</span>
+<span class="keyword">int</span> <span class="func">extreure_numero</span>(<span class="keyword">string</span> <span class="var">dni</span>)
+{
+    <span class="keyword">int</span> <span class="var">numero</span> = 0;
+    <span class="keyword">for</span> (<span class="keyword">int</span> <span class="var">i</span> = 0; <span class="var">i</span> &lt; 8; <span class="var">i</span>++)
+    {
+        <span class="var">numero</span> = <span class="var">numero</span> * 10 + (<span class="var">dni</span>[<span class="var">i</span>] - <span class="string">'0'</span>);
+    }
+    <span class="keyword">return</span> <span class="var">numero</span>;
+}</code></pre>
+        </div>
+    </section>
+
+    <hr>
+
+    <!-- NIVELL 3 -->
+    <section id="nivell3">
+        <div class="section-badge"><span>SOLUCIÓ 3 · NIVELL EXCEL·LENT / PROFESSIONAL</span></div>
+        <h2>🟢 Nivell 3: Constants Simbòliques, Funcions i Diagnòstic Detallat</h2>
+
+        <div class="callout success">
+            <strong>Què distingeix aquesta solució com a Excel·lent?</strong> Elimina tots els números màgics amb <code>const</code>, separa clarament cada responsabilitat en funcions reutilitzables (inclosa <code>calcular_lletra()</code>) i ofereix una experiència d'usuari excel·lent (<code>CA 4.2</code>) explicant amb precisió el motiu exacte del rebuig.
+        </div>
+
+        <div class="level-banner l3">
+            <strong>dni.c — Nivell 3 (Excel·lent / Diagnòstic Complet)</strong>
+            <span class="level-score">Nota orientativa: 9,5 – 10 / 10</span>
+        </div>
+        <div class="code-wrapper">
+            <button class="copy-btn" onclick="copiarCodi(this)">📋 Copiar codi</button>
+            <pre><code><span class="keyword">#include</span> <span class="string">&lt;cs50.h&gt;</span>
+<span class="keyword">#include</span> <span class="string">&lt;ctype.h&gt;</span>
+<span class="keyword">#include</span> <span class="string">&lt;stdio.h&gt;</span>
+<span class="keyword">#include</span> <span class="string">&lt;string.h&gt;</span>
+
+<span class="keyword">const int</span> <span class="var">LONGITUD_DNI</span> = 9;
+<span class="keyword">const int</span> <span class="var">NUM_DIGITS</span> = 8;
+<span class="keyword">const int</span> <span class="var">DIVISOR</span> = 23;
+<span class="keyword">const char</span> <span class="var">LLETRES</span>[] = <span class="string">"TRWAGMYFPDXBNJZSQVHLCKE"</span>;
+
+<span class="comment">// Prototips</span>
+<span class="keyword">bool</span> <span class="func">te_digits_valids</span>(<span class="keyword">string</span> <span class="var">dni</span>);
+<span class="keyword">int</span> <span class="func">extreure_numero</span>(<span class="keyword">string</span> <span class="var">dni</span>);
+<span class="keyword">char</span> <span class="func">calcular_lletra</span>(<span class="keyword">int</span> <span class="var">numero</span>);
+
+<span class="keyword">int</span> <span class="func">main</span>(<span class="keyword">void</span>)
+{
+    <span class="keyword">string</span> <span class="var">dni</span> = <span class="func">get_string</span>(<span class="string">"Introdueix el DNI: "</span>);
+    <span class="keyword">int</span> <span class="var">longitud</span> = <span class="func">strlen</span>(<span class="var">dni</span>);
+
+    <span class="keyword">if</span> (<span class="var">longitud</span> != <span class="var">LONGITUD_DNI</span>)
+    {
+        <span class="func">printf</span>(<span class="string">"DNI INVÀLID (longitud incorrecta: ha de tenir %i caràcters)\n"</span>, <span class="var">LONGITUD_DNI</span>);
+        <span class="keyword">return</span> 0;
+    }
+
+    <span class="keyword">if</span> (!<span class="func">te_digits_valids</span>(<span class="var">dni</span>))
+    {
+        <span class="func">printf</span>(<span class="string">"DNI INVÀLID (els %i primers caràcters han de ser dígits)\n"</span>, <span class="var">NUM_DIGITS</span>);
+        <span class="keyword">return</span> 0;
+    }
+
+    <span class="keyword">if</span> (!<span class="func">isalpha</span>(<span class="var">dni</span>[<span class="var">NUM_DIGITS</span>]))
+    {
+        <span class="func">printf</span>(<span class="string">"DNI INVÀLID (l'últim caràcter ha de ser una lletra)\n"</span>);
+        <span class="keyword">return</span> 0;
+    }
+
+    <span class="keyword">int</span> <span class="var">numero</span> = <span class="func">extreure_numero</span>(<span class="var">dni</span>);
+    <span class="keyword">char</span> <span class="var">esperada</span> = <span class="func">calcular_lletra</span>(<span class="var">numero</span>);
+    <span class="keyword">char</span> <span class="var">introduida</span> = <span class="func">toupper</span>(<span class="var">dni</span>[<span class="var">NUM_DIGITS</span>]);
+
+    <span class="keyword">if</span> (<span class="var">introduida</span> == <span class="var">esperada</span>)
+    {
+        <span class="func">printf</span>(<span class="string">"DNI VÀLID\n"</span>);
+    }
+    <span class="keyword">else</span>
+    {
+        <span class="func">printf</span>(<span class="string">"DNI INVÀLID (la lletra no correspon al número; hauria de ser '%c')\n"</span>, <span class="var">esperada</span>);
+    }
+}
+
+<span class="keyword">bool</span> <span class="func">te_digits_valids</span>(<span class="keyword">string</span> <span class="var">dni</span>)
+{
+    <span class="keyword">for</span> (<span class="keyword">int</span> <span class="var">i</span> = 0; <span class="var">i</span> &lt; <span class="var">NUM_DIGITS</span>; <span class="var">i</span>++)
+    {
+        <span class="keyword">if</span> (!<span class="func">isdigit</span>(<span class="var">dni</span>[<span class="var">i</span>]))
+        {
+            <span class="keyword">return</span> <span class="keyword">false</span>;
+        }
+    }
+    <span class="keyword">return</span> <span class="keyword">true</span>;
+}
+
+<span class="keyword">int</span> <span class="func">extreure_numero</span>(<span class="keyword">string</span> <span class="var">dni</span>)
+{
+    <span class="keyword">int</span> <span class="var">numero</span> = 0;
+    <span class="keyword">for</span> (<span class="keyword">int</span> <span class="var">i</span> = 0; <span class="var">i</span> &lt; <span class="var">NUM_DIGITS</span>; <span class="var">i</span>++)
+    {
+        <span class="var">numero</span> = <span class="var">numero</span> * 10 + (<span class="var">dni</span>[<span class="var">i</span>] - <span class="string">'0'</span>);
+    }
+    <span class="keyword">return</span> <span class="var">numero</span>;
+}
+
+<span class="keyword">char</span> <span class="func">calcular_lletra</span>(<span class="keyword">int</span> <span class="var">numero</span>)
+{
+    <span class="keyword">return</span> <span class="var">LLETRES</span>[<span class="var">numero</span> % <span class="var">DIVISOR</span>];
+}</code></pre>
+        </div>
+    </section>
+
+    <hr>
+
+    <!-- ERRORS FREQÜENTS -->
+    <section id="errors">
+        <h2>🩺 Guia de Correcció Ràpida: Errors Freqüents de l'Alumnat</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Error habitual</th>
+                    <th>Fragment erroni típic</th>
+                    <th>Conseqüència</th>
+                    <th>Feedback docent suggerit</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Accedir a <code>dni[8]</code> abans de validar longitud</strong></td>
+                    <td>Comprovar <code>isalpha(dni[8])</code> abans de <code>strlen(dni) != 9</code></td>
+                    <td>Si l'usuari escriu <code>"123"</code>, llegeix memòria fora del string (<em>Out of Bounds</em>).</td>
+                    <td>La comprovació de longitud ha de ser sempre la primera barrera de seguretat.</td>
+                </tr>
+                <tr>
+                    <td><strong>Oblidar restar <code>'0'</code> al dígit ASCII</strong></td>
+                    <td><code>numero = numero * 10 + dni[i];</code></td>
+                    <td>Suma el codi ASCII (<code>48..57</code>) en lloc de <code>0..9</code> i genera un número completament erroni.</td>
+                    <td>Recorda que <code>'5'</code> en ASCII val <code>53</code>; cal fer <code>dni[i] - '0'</code> per obtenir l'enter <code>5</code>.</td>
+                </tr>
+                <tr>
+                    <td><strong>No convertir la lletra a majúscula</strong></td>
+                    <td><code>if (dni[8] == LLETRES[residu])</code></td>
+                    <td>Rebutja DNI autèntics escrits en minúscula com <code>12345678z</code>.</td>
+                    <td>Aplica <code>toupper(dni[8])</code> abans de comparar amb la taula de majúscules.</td>
+                </tr>
+                <tr>
+                    <td><strong>Error tipogràfic a la cadena de 23 lletres</strong></td>
+                    <td>Incloure <code>I</code>, <code>O</code> o intercanviar dues lletres</td>
+                    <td>Alguns DNI vàlids fallen de forma aparentment aleatòria segons el residu.</td>
+                    <td>Verifica que la cadena siga exactament <code>"TRWAGMYFPDXBNJZSQVHLCKE"</code> (longitud 23).</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <footer>
+        <p>Material d'Ús Exclusivament Docent · Departament de Tecnologia i Informàtica · PTD1 (UP3) · Prof. Vicent.</p>
+    </footer>
+</main>
+
+<script>
+function copiarCodi(btn) {
+    const code = btn.parentElement.querySelector('pre code').textContent;
+    navigator.clipboard.writeText(code).then(() => {
+        const original = btn.textContent;
+        btn.textContent = '✅ Copiat!';
+        setTimeout(() => { btn.textContent = original; }, 1600);
+    });
+}
+</script>
+</body>
+</html>

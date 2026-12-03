@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rúbrica d'Avaluació · UP3 Repte 2: Xifratge de Cèsar (caesar.c)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-body: #0b1120;
+            --bg-card: #151f32;
+            --code-bg: #030712;
+            --border: #1e293b;
+            --text-main: #cbd5e1;
+            --text-muted: #94a3b8;
+            --primary: #38bdf8;
+            --primary-rgb: 56, 189, 248;
+            --accent: #a855f7;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #f43f5e;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 5rem;
+        }
+
+        nav {
+            background-color: rgba(15, 23, 42, 0.94);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 0.75rem 1.5rem;
+        }
+
+        nav .nav-container {
+            max-width: 1240px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        nav .brand {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.05rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .teacher-pill {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            background: rgba(244, 63, 94, 0.16);
+            color: var(--danger);
+            border: 1px solid rgba(244, 63, 94, 0.4);
+            padding: 0.18rem 0.55rem;
+            border-radius: 9999px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 0.9rem;
+            overflow-x: auto;
+            align-items: center;
+        }
+
+        nav ul li a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.86rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+            white-space: nowrap;
+        }
+
+        nav ul li a:hover { color: var(--primary); }
+
+        .btn-action {
+            background-color: rgba(56, 189, 248, 0.12);
+            color: var(--primary);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            border-radius: 8px;
+            padding: 0.42rem 0.85rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+            white-space: nowrap;
+        }
+
+        .btn-action:hover { background-color: rgba(56, 189, 248, 0.22); transform: translateY(-1px); }
+        .btn-action.secondary { background-color: rgba(148, 163, 184, 0.1); color: var(--text-main); border-color: var(--border); }
+        .btn-action.secondary:hover { border-color: var(--text-muted); background-color: rgba(148, 163, 184, 0.18); }
+        .btn-action.success { background-color: rgba(16, 185, 129, 0.15); color: var(--success); border-color: rgba(16, 185, 129, 0.45); }
+
+        main { max-width: 1200px; margin: 0 auto; padding: 2.25rem 1.5rem; }
+
+        header.course-header { margin-bottom: 2rem; }
+        .breadcrumbs { color: var(--text-muted); font-size: 0.875rem; margin-bottom: 0.85rem; }
+        .breadcrumbs a { color: var(--primary); text-decoration: none; }
+        .header-icon { font-size: 2.5rem; margin-bottom: 0.4rem; display: inline-block; }
+
+        h1 { font-size: 2.15rem; font-weight: 800; line-height: 1.25; color: #ffffff; margin-bottom: 0.75rem; }
+        .subtitle { font-size: 1.05rem; color: var(--text-muted); max-width: 880px; margin-bottom: 1.25rem; }
+
+        .tag-group { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+        .tag {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--primary);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.28rem 0.75rem;
+            border-radius: 9999px;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+        .tag.danger { color: var(--danger); border-color: rgba(244, 63, 94, 0.4); }
+        .tag.accent { color: var(--accent); border-color: rgba(168, 85, 247, 0.35); }
+        .tag.warning { color: var(--warning); border-color: rgba(245, 158, 11, 0.35); }
+
+        hr { border: 0; height: 1px; background: var(--border); margin: 2.25rem 0; }
+        section { margin-bottom: 3rem; scroll-margin-top: 5rem; }
+        h2 { font-size: 1.55rem; font-weight: 700; color: #fff; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.55rem; }
+        p { margin-bottom: 0.9rem; color: #cbd5e1; }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 1rem;
+            margin: 1.25rem 0;
+        }
+
+        .meta-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1rem 1.15rem;
+        }
+
+        .meta-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            font-weight: 600;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        .meta-value { font-size: 0.98rem; font-weight: 700; color: #ffffff; }
+
+        .grader-bar {
+            background: linear-gradient(135deg, rgba(21, 31, 50, 0.98), rgba(15, 23, 42, 0.98));
+            border: 1px solid rgba(var(--primary-rgb), 0.35);
+            border-radius: 12px;
+            padding: 1.1rem 1.35rem;
+            margin: 1.5rem 0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .grader-left { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+
+        .student-input {
+            background: var(--code-bg);
+            border: 1px solid var(--border);
+            color: #ffffff;
+            border-radius: 8px;
+            padding: 0.48rem 0.8rem;
+            font-size: 0.9rem;
+            font-family: inherit;
+            min-width: 220px;
+        }
+
+        .student-input:focus { outline: none; border-color: var(--primary); }
+
+        .score-display { display: flex; align-items: center; gap: 0.75rem; font-family: 'Fira Code', monospace; }
+        .score-number { font-size: 1.45rem; font-weight: 800; color: #ffffff; }
+
+        .grade-badge {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 0.25rem 0.7rem;
+            border-radius: 9999px;
+            background: rgba(148, 163, 184, 0.15);
+            color: var(--text-muted);
+        }
+
+        .grade-badge.insuf { background: rgba(244, 63, 94, 0.18); color: var(--danger); }
+        .grade-badge.basic { background: rgba(245, 158, 11, 0.18); color: var(--warning); }
+        .grade-badge.notable { background: rgba(56, 189, 248, 0.18); color: var(--primary); }
+        .grade-badge.excel { background: rgba(16, 185, 129, 0.18); color: var(--success); }
+
+        .grader-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+        .table-wrap {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background-color: var(--bg-card);
+        }
+
+        table { width: 100%; border-collapse: collapse; }
+
+        th, td {
+            padding: 0.85rem 0.9rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            border-right: 1px solid var(--border);
+            font-size: 0.87rem;
+            vertical-align: top;
+        }
+
+        th:last-child, td:last-child { border-right: none; }
+        tr:last-child td { border-bottom: none; }
+
+        th { background-color: #162032; color: #ffffff; font-weight: 700; font-size: 0.84rem; }
+        th.th-insuf { border-top: 3px solid var(--danger); color: #fda4af; }
+        th.th-basic { border-top: 3px solid var(--warning); color: #fcd34d; }
+        th.th-notable { border-top: 3px solid var(--primary); color: #7dd3fc; }
+        th.th-excel { border-top: 3px solid var(--success); color: #6ee7b7; }
+
+        .crit-col { min-width: 205px; background-color: rgba(15, 23, 42, 0.55); }
+        .crit-title { font-weight: 700; color: #ffffff; font-size: 0.92rem; margin-bottom: 0.35rem; }
+        .crit-meta { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.45rem; }
+
+        .weight-pill {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.74rem;
+            font-weight: 700;
+            background: rgba(56, 189, 248, 0.14);
+            color: var(--primary);
+            padding: 0.15rem 0.48rem;
+            border-radius: 5px;
+        }
+
+        .weight-pill.bonus { background: rgba(245, 158, 11, 0.16); color: var(--warning); }
+
+        .ca-pill {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.72rem;
+            font-weight: 600;
+            background: rgba(168, 85, 247, 0.16);
+            color: #d8b4fe;
+            padding: 0.15rem 0.45rem;
+            border-radius: 5px;
+        }
+
+        tr.bonus-row td { background-color: rgba(168, 85, 247, 0.04); }
+        tr.bonus-row .crit-col { background-color: rgba(168, 85, 247, 0.1); border-left: 3px solid var(--accent); }
+
+        td.level-cell {
+            cursor: pointer;
+            transition: background-color 0.18s ease, box-shadow 0.18s ease;
+            min-width: 180px;
+        }
+
+        td.level-cell:hover { background-color: rgba(56, 189, 248, 0.08); }
+        td.level-cell.selected { background-color: rgba(56, 189, 248, 0.18); box-shadow: inset 0 0 0 2px var(--primary); }
+        td.level-cell.selected[data-level="Insuficient"] { background-color: rgba(244, 63, 94, 0.16); box-shadow: inset 0 0 0 2px var(--danger); }
+        td.level-cell.selected[data-level="Bàsic"] { background-color: rgba(245, 158, 11, 0.16); box-shadow: inset 0 0 0 2px var(--warning); }
+        td.level-cell.selected[data-level="Excel·lent"] { background-color: rgba(16, 185, 129, 0.16); box-shadow: inset 0 0 0 2px var(--success); }
+        tr.bonus-row td.level-cell.selected { background-color: rgba(168, 85, 247, 0.2); box-shadow: inset 0 0 0 2px var(--accent); }
+
+        .pts-tag {
+            display: inline-block;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 0.12rem 0.45rem;
+            border-radius: 4px;
+            margin-bottom: 0.45rem;
+        }
+
+        code {
+            font-family: 'Fira Code', monospace;
+            color: var(--primary);
+            background-color: rgba(56, 189, 248, 0.1);
+            padding: 0.12rem 0.35rem;
+            border-radius: 4px;
+            font-size: 0.88em;
+        }
+
+        .callout {
+            border-left: 4px solid var(--primary);
+            background: rgba(56, 189, 248, 0.08);
+            padding: 0.95rem 1.2rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1.25rem 0;
+            font-size: 0.92rem;
+        }
+
+        .callout strong { color: #ffffff; }
+
+        .docent-links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.15rem; }
+        .docent-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--primary);
+            text-decoration: none;
+            padding: 0.5rem 0.95rem;
+            border-radius: 8px;
+            font-size: 0.86rem;
+            font-weight: 600;
+        }
+        .docent-link:hover { border-color: var(--primary); }
+
+        footer {
+            margin-top: 3.5rem;
+            border-top: 1px solid var(--border);
+            padding-top: 1.75rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.84rem;
+        }
+
+        @media print {
+            @page { size: landscape; margin: 1.2cm; }
+            body { background: #ffffff; color: #0f172a; padding-bottom: 0; font-size: 9.5pt; }
+            nav, .grader-actions, .docent-links, .print-hide { display: none !important; }
+            main { max-width: 100%; padding: 0; }
+            h1 { font-size: 16pt; color: #0f172a !important; }
+            h2 { font-size: 12.5pt; color: #0f172a !important; }
+            p, td, .subtitle, .breadcrumbs, .crit-title, .meta-value, .score-number { color: #0f172a !important; }
+            .meta-card, .table-wrap, table, .grader-bar { background: #ffffff !important; border-color: #94a3b8 !important; }
+            th, .crit-col { background: #f1f5f9 !important; color: #0f172a !important; }
+            th, td { border-color: #94a3b8 !important; padding: 0.5rem 0.6rem; font-size: 8.5pt; }
+            .tag, .weight-pill, .ca-pill, .pts-tag, .grade-badge { background: #f1f5f9 !important; color: #0f172a !important; border: 1px solid #94a3b8 !important; }
+            .student-input { background: #ffffff !important; color: #0f172a !important; border: 1px solid #64748b !important; }
+            td.level-cell.selected { background: #dbeafe !important; box-shadow: inset 0 0 0 2px #0284c7 !important; }
+            code { background: #f1f5f9 !important; color: #0f172a !important; }
+            .callout { background: #f8fafc !important; }
+            section { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-container">
+        <a href="../teoria_up3_arrays.html" class="brand">👨‍🏫 Prof. Vicent <span class="teacher-pill">🔒 Ús Docent</span></a>
+        <ul>
+            <li><a href="../problema_caesar.html">← Enunciat</a></li>
+            <li><a href="solucionari_caesar.html">🔑 Solucionari Caesar</a></li>
+            <li><a href="#rubrica">Rúbrica</a></li>
+            <li><a href="#proves">Casos de Prova</a></li>
+            <li><a href="#curriculum">CA LOMLOE</a></li>
+            <li><a href="rubrica_dni.html">Rúbrica DNI &rarr;</a></li>
+            <li><button class="btn-action" onclick="window.print()">🖨️ Imprimir / PDF</button></li>
+        </ul>
+    </div>
+</nav>
+
+<main>
+    <header class="course-header">
+        <div class="breadcrumbs">
+            <a href="../teoria_up3_arrays.html">PTD1 · UP3</a> / <a href="../problema_caesar.html">Xifratge de Cèsar</a> /
+            <span>📋 Rúbrica d'Avaluació (LOMLOE)</span>
+        </div>
+        <div class="header-icon">📋</div>
+        <h1>Rúbrica d'Avaluació · Repte 2: Xifratge de Cèsar (<code>caesar.c</code>)</h1>
+        <p class="subtitle">Instrument d'avaluació sobre <strong>10 punts</strong> amb 4 nivells d'assoliment i fila d'ampliació opcional per al repte avançat <code>caesar_args.c</code> (<code>argc</code>/<code>argv</code>), vinculat als CA de <em>Programació i Tractament de Dades I</em> (LOMLOE).</p>
+        <div class="tag-group">
+            <span class="tag danger">🔒 Instrument Docent</span>
+            <span class="tag">Escala 0 – 10 punts</span>
+            <span class="tag warning">+1,0 pt opcional (caesar_args.c)</span>
+            <span class="tag accent">CA 1.1 · CA 1.2 · CA 2.1 · CA 2.2 · CA 4.1 · CA 4.2</span>
+        </div>
+        <div class="docent-links">
+            <a class="docent-link" href="solucionari_caesar.html">🔑 Obrir Solucionari de Caesar</a>
+            <a class="docent-link" href="rubrica_scrabble.html">📋 Rúbrica Scrabble</a>
+            <a class="docent-link" href="rubrica_dni.html">📋 Rúbrica DNI</a>
+        </div>
+    </header>
+
+    <div class="meta-grid">
+        <div class="meta-card">
+            <span class="meta-label">Matèria i Unitat</span>
+            <span class="meta-value">PTD1 · UP3 (Strings i ASCII)</span>
+        </div>
+        <div class="meta-card">
+            <span class="meta-label">Evidència avaluada</span>
+            <span class="meta-value"><code>caesar.c</code> (+ op. <code>caesar_args.c</code>)</span>
+        </div>
+        <div class="meta-card">
+            <span class="meta-label">Puntuació Màxima</span>
+            <span class="meta-value">10,0 pts (5 criteris + extra)</span>
+        </div>
+        <div class="meta-card">
+            <span class="meta-label">Trams d'Assoliment</span>
+            <span class="meta-value">&lt;5 Insuf · 5–6,9 Bàs · 7–8,9 Not · 9–10 Exc</span>
+        </div>
+    </div>
+
+    <hr>
+
+    <!-- RÚBRICA INTERACTIVA -->
+    <section id="rubrica">
+        <h2>📊 Matriu d'Avaluació Interactiva (Xifratge de Cèsar)</h2>
+        <p class="print-hide">Fes clic sobre el nivell assolit en cada fila per calcular automàticament la qualificació (la fila extra d'ampliació suma fins a +1,00 pt amb topall a 10,00).</p>
+
+        <div class="grader-bar">
+            <div class="grader-left">
+                <input type="text" id="studentName" class="student-input" placeholder="Nom de l'alumne/a (opcional)...">
+                <div class="score-display">
+                    <span class="score-number" id="totalScore">0,00 / 10</span>
+                    <span class="grade-badge" id="gradeLabel">Pendent (0/5)</span>
+                </div>
+            </div>
+            <div class="grader-actions">
+                <button class="btn-action success" id="copyFeedbackBtn" onclick="copiarResum()">📋 Copiar resum per a Classroom</button>
+                <button class="btn-action secondary" onclick="reiniciarRubrica()">🔄 Reiniciar</button>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table id="rubricTable">
+                <thead>
+                    <tr>
+                        <th>Criteri · Pes · CA</th>
+                        <th class="th-insuf">Insuficient (0 – 49%)</th>
+                        <th class="th-basic">Bàsic (50 – 69%)</th>
+                        <th class="th-notable">Notable (70 – 89%)</th>
+                        <th class="th-excel">Excel·lent (90 – 100%)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- CRITERI 1: 1.5 pts -->
+                    <tr class="rubric-row" data-criterion="1. Compilació i validació de la clau k" data-max="1.5">
+                        <td class="crit-col">
+                            <div class="crit-title">1. Compilació i validació de la clau <code>k</code></div>
+                            <div class="crit-meta">
+                                <span class="weight-pill">1,5 pts</span>
+                                <span class="ca-pill">CA 1.2</span>
+                                <span class="ca-pill">CA 4.2</span>
+                            </div>
+                        </td>
+                        <td class="level-cell" data-level="Insuficient" data-score="0">
+                            <span class="pts-tag">0,00 pts</span><br>
+                            El programa no compila o accepta claus negatives produint sortides invàlides o corruptes.
+                        </td>
+                        <td class="level-cell" data-level="Bàsic" data-score="0.75">
+                            <span class="pts-tag">0,75 pts</span><br>
+                            Compila i llegeix <code>k</code> amb <code>get_int</code>, però només avisa una vegada o no reitera fins rebre <code>k &gt;= 0</code>.
+                        </td>
+                        <td class="level-cell" data-level="Notable" data-score="1.25">
+                            <span class="pts-tag">1,25 pts</span><br>
+                            Compila netament i valida <code>k &gt;= 0</code> amb un bucle <code>do ... while</code> abans de demanar el text pla.
+                        </td>
+                        <td class="level-cell" data-level="Excel·lent" data-score="1.5">
+                            <span class="pts-tag">1,50 pts</span><br>
+                            Compila sense avisos; validació robusta (<code>do ... while</code>), prompts exactes i sortida neta acabada en <code>\n</code>.
+                        </td>
+                    </tr>
+
+                    <!-- CRITERI 2: 3.0 pts -->
+                    <tr class="rubric-row" data-criterion="2. Algorisme de rotació circular (p + k) % 26 i ASCII" data-max="3.0">
+                        <td class="crit-col">
+                            <div class="crit-title">2. Algorisme circular <code>(p + k) % 26</code> i ASCII</div>
+                            <div class="crit-meta">
+                                <span class="weight-pill">3,0 pts</span>
+                                <span class="ca-pill">CA 1.1</span>
+                                <span class="ca-pill">CA 2.1</span>
+                            </div>
+                        </td>
+                        <td class="level-cell" data-level="Insuficient" data-score="0">
+                            <span class="pts-tag">0,00 pts</span><br>
+                            Aplica <code>(c + k) % 26</code> directament sobre ASCII sense restar la base, o no aconsegueix fer la volta de <code>Z</code> a <code>A</code>.
+                        </td>
+                        <td class="level-cell" data-level="Bàsic" data-score="1.5">
+                            <span class="pts-tag">1,50 pts</span><br>
+                            Rota correctament per a claus petites (ex. restant <code>26</code> amb un <code>if</code>) o empra números màgics (<code>65</code>, <code>97</code>), però no generalitza bé.
+                        </td>
+                        <td class="level-cell" data-level="Notable" data-score="2.4">
+                            <span class="pts-tag">2,40 pts</span><br>
+                            Aplica correctament <code>((c - 'A') + k) % 26 + 'A'</code> i equivalent en minúscules, resolent la volta circular sense errors.
+                        </td>
+                        <td class="level-cell" data-level="Excel·lent" data-score="3.0">
+                            <span class="pts-tag">3,00 pts</span><br>
+                            Fórmula circular impecable, sense duplicació innecessària, i amb normalització preventiva <code>k % 26</code> contra desbordaments.
+                        </td>
+                    </tr>
+
+                    <!-- CRITERI 3: 2.5 pts -->
+                    <tr class="rubric-row" data-criterion="3. Preservació de majúscules, minúscules i no alfabètics" data-max="2.5">
+                        <td class="crit-col">
+                            <div class="crit-title">3. Majúscules, minúscules i caràcters no alfabètics</div>
+                            <div class="crit-meta">
+                                <span class="weight-pill">2,5 pts</span>
+                                <span class="ca-pill">CA 1.2</span>
+                                <span class="ca-pill">CA 2.1</span>
+                            </div>
+                        </td>
+                        <td class="level-cell" data-level="Insuficient" data-score="0">
+                            <span class="pts-tag">0,00 pts</span><br>
+                            Altera espais o signes de puntuació, o només funciona amb un sol tipus de caixa (només majúscules o només minúscules).
+                        </td>
+                        <td class="level-cell" data-level="Bàsic" data-score="1.25">
+                            <span class="pts-tag">1,25 pts</span><br>
+                            Respecta majúscules/minúscules però modifica algun signe, o bé converteix tot el missatge a majúscules abans de xifrar.
+                        </td>
+                        <td class="level-cell" data-level="Notable" data-score="2.0">
+                            <span class="pts-tag">2,00 pts</span><br>
+                            Respecta fidelment majúscules, minúscules, espais, números i puntuació mitjançant <code>isupper()</code> i <code>islower()</code>.
+                        </td>
+                        <td class="level-cell" data-level="Excel·lent" data-score="2.5">
+                            <span class="pts-tag">2,50 pts</span><br>
+                            Tractament net i clar de tots els caràcters (<code>isalpha</code> / <code>isupper</code> / <code>islower</code>), preservant intacta qualsevol frase complexa.
+                        </td>
+                    </tr>
+
+                    <!-- CRITERI 4: 1.5 pts -->
+                    <tr class="rubric-row" data-criterion="4. Claus grans (k &gt; 26, k = 0) i exactitud de sortida" data-max="1.5">
+                        <td class="crit-col">
+                            <div class="crit-title">4. Claus grans (<code>k &gt; 26</code>, <code>k = 0</code>) i exactitud</div>
+                            <div class="crit-meta">
+                                <span class="weight-pill">1,5 pts</span>
+                                <span class="ca-pill">CA 1.1</span>
+                                <span class="ca-pill">CA 4.2</span>
+                            </div>
+                        </td>
+                        <td class="level-cell" data-level="Insuficient" data-score="0">
+                            <span class="pts-tag">0,00 pts</span><br>
+                            Falla amb <code>k = 27</code> o <code>k = 13</code> (ROT13 no reversible) o mostra caràcters sobrants/incomplets.
+                        </td>
+                        <td class="level-cell" data-level="Bàsic" data-score="0.75">
+                            <span class="pts-tag">0,75 pts</span><br>
+                            Funciona amb claus <code>1..25</code> però falla en algun cas límit (<code>k = 0</code>, <code>k = 26</code> o <code>k &gt; 26</code>).
+                        </td>
+                        <td class="level-cell" data-level="Notable" data-score="1.25">
+                            <span class="pts-tag">1,25 pts</span><br>
+                            Supera claus <code>0</code>, <code>1</code>, <code>13</code> (reversible) i <code>27</code> amb sortides exactes, amb petits detalls de format.
+                        </td>
+                        <td class="level-cell" data-level="Excel·lent" data-score="1.5">
+                            <span class="pts-tag">1,50 pts</span><br>
+                            Supera el 100% de la bateria de proves (incloses claus grans i reversibilitat ROT13) amb sortida exacta <code>Text xifrat: ...</code>.
+                        </td>
+                    </tr>
+
+                    <!-- CRITERI 5: 1.5 pts -->
+                    <tr class="rubric-row" data-criterion="5. Modularitat (rotar), llegibilitat i estil" data-max="1.5">
+                        <td class="crit-col">
+                            <div class="crit-title">5. Modularitat (<code>rotar()</code>), llegibilitat i estil</div>
+                            <div class="crit-meta">
+                                <span class="weight-pill">1,5 pts</span>
+                                <span class="ca-pill">CA 4.1</span>
+                            </div>
+                        </td>
+                        <td class="level-cell" data-level="Insuficient" data-score="0">
+                            <span class="pts-tag">0,00 pts</span><br>
+                            Codi desorganitzat, sense sagnia consistent ni comentaris, difícil de seguir.
+                        </td>
+                        <td class="level-cell" data-level="Bàsic" data-score="0.75">
+                            <span class="pts-tag">0,75 pts</span><br>
+                            Codi llegible però implementat íntegrament dins de <code>main()</code> sense descomposició en funcions pròpies.
+                        </td>
+                        <td class="level-cell" data-level="Notable" data-score="1.25">
+                            <span class="pts-tag">1,25 pts</span><br>
+                            Encapsula la rotació en <code>char rotar(char c, int k)</code> amb prototip abans de <code>main</code> i bona sagnia (<code>style50</code>).
+                        </td>
+                        <td class="level-cell" data-level="Excel·lent" data-score="1.5">
+                            <span class="pts-tag">1,50 pts</span><br>
+                            Excel·lent modularitat, constants simbòliques (<code>ALFABET = 26</code>), bucle eficient (<code>n = strlen</code>) i estil <code>style50</code> perfecte.
+                        </td>
+                    </tr>
+
+                    <!-- CRITERI EXTRA OPCIONAL: +1.0 pt -->
+                    <tr class="bonus-row" data-criterion="EXTRA · Repte Avançat (caesar_args.c amb argc/argv)" data-max="1.0">
+                        <td class="crit-col">
+                            <div class="crit-title">⭐ EXTRA (Opcional): <code>caesar_args.c</code></div>
+                            <div class="crit-meta">
+                                <span class="weight-pill bonus">Fins a +1,0 pt</span>
+                                <span class="ca-pill">CA 2.2</span>
+                                <span class="ca-pill">CA 4.2</span>
+                            </div>
+                        </td>
+                        <td class="level-cell" data-level="No lliurat" data-score="0">
+                            <span class="pts-tag">+0,00 pts</span><br>
+                            No ha lliurat la versió avançada amb arguments de terminal (no penalitza la nota base sobre 10).
+                        </td>
+                        <td class="level-cell" data-level="Parcial" data-score="0.5">
+                            <span class="pts-tag">+0,50 pts</span><br>
+                            Llegeix <code>argv[1]</code> amb <code>atoi()</code> i comprova <code>argc != 2</code>, però no valida caràcter a caràcter (accepta <code>20x</code>).
+                        </td>
+                        <td class="level-cell" data-level="Complet" data-score="0.75">
+                            <span class="pts-tag">+0,75 pts</span><br>
+                            Valida <code>argc == 2</code> i <code>nomes_digits(argv[1])</code>, retorna <code>1</code> en error i xifra correctament.
+                        </td>
+                        <td class="level-cell" data-level="Excel·lent" data-score="1.0">
+                            <span class="pts-tag">+1,00 pt</span><br>
+                            Implementació CS50 impecable: ordre segur <code>argc != 2 || !nomes_digits</code>, cadena buida controlada, <code>return 1;</code> i <code>return 0;</code>.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <hr>
+
+    <!-- BATERIA DE PROVES DEL DOCENT -->
+    <section id="proves">
+        <h2>🧪 Bateria de Proves de Correcció (Test Suite Docent)</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Test</th>
+                        <th>Clau <code>k</code></th>
+                        <th>Text pla</th>
+                        <th>Sortida esperada</th>
+                        <th>Què verifica?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>T1</strong></td>
+                        <td><code>1</code></td>
+                        <td><code>HOLA</code></td>
+                        <td><code>Text xifrat: IPMB</code></td>
+                        <td>Rotació bàsica en majúscules.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>T2</strong></td>
+                        <td><code>3</code></td>
+                        <td><code>XYZ xyz</code></td>
+                        <td><code>Text xifrat: ABC abc</code></td>
+                        <td>Volta circular de final a inici de l'alfabet.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>T3</strong></td>
+                        <td><code>13</code></td>
+                        <td><code>hola, mon!</code></td>
+                        <td><code>Text xifrat: ubyn, zba!</code></td>
+                        <td>ROT13 (aplicar-lo dues vegades recupera l'original) + puntuació.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>T4</strong></td>
+                        <td><code>27</code></td>
+                        <td><code>Bar-Z 2026!</code></td>
+                        <td><code>Text xifrat: Cbs-A 2026!</code></td>
+                        <td>Clau superior a 26 (<code>27 % 26 = 1</code>) + dígits i guions intactes.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>T5</strong></td>
+                        <td><code>-5</code> &rarr; <code>3</code></td>
+                        <td><code>Codi!</code></td>
+                        <td>Rebutja <code>-5</code>; després <code>Text xifrat: Frgl!</code></td>
+                        <td>Validació de clau negativa amb bucle <code>do-while</code>.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>T6 (Extra)</strong></td>
+                        <td><code>./caesar_args 20x</code> / sense args</td>
+                        <td>—</td>
+                        <td><code>Ús: ./caesar_args clau</code> (<code>echo $?</code> &rarr; <code>1</code>)</td>
+                        <td>Validació estricta d'<code>argc</code>/<code>argv</code> sense <em>Segfault</em>.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- CURRICULUM -->
+    <section id="curriculum">
+        <h2>📚 Referència Curricular LOMLOE (PTD1 · 1r Batxillerat)</h2>
+        <div class="callout">
+            <strong>Criteris d'Avaluació vinculats a aquest repte:</strong>
+            <ul style="margin-top: 0.5rem; margin-bottom: 0; padding-left: 1.4rem;">
+                <li><strong>CA 1.1 / CA 1.2:</strong> Dissenyar algoritmes criptogràfics bàsics emprant operadors aritmètics (<code>%</code>), condicionals i bucles (<code>do-while</code>, <code>for</code>).</li>
+                <li><strong>CA 2.1:</strong> Manipular cadenes de caràcters i conversions entre caràcters ASCII i índexs alfabètics.</li>
+                <li><strong>CA 2.2 (Extra):</strong> Gestionar arrays de cadenes (<code>string argv[]</code>) procedents de la línia d'ordres.</li>
+                <li><strong>CA 4.1 / CA 4.2:</strong> Estructurar el codi en funcions clares (<code>rotar</code>) i oferir missatges d'ús i sortida precisos per terminal.</li>
+            </ul>
+        </div>
+    </section>
+
+    <footer>
+        <p>Instrument d'Avaluació Docent · Departament de Tecnologia i Informàtica · PTD1 (UP3) · Prof. Vicent.</p>
+    </footer>
+</main>
+
+<script>
+const ACTIVITAT = "UP3 Repte 2 · Xifratge de Cèsar (caesar.c)";
+
+document.querySelectorAll('td.level-cell').forEach(cell => {
+    cell.addEventListener('click', () => {
+        const row = cell.closest('tr');
+        row.querySelectorAll('td.level-cell').forEach(c => c.classList.remove('selected'));
+        cell.classList.add('selected');
+        actualitzarNota();
+    });
+});
+
+function formatNum(n) {
+    return n.toFixed(2).replace('.', ',');
+}
+
+function actualitzarNota() {
+    const coreRows = document.querySelectorAll('tr.rubric-row');
+    const bonusRow = document.querySelector('tr.bonus-row');
+    let baseTotal = 0;
+    let comptats = 0;
+
+    coreRows.forEach(row => {
+        const sel = row.querySelector('td.level-cell.selected');
+        if (sel) {
+            baseTotal += parseFloat(sel.dataset.score);
+            comptats++;
+        }
+    });
+
+    let bonus = 0;
+    const bonusSel = bonusRow ? bonusRow.querySelector('td.level-cell.selected') : null;
+    if (bonusSel) {
+        bonus = parseFloat(bonusSel.dataset.score);
+    }
+
+    const finalTotal = Math.min(10, baseTotal + bonus);
+    const bonusTxt = bonus > 0 ? ` (inclou +${formatNum(bonus)} extra)` : '';
+    document.getElementById('totalScore').textContent = `${formatNum(finalTotal)} / 10${bonusTxt}`;
+
+    const badge = document.getElementById('gradeLabel');
+    badge.className = 'grade-badge';
+
+    if (comptats < coreRows.length) {
+        badge.textContent = `Pendent (${comptats}/${coreRows.length})`;
+    } else if (finalTotal < 5) {
+        badge.textContent = 'Insuficient';
+        badge.classList.add('insuf');
+    } else if (finalTotal < 7) {
+        badge.textContent = 'Bàsic';
+        badge.classList.add('basic');
+    } else if (finalTotal < 9) {
+        badge.textContent = 'Notable';
+        badge.classList.add('notable');
+    } else {
+        badge.textContent = 'Excel·lent';
+        badge.classList.add('excel');
+    }
+}
+
+function reiniciarRubrica() {
+    document.querySelectorAll('td.level-cell.selected').forEach(c => c.classList.remove('selected'));
+    document.getElementById('studentName').value = '';
+    actualitzarNota();
+}
+
+function copiarResum() {
+    const nom = document.getElementById('studentName').value.trim();
+    const coreRows = document.querySelectorAll('tr.rubric-row');
+    const bonusRow = document.querySelector('tr.bonus-row');
+    let baseTotal = 0;
+    let linies = [];
+
+    if (nom) linies.push(`Alumne/a: ${nom}`);
+    linies.push(`Activitat: ${ACTIVITAT}`);
+    linies.push('----------------------------------------');
+
+    coreRows.forEach(row => {
+        const crit = row.dataset.criterion;
+        const max = parseFloat(row.dataset.max);
+        const sel = row.querySelector('td.level-cell.selected');
+        if (sel) {
+            const sc = parseFloat(sel.dataset.score);
+            baseTotal += sc;
+            linies.push(`- ${crit}: ${sel.dataset.level} (${formatNum(sc)} / ${formatNum(max)})`);
+        } else {
+            linies.push(`- ${crit}: Sense avaluar (0,00 / ${formatNum(max)})`);
+        }
+    });
+
+    let bonus = 0;
+    const bonusSel = bonusRow ? bonusRow.querySelector('td.level-cell.selected') : null;
+    if (bonusSel && parseFloat(bonusSel.dataset.score) > 0) {
+        bonus = parseFloat(bonusSel.dataset.score);
+        linies.push(`- ${bonusRow.dataset.criterion}: ${bonusSel.dataset.level} (+${formatNum(bonus)} pt extra)`);
+    }
+
+    const finalTotal = Math.min(10, baseTotal + bonus);
+    const nivell = finalTotal < 5 ? 'Insuficient' : finalTotal < 7 ? 'Bàsic' : finalTotal < 9 ? 'Notable' : 'Excel·lent';
+    linies.push('----------------------------------------');
+    linies.push(`NOTA FINAL: ${formatNum(finalTotal)} / 10 (${nivell})`);
+
+    navigator.clipboard.writeText(linies.join('\n')).then(() => {
+        const btn = document.getElementById('copyFeedbackBtn');
+        const orig = btn.textContent;
+        btn.textContent = '✅ Resum copiat!';
+        setTimeout(() => { btn.textContent = orig; }, 1800);
+    });
+}
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rúbrica d'Avaluació · UP3 Repte 3: Validador de DNI (dni.c)</title>
+    <title>Rúbrica d'Avaluació · UP3 Repte 2: Xifratge de Cèsar (caesar.c)</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -137,6 +137,7 @@
         }
         .tag.danger { color: var(--danger); border-color: rgba(244, 63, 94, 0.4); }
         .tag.accent { color: var(--accent); border-color: rgba(168, 85, 247, 0.35); }
+        .tag.warning { color: var(--warning); border-color: rgba(245, 158, 11, 0.35); }
 
         hr { border: 0; height: 1px; background: var(--border); margin: 2.25rem 0; }
         section { margin-bottom: 3rem; scroll-margin-top: 5rem; }
@@ -260,6 +261,8 @@
             border-radius: 5px;
         }
 
+        .weight-pill.bonus { background: rgba(245, 158, 11, 0.16); color: var(--warning); }
+
         .ca-pill {
             font-family: 'Fira Code', monospace;
             font-size: 0.72rem;
@@ -269,6 +272,9 @@
             padding: 0.15rem 0.45rem;
             border-radius: 5px;
         }
+
+        tr.bonus-row td { background-color: rgba(168, 85, 247, 0.04); }
+        tr.bonus-row .crit-col { background-color: rgba(168, 85, 247, 0.1); border-left: 3px solid var(--accent); }
 
         td.level-cell {
             cursor: pointer;
@@ -281,6 +287,7 @@
         td.level-cell.selected[data-level="Insuficient"] { background-color: rgba(244, 63, 94, 0.16); box-shadow: inset 0 0 0 2px var(--danger); }
         td.level-cell.selected[data-level="Bàsic"] { background-color: rgba(245, 158, 11, 0.16); box-shadow: inset 0 0 0 2px var(--warning); }
         td.level-cell.selected[data-level="Excel·lent"] { background-color: rgba(16, 185, 129, 0.16); box-shadow: inset 0 0 0 2px var(--success); }
+        tr.bonus-row td.level-cell.selected { background-color: rgba(168, 85, 247, 0.2); box-shadow: inset 0 0 0 2px var(--accent); }
 
         .pts-tag {
             display: inline-block;
@@ -363,14 +370,14 @@
 
 <nav>
     <div class="nav-container">
-        <a href="../teoria_up3_arrays.html" class="brand">👨‍🏫 Prof. Vicent <span class="teacher-pill">🔒 Ús Docent</span></a>
+        <a href="../index.html" class="brand">👨‍🏫 Prof. Vicent</a>
         <ul>
-            <li><a href="../problema_dni.html">← Enunciat</a></li>
-            <li><a href="solucionari_dni.html">🔑 Solucionari DNI</a></li>
+            <li><a href="teoria_up3_arrays.html">← Apunts UP3</a></li>
+            <li><a href="problema_caesar.html">📄 Enunciat Caesar</a></li>
             <li><a href="#rubrica">Rúbrica</a></li>
             <li><a href="#proves">Casos de Prova</a></li>
             <li><a href="#curriculum">CA LOMLOE</a></li>
-            <li><a href="rubrica_scrabble.html">Rúbrica Scrabble</a></li>
+            <li><a href="rubrica_dni.html">Rúbrica DNI &rarr;</a></li>
             <li><button class="btn-action" onclick="window.print()">🖨️ Imprimir / PDF</button></li>
         </ul>
     </div>
@@ -379,36 +386,37 @@
 <main>
     <header class="course-header">
         <div class="breadcrumbs">
-            <a href="../teoria_up3_arrays.html">PTD1 · UP3</a> / <a href="../problema_dni.html">Validador de DNI</a> /
-            <span>📋 Rúbrica d'Avaluació (LOMLOE)</span>
+            <a href="../index.html">Cursos</a> / <a href="teoria_up3_arrays.html">Programació i Tractament de Dades I · UP3</a> / <a href="problema_caesar.html">Xifratge de Cèsar</a> /
+            <span>📋 Rúbrica d'Avaluació</span>
         </div>
         <div class="header-icon">📋</div>
-        <h1>Rúbrica d'Avaluació · Repte 3: Validador de DNI (<code>dni.c</code>)</h1>
-        <p class="subtitle">Instrument d'avaluació sobre <strong>10 punts</strong> amb 4 nivells d'assoliment vinculat als Criteris d'Avaluació (CA) de <em>Programació i Tractament de Dades I</em> (1r Batxillerat · LOMLOE). Fes clic a cada nivell assolit per calcular la nota i copiar el resum de correcció per a Google Classroom.</p>
+        <h1>Rúbrica d'Avaluació · Repte 2: Xifratge de Cèsar (<code>caesar.c</code>)</h1>
+        <p class="subtitle">Criteris públics d'avaluació i autoavaluació sobre <strong>10 punts</strong> amb 4 nivells d'assoliment i fila d'ampliació opcional per al repte avançat <code>caesar_args.c</code> (<code>argc</code>/<code>argv</code>), vinculats als CA de <em>Programació i Tractament de Dades I</em> (LOMLOE).</p>
         <div class="tag-group">
-            <span class="tag danger">🔒 Instrument Docent</span>
+            <span class="tag" style="color: var(--success); border-color: rgba(16, 185, 129, 0.35);">📋 Avaluació i Autoavaluació</span>
             <span class="tag">Escala 0 – 10 punts</span>
+            <span class="tag warning">+1,0 pt opcional (caesar_args.c)</span>
             <span class="tag accent">CA 1.1 · CA 1.2 · CA 2.1 · CA 2.2 · CA 4.1 · CA 4.2</span>
         </div>
         <div class="docent-links">
-            <a class="docent-link" href="solucionari_dni.html">🔑 Obrir Solucionari del DNI</a>
+            <a class="docent-link" href="problema_caesar.html">📄 Tornar a l'Enunciat de Caesar</a>
             <a class="docent-link" href="rubrica_scrabble.html">📋 Rúbrica Scrabble</a>
-            <a class="docent-link" href="rubrica_caesar.html">📋 Rúbrica Caesar</a>
+            <a class="docent-link" href="rubrica_dni.html">📋 Rúbrica DNI</a>
         </div>
     </header>
 
     <div class="meta-grid">
         <div class="meta-card">
             <span class="meta-label">Matèria i Unitat</span>
-            <span class="meta-value">PTD1 · UP3 (Mòdul 23 i Strings)</span>
+            <span class="meta-value">Programació i Tractament de Dades I · UP3</span>
         </div>
         <div class="meta-card">
             <span class="meta-label">Evidència avaluada</span>
-            <span class="meta-value">Fitxer font <code>dni.c</code></span>
+            <span class="meta-value"><code>caesar.c</code> (+ op. <code>caesar_args.c</code>)</span>
         </div>
         <div class="meta-card">
             <span class="meta-label">Puntuació Màxima</span>
-            <span class="meta-value">10,0 punts (5 criteris)</span>
+            <span class="meta-value">10,0 pts (5 criteris + extra)</span>
         </div>
         <div class="meta-card">
             <span class="meta-label">Trams d'Assoliment</span>
@@ -420,8 +428,8 @@
 
     <!-- RÚBRICA INTERACTIVA -->
     <section id="rubrica">
-        <h2>📊 Matriu d'Avaluació Interactiva (Validador de DNI)</h2>
-        <p class="print-hide">Fes clic sobre el nivell assolit en cada fila per calcular automàticament la qualificació final i generar el feedback per a Google Classroom.</p>
+        <h2>📊 Matriu d'Avaluació Interactiva (Xifratge de Cèsar)</h2>
+        <p class="print-hide">Fes clic sobre el nivell assolit en cada fila per calcular automàticament la qualificació (la fila extra d'ampliació suma fins a +1,00 pt amb topall a 10,00).</p>
 
         <div class="grader-bar">
             <div class="grader-left">
@@ -449,143 +457,170 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <!-- CRITERI 1: 2.0 pts -->
-                    <tr class="rubric-row" data-criterion="1. Validació de longitud exacta (9) i seguretat de memòria" data-max="2.0">
+                    <!-- CRITERI 1: 1.5 pts -->
+                    <tr class="rubric-row" data-criterion="1. Compilació i validació de la clau k" data-max="1.5">
                         <td class="crit-col">
-                            <div class="crit-title">1. Longitud exacta (9) i seguretat de memòria</div>
+                            <div class="crit-title">1. Compilació i validació de la clau <code>k</code></div>
                             <div class="crit-meta">
-                                <span class="weight-pill">2,0 pts</span>
-                                <span class="ca-pill">CA 2.1</span>
-                                <span class="ca-pill">CA 2.2</span>
+                                <span class="weight-pill">1,5 pts</span>
+                                <span class="ca-pill">CA 1.2</span>
+                                <span class="ca-pill">CA 4.2</span>
                             </div>
                         </td>
                         <td class="level-cell" data-level="Insuficient" data-score="0">
                             <span class="pts-tag">0,00 pts</span><br>
-                            No compila o no comprova <code>strlen(dni) == 9</code> abans d'accedir als índexs, generant lectures fora de límits amb entrades curtes.
+                            El programa no compila o accepta claus negatives produint sortides invàlides o corruptes.
                         </td>
-                        <td class="level-cell" data-level="Bàsic" data-score="1.0">
-                            <span class="pts-tag">1,00 pts</span><br>
-                            Comprova la longitud però permet continuar l'execució sense sortir o falla amb cadenes molt curtes/buides o massa llargues.
+                        <td class="level-cell" data-level="Bàsic" data-score="0.75">
+                            <span class="pts-tag">0,75 pts</span><br>
+                            Compila i llegeix <code>k</code> amb <code>get_int</code>, però només avisa una vegada o no reitera fins rebre <code>k &gt;= 0</code>.
                         </td>
-                        <td class="level-cell" data-level="Notable" data-score="1.5">
+                        <td class="level-cell" data-level="Notable" data-score="1.25">
+                            <span class="pts-tag">1,25 pts</span><br>
+                            Compila netament i valida <code>k &gt;= 0</code> amb un bucle <code>do ... while</code> abans de demanar el text pla.
+                        </td>
+                        <td class="level-cell" data-level="Excel·lent" data-score="1.5">
                             <span class="pts-tag">1,50 pts</span><br>
-                            Comprova <code>strlen(dni) != 9</code> com a primera barrera de seguretat i rebutja qualsevol cadena més curta o més llarga.
-                        </td>
-                        <td class="level-cell" data-level="Excel·lent" data-score="2.0">
-                            <span class="pts-tag">2,00 pts</span><br>
-                            Validació primerenca i impecable amb constant simbòlica (<code>LONGITUD_DNI = 9</code>), totalment immune a cadenes buides o fora de rang.
+                            Compila sense avisos; validació robusta (<code>do ... while</code>), prompts exactes i sortida neta acabada en <code>\n</code>.
                         </td>
                     </tr>
 
-                    <!-- CRITERI 2: 2.0 pts -->
-                    <tr class="rubric-row" data-criterion="2. Validació del format: 8 dígits i lletra final" data-max="2.0">
+                    <!-- CRITERI 2: 3.0 pts -->
+                    <tr class="rubric-row" data-criterion="2. Algorisme de rotació circular (p + k) % 26 i ASCII" data-max="3.0">
                         <td class="crit-col">
-                            <div class="crit-title">2. Format: 8 dígits (<code>isdigit</code>) i lletra (<code>isalpha</code>)</div>
+                            <div class="crit-title">2. Algorisme circular <code>(p + k) % 26</code> i ASCII</div>
                             <div class="crit-meta">
-                                <span class="weight-pill">2,0 pts</span>
+                                <span class="weight-pill">3,0 pts</span>
+                                <span class="ca-pill">CA 1.1</span>
+                                <span class="ca-pill">CA 2.1</span>
+                            </div>
+                        </td>
+                        <td class="level-cell" data-level="Insuficient" data-score="0">
+                            <span class="pts-tag">0,00 pts</span><br>
+                            Aplica <code>(c + k) % 26</code> directament sobre ASCII sense restar la base, o no aconsegueix fer la volta de <code>Z</code> a <code>A</code>.
+                        </td>
+                        <td class="level-cell" data-level="Bàsic" data-score="1.5">
+                            <span class="pts-tag">1,50 pts</span><br>
+                            Rota correctament per a claus petites (ex. restant <code>26</code> amb un <code>if</code>) o empra números màgics (<code>65</code>, <code>97</code>), però no generalitza bé.
+                        </td>
+                        <td class="level-cell" data-level="Notable" data-score="2.4">
+                            <span class="pts-tag">2,40 pts</span><br>
+                            Aplica correctament <code>((c - 'A') + k) % 26 + 'A'</code> i equivalent en minúscules, resolent la volta circular sense errors.
+                        </td>
+                        <td class="level-cell" data-level="Excel·lent" data-score="3.0">
+                            <span class="pts-tag">3,00 pts</span><br>
+                            Fórmula circular impecable, sense duplicació innecessària, i amb normalització preventiva <code>k % 26</code> contra desbordaments.
+                        </td>
+                    </tr>
+
+                    <!-- CRITERI 3: 2.5 pts -->
+                    <tr class="rubric-row" data-criterion="3. Preservació de majúscules, minúscules i no alfabètics" data-max="2.5">
+                        <td class="crit-col">
+                            <div class="crit-title">3. Majúscules, minúscules i caràcters no alfabètics</div>
+                            <div class="crit-meta">
+                                <span class="weight-pill">2,5 pts</span>
                                 <span class="ca-pill">CA 1.2</span>
                                 <span class="ca-pill">CA 2.1</span>
                             </div>
                         </td>
                         <td class="level-cell" data-level="Insuficient" data-score="0">
                             <span class="pts-tag">0,00 pts</span><br>
-                            No verifica si els 8 primers caràcters són dígits ni si l'últim és una lletra (accepta lletres al mig o 9 números).
-                        </td>
-                        <td class="level-cell" data-level="Bàsic" data-score="1.0">
-                            <span class="pts-tag">1,00 pts</span><br>
-                            Valida només una de les dues parts (els dígits o la lletra) o té un error de límit al bucle (ex. comprova només 7 dígits).
-                        </td>
-                        <td class="level-cell" data-level="Notable" data-score="1.5">
-                            <span class="pts-tag">1,50 pts</span><br>
-                            Verifica correctament tots 8 dígits (<code>i = 0..7</code>) amb <code>isdigit()</code> i la novena posició (<code>dni[8]</code>) amb <code>isalpha()</code>.
-                        </td>
-                        <td class="level-cell" data-level="Excel·lent" data-score="2.0">
-                            <span class="pts-tag">2,00 pts</span><br>
-                            Validació completa, encapsulada en funció booleana (<code>format_valid</code> / <code>te_digits_valids</code>) i sense cap número màgic.
-                        </td>
-                    </tr>
-
-                    <!-- CRITERI 3: 2.0 pts -->
-                    <tr class="rubric-row" data-criterion="3. Extracció del número de 8 xifres (ASCII / atoi)" data-max="2.0">
-                        <td class="crit-col">
-                            <div class="crit-title">3. Extracció del número de 8 xifres</div>
-                            <div class="crit-meta">
-                                <span class="weight-pill">2,0 pts</span>
-                                <span class="ca-pill">CA 1.1</span>
-                                <span class="ca-pill">CA 2.1</span>
-                            </div>
-                        </td>
-                        <td class="level-cell" data-level="Insuficient" data-score="0">
-                            <span class="pts-tag">0,00 pts</span><br>
-                            No aconsegueix convertir els 8 caràcters a enter (ex. oblida restar <code>'0'</code> o barreja codis ASCII amb dígits).
-                        </td>
-                        <td class="level-cell" data-level="Bàsic" data-score="1.0">
-                            <span class="pts-tag">1,00 pts</span><br>
-                            Obté el número però falla amb DNI que comencen per zero (<code>00000000T</code>, <code>01234567L</code>) o demana el número a part.
-                        </td>
-                        <td class="level-cell" data-level="Notable" data-score="1.5">
-                            <span class="pts-tag">1,50 pts</span><br>
-                            Extreu correctament l'enter dels 8 dígits (amb <code>atoi(dni)</code> un cop validat o bucle manual), suportant zeros a l'esquerra.
-                        </td>
-                        <td class="level-cell" data-level="Excel·lent" data-score="2.0">
-                            <span class="pts-tag">2,00 pts</span><br>
-                            Implementa una funció neta <code>extreure_numero()</code> amb aritmètica ASCII (<code>numero = numero * 10 + (dni[i] - '0')</code>), suportant tots els casos.
-                        </td>
-                    </tr>
-
-                    <!-- CRITERI 4: 2.5 pts -->
-                    <tr class="rubric-row" data-criterion="4. Algorisme mòdul 23, taula de lletres i majúscules/minúscules" data-max="2.5">
-                        <td class="crit-col">
-                            <div class="crit-title">4. Mòdul 23, taula de lletres i caixa (<code>toupper</code>)</div>
-                            <div class="crit-meta">
-                                <span class="weight-pill">2,5 pts</span>
-                                <span class="ca-pill">CA 2.2</span>
-                                <span class="ca-pill">CA 1.1</span>
-                            </div>
-                        </td>
-                        <td class="level-cell" data-level="Insuficient" data-score="0">
-                            <span class="pts-tag">0,00 pts</span><br>
-                            No aplica <code>numero % 23</code> correctament o la taula de lletres oficial conté errors greus que invaliden el resultat.
+                            Altera espais o signes de puntuació, o només funciona amb un sol tipus de caixa (només majúscules o només minúscules).
                         </td>
                         <td class="level-cell" data-level="Bàsic" data-score="1.25">
                             <span class="pts-tag">1,25 pts</span><br>
-                            Calcula bé el mòdul 23 (o fa un <code>switch</code> llarg en lloc d'un array/string), però falla si la lletra ve en minúscula (<code>12345678z</code>).
+                            Respecta majúscules/minúscules però modifica algun signe, o bé converteix tot el missatge a majúscules abans de xifrar.
                         </td>
                         <td class="level-cell" data-level="Notable" data-score="2.0">
                             <span class="pts-tag">2,00 pts</span><br>
-                            Utilitza el string/array <code>"TRWAGMYFPDXBNJZSQVHLCKE"</code> indexat amb <code>numero % 23</code> i compara amb <code>toupper(dni[8])</code>.
+                            Respecta fidelment majúscules, minúscules, espais, números i puntuació mitjançant <code>isupper()</code> i <code>islower()</code>.
                         </td>
                         <td class="level-cell" data-level="Excel·lent" data-score="2.5">
                             <span class="pts-tag">2,50 pts</span><br>
-                            Taula constant <code>const char LLETRES[]</code>, càlcul encapsulat en funció <code>calcular_lletra()</code> i superació del 100% dels tests (majúscules, minúscules, residus 0 i 22).
+                            Tractament net i clar de tots els caràcters (<code>isalpha</code> / <code>isupper</code> / <code>islower</code>), preservant intacta qualsevol frase complexa.
                         </td>
                     </tr>
 
-                    <!-- CRITERI 5: 1.5 pts -->
-                    <tr class="rubric-row" data-criterion="5. Modularitat, diagnòstic clar a l'usuari i estil" data-max="1.5">
+                    <!-- CRITERI 4: 1.5 pts -->
+                    <tr class="rubric-row" data-criterion="4. Claus grans (k &gt; 26, k = 0) i exactitud de sortida" data-max="1.5">
                         <td class="crit-col">
-                            <div class="crit-title">5. Modularitat, diagnòstic a l'usuari i estil</div>
+                            <div class="crit-title">4. Claus grans (<code>k &gt; 26</code>, <code>k = 0</code>) i exactitud</div>
                             <div class="crit-meta">
                                 <span class="weight-pill">1,5 pts</span>
-                                <span class="ca-pill">CA 4.1</span>
+                                <span class="ca-pill">CA 1.1</span>
                                 <span class="ca-pill">CA 4.2</span>
                             </div>
                         </td>
                         <td class="level-cell" data-level="Insuficient" data-score="0">
                             <span class="pts-tag">0,00 pts</span><br>
-                            Codi desestructurat, sense funcions ni comentaris i amb missatges poc clars o absents.
+                            Falla amb <code>k = 27</code> o <code>k = 13</code> (ROT13 no reversible) o mostra caràcters sobrants/incomplets.
                         </td>
                         <td class="level-cell" data-level="Bàsic" data-score="0.75">
                             <span class="pts-tag">0,75 pts</span><br>
-                            Tot dins de <code>main()</code> amb missatge genèric (només <code>DNI VÀLID</code> / <code>DNI INVÀLID</code>), sagnia acceptable.
+                            Funciona amb claus <code>1..25</code> però falla en algun cas límit (<code>k = 0</code>, <code>k = 26</code> o <code>k &gt; 26</code>).
                         </td>
                         <td class="level-cell" data-level="Notable" data-score="1.25">
                             <span class="pts-tag">1,25 pts</span><br>
-                            Bona modularitat (2+ funcions amb prototips), distingeix error de format i error de lletra, i segueix <code>style50</code>.
+                            Supera claus <code>0</code>, <code>1</code>, <code>13</code> (reversible) i <code>27</code> amb sortides exactes, amb petits detalls de format.
                         </td>
                         <td class="level-cell" data-level="Excel·lent" data-score="1.5">
                             <span class="pts-tag">1,50 pts</span><br>
-                            Excel·lent descomposició funcional, constants clares, diagnòstic específic de cada error (longitud, dígits, lletra) i estil <code>style50</code> impecable.
+                            Supera el 100% de la bateria de proves (incloses claus grans i reversibilitat ROT13) amb sortida exacta <code>Text xifrat: ...</code>.
+                        </td>
+                    </tr>
+
+                    <!-- CRITERI 5: 1.5 pts -->
+                    <tr class="rubric-row" data-criterion="5. Modularitat (rotar), llegibilitat i estil" data-max="1.5">
+                        <td class="crit-col">
+                            <div class="crit-title">5. Modularitat (<code>rotar()</code>), llegibilitat i estil</div>
+                            <div class="crit-meta">
+                                <span class="weight-pill">1,5 pts</span>
+                                <span class="ca-pill">CA 4.1</span>
+                            </div>
+                        </td>
+                        <td class="level-cell" data-level="Insuficient" data-score="0">
+                            <span class="pts-tag">0,00 pts</span><br>
+                            Codi desorganitzat, sense sagnia consistent ni comentaris, difícil de seguir.
+                        </td>
+                        <td class="level-cell" data-level="Bàsic" data-score="0.75">
+                            <span class="pts-tag">0,75 pts</span><br>
+                            Codi llegible però implementat íntegrament dins de <code>main()</code> sense descomposició en funcions pròpies.
+                        </td>
+                        <td class="level-cell" data-level="Notable" data-score="1.25">
+                            <span class="pts-tag">1,25 pts</span><br>
+                            Encapsula la rotació en <code>char rotar(char c, int k)</code> amb prototip abans de <code>main</code> i bona sagnia (<code>style50</code>).
+                        </td>
+                        <td class="level-cell" data-level="Excel·lent" data-score="1.5">
+                            <span class="pts-tag">1,50 pts</span><br>
+                            Excel·lent modularitat, constants simbòliques (<code>ALFABET = 26</code>), bucle eficient (<code>n = strlen</code>) i estil <code>style50</code> perfecte.
+                        </td>
+                    </tr>
+
+                    <!-- CRITERI EXTRA OPCIONAL: +1.0 pt -->
+                    <tr class="bonus-row" data-criterion="EXTRA · Repte Avançat (caesar_args.c amb argc/argv)" data-max="1.0">
+                        <td class="crit-col">
+                            <div class="crit-title">⭐ EXTRA (Opcional): <code>caesar_args.c</code></div>
+                            <div class="crit-meta">
+                                <span class="weight-pill bonus">Fins a +1,0 pt</span>
+                                <span class="ca-pill">CA 2.2</span>
+                                <span class="ca-pill">CA 4.2</span>
+                            </div>
+                        </td>
+                        <td class="level-cell" data-level="No lliurat" data-score="0">
+                            <span class="pts-tag">+0,00 pts</span><br>
+                            No ha lliurat la versió avançada amb arguments de terminal (no penalitza la nota base sobre 10).
+                        </td>
+                        <td class="level-cell" data-level="Parcial" data-score="0.5">
+                            <span class="pts-tag">+0,50 pts</span><br>
+                            Llegeix <code>argv[1]</code> amb <code>atoi()</code> i comprova <code>argc != 2</code>, però no valida caràcter a caràcter (accepta <code>20x</code>).
+                        </td>
+                        <td class="level-cell" data-level="Complet" data-score="0.75">
+                            <span class="pts-tag">+0,75 pts</span><br>
+                            Valida <code>argc == 2</code> i <code>nomes_digits(argv[1])</code>, retorna <code>1</code> en error i xifra correctament.
+                        </td>
+                        <td class="level-cell" data-level="Excel·lent" data-score="1.0">
+                            <span class="pts-tag">+1,00 pt</span><br>
+                            Implementació CS50 impecable: ordre segur <code>argc != 2 || !nomes_digits</code>, cadena buida controlada, <code>return 1;</code> i <code>return 0;</code>.
                         </td>
                     </tr>
                 </tbody>
@@ -597,14 +632,14 @@
 
     <!-- BATERIA DE PROVES DEL DOCENT -->
     <section id="proves">
-        <h2>🧪 Bateria de Proves de Correcció (Test Suite Docent)</h2>
+        <h2>🧪 Bateria de Casos de Prova de Verificació</h2>
         <div class="table-wrap">
             <table>
                 <thead>
                     <tr>
                         <th>Test</th>
-                        <th>Entrada DNI</th>
-                        <th>Càlcul mòdul 23</th>
+                        <th>Clau <code>k</code></th>
+                        <th>Text pla</th>
                         <th>Sortida esperada</th>
                         <th>Què verifica?</th>
                     </tr>
@@ -612,45 +647,45 @@
                 <tbody>
                     <tr>
                         <td><strong>T1</strong></td>
-                        <td><code>12345678Z</code></td>
-                        <td><code>12345678 % 23 = 14</code> &rarr; <code>Z</code></td>
-                        <td><code>DNI VÀLID</code></td>
-                        <td>Cas estàndard en majúscula.</td>
+                        <td><code>1</code></td>
+                        <td><code>HOLA</code></td>
+                        <td><code>Text xifrat: IPMB</code></td>
+                        <td>Rotació bàsica en majúscules.</td>
                     </tr>
                     <tr>
                         <td><strong>T2</strong></td>
-                        <td><code>41526374n</code></td>
-                        <td><code>41526374 % 23 = 12</code> &rarr; <code>N</code></td>
-                        <td><code>DNI VÀLID</code></td>
-                        <td>Acceptació de lletra minúscula (<code>toupper</code>).</td>
+                        <td><code>3</code></td>
+                        <td><code>XYZ xyz</code></td>
+                        <td><code>Text xifrat: ABC abc</code></td>
+                        <td>Volta circular de final a inici de l'alfabet.</td>
                     </tr>
                     <tr>
                         <td><strong>T3</strong></td>
-                        <td><code>00000000T</code> i <code>01234567L</code></td>
-                        <td><code>0 % 23 = 0</code> (<code>T</code>) / <code>19</code> (<code>L</code>)</td>
-                        <td><code>DNI VÀLID</code></td>
-                        <td>Zeros a l'esquerra i índex extrem <code>0</code>.</td>
+                        <td><code>13</code></td>
+                        <td><code>hola, mon!</code></td>
+                        <td><code>Text xifrat: ubyn, zba!</code></td>
+                        <td>ROT13 (aplicar-lo dues vegades recupera l'original) + puntuació.</td>
                     </tr>
                     <tr>
                         <td><strong>T4</strong></td>
-                        <td><code>87654321A</code></td>
-                        <td><code>87654321 % 23 = 10</code> &rarr; hauria de ser <code>X</code></td>
-                        <td><code>DNI INVÀLID</code> (lletra errònia)</td>
-                        <td>Detecció de lletra de control falsa amb format correcte.</td>
+                        <td><code>27</code></td>
+                        <td><code>Bar-Z 2026!</code></td>
+                        <td><code>Text xifrat: Cbs-A 2026!</code></td>
+                        <td>Clau superior a 26 (<code>27 % 26 = 1</code>) + dígits i guions intactes.</td>
                     </tr>
                     <tr>
                         <td><strong>T5</strong></td>
-                        <td><code>1234Z</code> / <code>123456789Z</code></td>
-                        <td>Longitud 5 / Longitud 10</td>
-                        <td><code>DNI INVÀLID</code> (longitud)</td>
-                        <td>Control previ de <code>strlen == 9</code> sense accés fora de rang.</td>
+                        <td><code>-5</code> &rarr; <code>3</code></td>
+                        <td><code>Codi!</code></td>
+                        <td>Rebutja <code>-5</code>; després <code>Text xifrat: Frgl!</code></td>
+                        <td>Validació de clau negativa amb bucle <code>do-while</code>.</td>
                     </tr>
                     <tr>
-                        <td><strong>T6</strong></td>
-                        <td><code>1234A678Z</code> / <code>123456789</code></td>
-                        <td>Lletra als dígits / dígit al final</td>
-                        <td><code>DNI INVÀLID</code> (format)</td>
-                        <td>Validació estricta amb <code>isdigit</code> i <code>isalpha</code>.</td>
+                        <td><strong>T6 (Extra)</strong></td>
+                        <td><code>./caesar_args 20x</code> / sense args</td>
+                        <td>—</td>
+                        <td><code>Ús: ./caesar_args clau</code> (<code>echo $?</code> &rarr; <code>1</code>)</td>
+                        <td>Validació estricta d'<code>argc</code>/<code>argv</code> sense <em>Segfault</em>.</td>
                     </tr>
                 </tbody>
             </table>
@@ -659,29 +694,29 @@
 
     <!-- CURRICULUM -->
     <section id="curriculum">
-        <h2>📚 Referència Curricular LOMLOE (PTD1 · 1r Batxillerat)</h2>
+        <h2>📚 Referència Curricular LOMLOE (Programació i Tractament de Dades I · 1r Batxillerat)</h2>
         <div class="callout">
             <strong>Criteris d'Avaluació vinculats a aquest repte:</strong>
             <ul style="margin-top: 0.5rem; margin-bottom: 0; padding-left: 1.4rem;">
-                <li><strong>CA 1.1 / CA 1.2:</strong> Implementar un algorisme de validació del món real (dígit de control mòdul 23) mitjançant bucles <code>for</code>, condicionals i funcions booleanes.</li>
-                <li><strong>CA 2.1:</strong> Manipular cadenes de caràcters i convertir seqüències de dígits ASCII en valors enters (<code>int</code>).</li>
-                <li><strong>CA 2.2:</strong> Utilitzar una taula de consulta (<code>LLETRES[23]</code>) per validar dades en temps constant respectant els límits de memòria.</li>
-                <li><strong>CA 4.1 / CA 4.2:</strong> Modularitzar el codi per facilitar-ne el manteniment i oferir missatges de diagnòstic clars i útils a l'usuari final.</li>
+                <li><strong>CA 1.1 / CA 1.2:</strong> Dissenyar algoritmes criptogràfics bàsics emprant operadors aritmètics (<code>%</code>), condicionals i bucles (<code>do-while</code>, <code>for</code>).</li>
+                <li><strong>CA 2.1:</strong> Manipular cadenes de caràcters i conversions entre caràcters ASCII i índexs alfabètics.</li>
+                <li><strong>CA 2.2 (Extra):</strong> Gestionar arrays de cadenes (<code>string argv[]</code>) procedents de la línia d'ordres.</li>
+                <li><strong>CA 4.1 / CA 4.2:</strong> Estructurar el codi en funcions clares (<code>rotar</code>) i oferir missatges d'ús i sortida precisos per terminal.</li>
             </ul>
         </div>
     </section>
 
     <footer>
-        <p>Instrument d'Avaluació Docent · Departament de Tecnologia i Informàtica · PTD1 (UP3) · Prof. Vicent.</p>
+        <p>Desembre 2026 &middot; &copy; Vicent Cardona | IES Quartó de Portmany | <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca" target="_blank" rel="noopener noreferrer" style="color: var(--primary); text-decoration: none;">CC BY-NC-SA 4.0</a></p>
     </footer>
 </main>
 
 <script>
-const ACTIVITAT = "UP3 Repte 3 · Validador de DNI (dni.c)";
+const ACTIVITAT = "UP3 Repte 2 · Xifratge de Cèsar (caesar.c)";
 
 document.querySelectorAll('td.level-cell').forEach(cell => {
     cell.addEventListener('click', () => {
-        const row = cell.closest('tr.rubric-row');
+        const row = cell.closest('tr');
         row.querySelectorAll('td.level-cell').forEach(c => c.classList.remove('selected'));
         cell.classList.add('selected');
         actualitzarNota();
@@ -693,31 +728,41 @@ function formatNum(n) {
 }
 
 function actualitzarNota() {
-    const rows = document.querySelectorAll('tr.rubric-row');
-    let total = 0;
+    const coreRows = document.querySelectorAll('tr.rubric-row');
+    const bonusRow = document.querySelector('tr.bonus-row');
+    let baseTotal = 0;
     let comptats = 0;
 
-    rows.forEach(row => {
+    coreRows.forEach(row => {
         const sel = row.querySelector('td.level-cell.selected');
         if (sel) {
-            total += parseFloat(sel.dataset.score);
+            baseTotal += parseFloat(sel.dataset.score);
             comptats++;
         }
     });
 
-    document.getElementById('totalScore').textContent = `${formatNum(total)} / 10`;
+    let bonus = 0;
+    const bonusSel = bonusRow ? bonusRow.querySelector('td.level-cell.selected') : null;
+    if (bonusSel) {
+        bonus = parseFloat(bonusSel.dataset.score);
+    }
+
+    const finalTotal = Math.min(10, baseTotal + bonus);
+    const bonusTxt = bonus > 0 ? ` (inclou +${formatNum(bonus)} extra)` : '';
+    document.getElementById('totalScore').textContent = `${formatNum(finalTotal)} / 10${bonusTxt}`;
+
     const badge = document.getElementById('gradeLabel');
     badge.className = 'grade-badge';
 
-    if (comptats < rows.length) {
-        badge.textContent = `Pendent (${comptats}/${rows.length})`;
-    } else if (total < 5) {
+    if (comptats < coreRows.length) {
+        badge.textContent = `Pendent (${comptats}/${coreRows.length})`;
+    } else if (finalTotal < 5) {
         badge.textContent = 'Insuficient';
         badge.classList.add('insuf');
-    } else if (total < 7) {
+    } else if (finalTotal < 7) {
         badge.textContent = 'Bàsic';
         badge.classList.add('basic');
-    } else if (total < 9) {
+    } else if (finalTotal < 9) {
         badge.textContent = 'Notable';
         badge.classList.add('notable');
     } else {
@@ -734,30 +779,39 @@ function reiniciarRubrica() {
 
 function copiarResum() {
     const nom = document.getElementById('studentName').value.trim();
-    const rows = document.querySelectorAll('tr.rubric-row');
-    let total = 0;
+    const coreRows = document.querySelectorAll('tr.rubric-row');
+    const bonusRow = document.querySelector('tr.bonus-row');
+    let baseTotal = 0;
     let linies = [];
 
     if (nom) linies.push(`Alumne/a: ${nom}`);
     linies.push(`Activitat: ${ACTIVITAT}`);
     linies.push('----------------------------------------');
 
-    rows.forEach(row => {
+    coreRows.forEach(row => {
         const crit = row.dataset.criterion;
         const max = parseFloat(row.dataset.max);
         const sel = row.querySelector('td.level-cell.selected');
         if (sel) {
             const sc = parseFloat(sel.dataset.score);
-            total += sc;
+            baseTotal += sc;
             linies.push(`- ${crit}: ${sel.dataset.level} (${formatNum(sc)} / ${formatNum(max)})`);
         } else {
             linies.push(`- ${crit}: Sense avaluar (0,00 / ${formatNum(max)})`);
         }
     });
 
-    const nivell = total < 5 ? 'Insuficient' : total < 7 ? 'Bàsic' : total < 9 ? 'Notable' : 'Excel·lent';
+    let bonus = 0;
+    const bonusSel = bonusRow ? bonusRow.querySelector('td.level-cell.selected') : null;
+    if (bonusSel && parseFloat(bonusSel.dataset.score) > 0) {
+        bonus = parseFloat(bonusSel.dataset.score);
+        linies.push(`- ${bonusRow.dataset.criterion}: ${bonusSel.dataset.level} (+${formatNum(bonus)} pt extra)`);
+    }
+
+    const finalTotal = Math.min(10, baseTotal + bonus);
+    const nivell = finalTotal < 5 ? 'Insuficient' : finalTotal < 7 ? 'Bàsic' : finalTotal < 9 ? 'Notable' : 'Excel·lent';
     linies.push('----------------------------------------');
-    linies.push(`NOTA FINAL: ${formatNum(total)} / 10 (${nivell})`);
+    linies.push(`NOTA FINAL: ${formatNum(finalTotal)} / 10 (${nivell})`);
 
     navigator.clipboard.writeText(linies.join('\n')).then(() => {
         const btn = document.getElementById('copyFeedbackBtn');

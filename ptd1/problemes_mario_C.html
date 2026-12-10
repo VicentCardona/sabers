@@ -431,6 +431,7 @@
             <li><a href="#pistes-less">Pistes Pas a Pas</a></li>
             <li><a href="#mario-more">Repte 2: Mario More</a></li>
             <li><a href="#pistes-more">Pistes Doble Piràmide</a></li>
+            <li><a href="teoria_up3_arrays.html">UP3: Arrays &rarr;</a></li>
         </ul>
     </div>
 </nav>
@@ -438,14 +439,14 @@
 <main>
     <header class="course-header">
         <div class="breadcrumbs">
-            <a href="../index.html">Cursos</a> / <a href="teoria_up2_C.html">Programació i Tractament de Dades 1</a> /
+            <a href="../index.html">Cursos</a> / <a href="../index.html#ptd1-index">Programació i Tractament de Dades I</a> /
             <span>CS50 Problem Set 1 · Mario</span>
         </div>
         <div class="header-icon">🍄</div>
         <h1>Problema CS50: Les Piràmides de Super Mario Bros.</h1>
-        <p class="subtitle"> Adaptació en català del clàssic problema <strong>Mario</strong> de <em>Harvard CS50x (Problem Set 1)</em>. Aprofundeix en la validació d'entrades per teclat i el control de bucles imbricats en C recreant les icòniques piràmides de blocs amb coixinets (<code>#</code>).</p>
+        <p class="subtitle">Adaptació en català del clàssic problema <strong>Mario</strong> de <em>Harvard CS50x (Problem Set 1)</em>. Aprofundeix en la validació d'entrades per teclat i el control de bucles imbricats en C recreant les icòniques piràmides de blocs amb coixinets (<code>#</code>).</p>
         <div class="tag-group">
-            <span class="tag">Programació i Tractament de Dades 1</span>
+            <span class="tag">Programació i Tractament de Dades I</span>
             <span class="tag">CS50x · Llenguatge C</span>
             <span class="tag easy">Versió 1: Mario Less (Menys Còmode)</span>
             <span class="tag hard">Versió 2: Mario More (Més Còmode)</span>
@@ -505,7 +506,7 @@
                 <li>El programa ha de demanar a l'usuari l'altura (<code>Height: </code>) de la piràmide utilitzant <code>get_int</code>.</li>
                 <li>L'altura ha de ser un <strong>nombre enter positiu entre 1 i 8, ambdós inclosos</strong>.</li>
                 <li>Si l'usuari introdueix un valor menor que 1 o major que 8, el programa ha de <strong>tornar a demanar l'altura una vegada i una altra</strong> fins que l'usuari introduïsca un enter vàlid entre 1 i 8.</li>
-                <li>Un cop rebuda una altura vàlida $n$, el programa ha d'imprimir una piràmide de $n$ files d'altura, <strong>alineada a la dreta</strong> utilitzant espais en blanc a l'esquerra i caràcters <code>#</code> per als blocs.</li>
+                <li>Un cop rebuda una altura vàlida <code>n</code>, el programa ha d'imprimir una piràmide de <code>n</code> files d'altura, <strong>alineada a la dreta</strong> utilitzant espais en blanc a l'esquerra i caràcters <code>#</code> per als blocs.</li>
             </ul>
         </div>
 
@@ -570,7 +571,7 @@ Height: <span class="input-user">4</span>
             <h3>1. Demanar l'altura a l'usuari i validar-la</h3>
             <p>Primer de tot, modifica el programa perquè simplement demane l'altura a l'usuari. Si l'usuari no introdueix un nombre enter positiu entre 1 i 8 (ambdós inclosos), torna-li a demanar l'altura fins que ho faça bé.</p>
             <ul>
-                <li>Recorda que <code>get_int</code> (de la llibreria <code>cs50.h</code>) ja s'encarrega de rebutjar text com <code>"gat"</code> o nombres amb decimals, però tu has de comprovar que el nombre enter estiga en el rang $[1, 8]$.</li>
+                <li>Recorda que <code>get_int</code> (de la llibreria <code>cs50.h</code>) ja s'encarrega de rebutjar text com <code>"gat"</code> o nombres amb decimals, però tu has de comprovar que el nombre enter estiga en el rang <code>[1, 8]</code>.</li>
                 <li>Un bucle <code>do ... while</code> és ideal per a aquesta tasca, perquè <strong>primer executa</strong> la pregunta almenys una vegada i <strong>després comprova</strong> si la resposta és invàlida per repetir-la.</li>
             </ul>
 
@@ -612,7 +613,7 @@ Height: <span class="input-user">4</span>
             <ul>
                 <li>A la primera fila (si comencem a comptar per <code>fila = 0</code>), imprimim <strong>1</strong> coixinet (<code>fila + 1</code>).</li>
                 <li>A la segona fila (<code>fila = 1</code>), imprimim <strong>2</strong> coixinets (<code>fila + 1</code>).</li>
-                <li>A l'última fila (<code>fila = n - 1</code>), imprimim <strong>$n$</strong> coixinets.</li>
+                <li>A l'última fila (<code>fila = n - 1</code>), imprimim <strong><code>n</code></strong> coixinets.</li>
                 <li>No oblides imprimir un salt de línia (<code>\n</code>) al final de cada fila!</li>
             </ul>
 
@@ -650,7 +651,7 @@ Height: <span class="input-user">4</span>
 <span class="dot-helper">.</span><span class="brick">#######</span>
 <span class="brick">########</span></div>
 
-            <p>Analitza la matemàtica d'una piràmide d'altura $n = 8$:</p>
+            <p>Analitza la matemàtica d'una piràmide d'altura <code>n = 8</code>:</p>
             <table>
                 <thead>
                     <tr>
@@ -844,7 +845,7 @@ Height: <span class="input-user">1</span>
     </section>
 
     <footer>
-        <p>Departament de Tecnologia i Informàtica · Programació i Tractament de Dades 1 (Adaptació CS50x Harvard: Mario Less &amp; More) · Prof. Vicent.</p>
+        <p>Desembre 2026 &middot; &copy; Vicent Cardona | IES Quartó de Portmany | <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca" target="_blank" rel="noopener noreferrer" style="color: var(--primary); text-decoration: none;">CC BY-NC-SA 4.0</a></p>
     </footer>
 </main>
 

@@ -3,12 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tecnologia i Enginyeria | Prof. Vicent Cardona</title>
-    <meta name="description" content="Apunts teòrics de Tecnologia i Enginyeria segons els Sabers Bàsics.">
+    <title>Tecnologia i Enginyeria I i II | Prof. Vicent Cardona</title>
+    <meta name="description" content="Repositori teòric i laboratori digital de Tecnologia i Enginyeria I (1r Batxillerat) i Tecnologia i Enginyeria II (2n Batxillerat).">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <style>
+        .resource-pending {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            opacity: 0.6;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        .subject-divider-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 1.25rem;
+        }
+    </style>
 </head>
 <body class="course-page">
     
@@ -17,9 +33,9 @@
             <span class="logo">Prof. Vicent</span>
             <ul class="nav-links">
                 <li><a href="index.html">← Tots els Cursos</a></li>
-                <li><a href="#mec" class="active">Sistemes Mecànics</a></li>
-                <li><a href="#elec">Sistemes Elèctrics/Electrònics</a></li>
-                <li><a href="#auto">Sistemes Automàtics</a></li>
+                <li><a href="#te2" class="active">Tecnologia i Enginyeria II</a></li>
+                <li><a href="#te1">Tecnologia i Enginyeria I</a></li>
+                <li><a href="simulador.html">🔌 Simulador Lògic</a></li>
             </ul>
         </div>
     </nav>
@@ -28,59 +44,119 @@
         
         <header class="page-header course-header">
             <div class="breadcrumb">
-                <a href="index.html">Cursos</a> / <span>Tecnologia i Enginyeria</span>
+                <a href="index.html">Cursos</a> / <span>Tecnologia i Enginyeria I i II</span>
             </div>
             <div class="header-icon">⚙️</div>
-            <h1 class="title-serif">Tecnologia i Enginyeria (Batxillerat)</h1>
-            <p class="subtitle">Repositori teòric central de l'assignatura. Aquí trobaràs el desenvolupament conceptual dels Sabers Bàsics desglossats per mòduls tècnics, separats de les instruccions específiques de les pràctiques de taller o laboratori.</p>
+            <h1 class="title-serif">Tecnologia i Enginyeria I i II</h1>
+            <p class="subtitle">Repositori teòric i laboratori virtual de les matèries de Batxillerat: <strong>Tecnologia i Enginyeria II</strong> (2n Batxillerat / PAU) i <strong>Tecnologia i Enginyeria I</strong> (1r Batxillerat), organitzats per unitats de programació i sabers bàsics.</p>
+            <div class="course-meta">
+                <span class="badge badge-yellow">Tecnologia i Enginyeria I · 1r Batx</span>
+                <span class="badge badge-red">Tecnologia i Enginyeria II · 2n Batx</span>
+            </div>
         </header>
 
         <hr class="divider">
 
-        <!-- Saber D: Sistemes Elèctrics i Electrònics -->
-        <section id="elec" class="section">
+        <!-- TECNOLOGIA I ENGINYERIA II (2n Batxillerat) -->
+        <section id="te2" class="section">
+            <div class="section-header">
+                <h2>⚙️ Tecnologia i Enginyeria II</h2>
+                <span class="badge badge-red">2n Batxillerat · PAU</span>
+            </div>
+
             <div class="module-card">
                 <div class="module-header">
-                    <div class="module-badge badge-blue">Saber Bàsic D</div>
-                    <h3>Sistemes Elèctrics i Electrònics</h3>
+                    <div class="module-badge badge-blue">UP1 · Sistemes Digitals</div>
+                    <h3>Electrònica Digital Combinacional i Seqüencial</h3>
                 </div>
                 <div class="module-body">
-                    <p>Estudi fonamental de l'energia elèctrica, des dels circuits clàssics de corrent continu (CC) i altern (CA) fins als profunds fonaments de l'<strong>electrònica digital</strong>, portes lògiques i arquitectura d'ordinadors.</p>
+                    <p>Desenvolupament complet de l'<strong>electrònica digital</strong> de 2n de Batxillerat: sistemes de numeració, portes lògiques, àlgebra de Boole, simplificació amb Mapes de Karnaugh, implementació NAND/NOR, biestables, registres i comptadors.</p>
 
                     <div class="resource-list">
-                        <h4>Suport Teòric Actiu</h4>
+                        <h4>Recursos Actius</h4>
                         <ul>
-                            <li><a href="teoria_electronica_digital.html" class="resource-link"><span class="icon">📗</span> Teoria: Electrònica Digital (Àlgebra de Boole, Karnaugh i Sistemes de Numeració)</a></li>
-                            <li><a href="#" class="resource-link" style="opacity: 0.6; cursor: not-allowed;"><span class="icon">📘</span> Teoria: Corrent Continu i Lleis de Kirchhoff (Pròximament)</a></li>
+                            <li><a href="teoria_electronica_digital.html" class="resource-link"><span class="icon">📗</span> Teoria Completa: Electrònica Digital (Combinacional, Seqüencial i Síntesi PAU)</a></li>
+                            <li><a href="simulador.html" class="resource-link"><span class="icon">🔌</span> Laboratori Virtual: Simulador Interactiu de Circuits Lògics</a></li>
                         </ul>
                     </div>
 
                     <div class="project-box">
                         <h4>🔑 Conceptes Clau a Dominar</h4>
-                        <p><strong>- Sistemes Digitals:</strong> Diferències amb l'entorn analògic i transformacions de base numèrica (Binari, Hexadecimal, Octal).<br>
-                        <strong>- Lògica Booleana:</strong> Obtenció de funcions a partir de taules de veritat usant minterms (1a canònica) o maxterms (2a canònica).<br>
-                        <strong>- Simplificació:</strong> Ús magistral dels Mapes de Karnaugh per minimitzar de forma gràfica el cost dels components electrònics.<br>
-                        <strong>- Circuits Físics:</strong> Connexió i comprensió del traçat real mitjançant portes lògiques (AND, OR, NOT, NAND, XOR) i integrats combinacionals.</p>
+                        <p><strong>- Sistemes Digitals:</strong> Transformacions de base numèrica (Binari, Octal, Hexadecimal) i codificació.<br>
+                        <strong>- Lògica Booleana i Karnaugh:</strong> Taules de veritat, formes canòniques (minterms/maxterms) i minimització gràfica.<br>
+                        <strong>- Circuits Combinacionals i Seqüencials:</strong> Portes universals (NAND/NOR), biestables (RS, JK, D, T), registres i comptadors.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="module-card" style="opacity: 0.78;">
+                <div class="module-header">
+                    <div class="module-badge badge-red">UP2 – UP7</div>
+                    <h3>Altres Blocs de Tecnologia i Enginyeria II</h3>
+                </div>
+                <div class="module-body">
+                    <p>Unitats programades del curs de 2n de Batxillerat (materials teòrics en preparació):</p>
+                    <div class="resource-list">
+                        <ul>
+                            <li><span class="resource-pending"><span>📘</span> UP2 · Circuits de Corrent Altern (Pròximament)</span></li>
+                            <li><span class="resource-pending"><span>📘</span> UP3 · Sistemes de Control Automàtic (Pròximament)</span></li>
+                            <li><span class="resource-pending"><span>📘</span> UP4 · Pneumàtica i Hidràulica (Pròximament)</span></li>
+                            <li><span class="resource-pending"><span>📘</span> UP5 · Màquines Tèrmiques (Pròximament)</span></li>
+                            <li><span class="resource-pending"><span>📘</span> UP6 – UP7 · Estructures i Materials (Pròximament)</span></li>
+                        </ul>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Placeholder per altres Sabers -->
-        <section id="mec" class="section">
-            <div class="module-card" style="opacity: 0.7;">
+        <hr class="divider">
+
+        <!-- TECNOLOGIA I ENGINYERIA I (1r Batxillerat) -->
+        <section id="te1" class="section">
+            <div class="section-header">
+                <h2>🛠️ Tecnologia i Enginyeria I</h2>
+                <span class="badge badge-yellow">1r Batxillerat</span>
+            </div>
+
+            <div class="module-card">
                 <div class="module-header">
-                    <div class="module-badge badge-yellow">Saber Bàsic C</div>
-                    <h3>Sistemes Mecànics (Pendent)</h3>
+                    <div class="module-badge badge-blue">UP5 · Sistemes Automàtics i Digitals</div>
+                    <h3>Introducció als Sistemes Digitals i Portes Lògiques</h3>
                 </div>
                 <div class="module-body">
-                    <p>Estudi d'estructures, càlcul d'esforços, màquines tèrmiques i principis de pneumàtica i hidràulica.</p>
+                    <p>Com a suport per a la UP5 de <strong>Tecnologia i Enginyeria I</strong>, pots consultar la primera part dels apunts d'electrònica digital (sistemes de numeració, portes lògiques bàsiques i taules de veritat) i experimentar directament al simulador interactiu.</p>
+
+                    <div class="resource-list">
+                        <h4>Recursos de Suport Actius</h4>
+                        <ul>
+                            <li><a href="teoria_electronica_digital.html#conceptes" class="resource-link"><span class="icon">📗</span> Suport Teòric: Sistemes de Numeració, Boole i Portes Lògiques</a></li>
+                            <li><a href="simulador.html" class="resource-link"><span class="icon">🔌</span> Simulador de Circuits Lògics (Prova portes AND, OR, NOT, NAND, XOR)</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="module-card" style="opacity: 0.78;">
+                <div class="module-header">
+                    <div class="module-badge badge-yellow">UP1 – UP4 i UP6</div>
+                    <h3>Altres Blocs de Tecnologia i Enginyeria I</h3>
+                </div>
+                <div class="module-body">
+                    <p>Unitats programades del curs de 1r de Batxillerat (materials teòrics en preparació):</p>
+                    <div class="resource-list">
+                        <ul>
+                            <li><span class="resource-pending"><span>📘</span> UP1 · Sistemes Mecànics (Pròximament)</span></li>
+                            <li><span class="resource-pending"><span>📘</span> UP2 · Circuits de Corrent Continu i Lleis de Kirchhoff (Pròximament)</span></li>
+                            <li><span class="resource-pending"><span>📘</span> UP3 – UP4 · Materials, Disseny, Fabricació i Projectes d'Innovació (Pròximament)</span></li>
+                            <li><span class="resource-pending"><span>📘</span> UP6 · Energia i Sostenibilitat (Pròximament)</span></li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </section>
 
         <footer class="site-footer">
-            <p>&copy; 2026 Vicent Cardona | IES Quartó de Portmany | <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a></p>
+            <p>Desembre 2026 &middot; &copy; Vicent Cardona | IES Quartó de Portmany | <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a></p>
         </footer>
     </main>
 

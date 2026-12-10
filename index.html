@@ -1,19 +1,65 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ca">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prof. Vicent Cardona | Tech & CS</title>
+    <title>Prof. Vicent Cardona | Tecnologia i Informàtica</title>
     <meta name="description"
-        content="Personal website and student resources for Technology and Computer Science by Vicent Cardona.">
+        content="Portal d'apunts, activitats, rúbriques i simuladors de Tecnologia, Tecnologia i Enginyeria i Programació i Tractament de Dades · IES Quartó de Portmany.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- Importing Inter for Body, Lora for optional serif headings -->
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lora:ital,wght@0,600;1,600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,600;1,600&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <style>
+        .inline-pill {
+            display: inline-block;
+            margin-left: 0.45rem;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            background-color: var(--badge-green-bg);
+            color: var(--badge-green-text);
+            text-decoration: none;
+            transition: opacity 0.15s ease;
+        }
+        .inline-pill:hover {
+            opacity: 0.85;
+        }
+        .resource-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            padding: 0.5rem 0.75rem;
+            border-radius: 10px;
+            background-color: var(--bg-main);
+            border: 1px solid var(--border-subtle);
+            margin-bottom: 0.55rem;
+        }
+        .resource-row a.main-link {
+            font-weight: 500;
+            color: var(--text-primary);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .resource-row a.main-link:hover {
+            color: var(--badge-blue-text);
+        }
+        .unit-subtitle {
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-secondary);
+            margin: 1.25rem 0 0.65rem;
+        }
+    </style>
 </head>
 
 <body>
@@ -22,9 +68,10 @@
         <div class="nav-content">
             <span class="logo">Prof. Vicent</span>
             <ul class="nav-links">
-                <li><a href="#students" class="active">Students</a></li>
-                <li><a href="#parents">Parents</a></li>
-                <li><a href="#about">About Me</a></li>
+                <li><a href="#materies" class="active">Matèries</a></li>
+                <li><a href="#ptd1-index">PTD I</a></li>
+                <li><a href="#eines">Eines</a></li>
+                <li><a href="#faq">Informació</a></li>
             </ul>
         </div>
     </nav>
@@ -33,119 +80,200 @@
         <!-- Header Section -->
         <header class="page-header">
             <div class="header-icon">👋</div>
-            <h1 class="title-serif">Welcome to Tech & CS</h1>
-            <p class="subtitle">Hi, I'm Vicent Cardona. Here you will find all the resources, syllabus information, and
-                interactive tools for our engineering and computer science classes.</p>
+            <h1 class="title-serif">Tecnologia i Informàtica</h1>
+            <p class="subtitle">Benvinguts al portal de recursos de Vicent Cardona (IES Quartó de Portmany). Aquí trobareu els apunts teòrics, els enunciats pràctics, les rúbriques d'avaluació i els simuladors interactius de les nostres matèries d'ESO i Batxillerat.</p>
         </header>
 
         <hr class="divider">
 
-        <!-- Classes Bento Grid -->
-        <section id="students" class="section">
+        <!-- Les 5 Matèries -->
+        <section id="materies" class="section">
             <div class="section-header">
-                <h2>Current Courses</h2>
-                <span class="badge badge-green">Fall 2026 Active</span>
+                <h2>Matèries del Departament</h2>
+                <span class="badge badge-green">Curs Actiu</span>
             </div>
 
             <div class="bento-grid">
-                <!-- Large Card: Python -->
-                <a href="#" class="bento-card card-large">
-                    <div class="card-emoji">🐍</div>
-                    <h3>Python Crash Course</h3>
-                    <p>Learn the basics of Python programming, from syntax to simple applications. Includes interactive
-                        code snippets.</p>
+                <!-- 1. Programació i Tractament de Dades I -->
+                <a href="#ptd1-index" class="bento-card">
+                    <div class="card-emoji">💻</div>
+                    <h3>Programació i Tractament de Dades I</h3>
+                    <p>1r Batxillerat · Fonaments de programació estructurada en C (CS50x), condicionals, bucles imbricats, funcions, arrays, strings i reptes pràctics.</p>
                     <div class="card-footer">
-                        <span class="badge badge-blue">Programming</span>
+                        <span class="badge badge-blue">1r Batxillerat</span>
+                        <span class="arrow">↓</span>
+                    </div>
+                </a>
+
+                <!-- 2. Programació i Tractament de Dades II -->
+                <a href="ptd2.html" class="bento-card">
+                    <div class="card-emoji">📊</div>
+                    <h3>Programació i Tractament de Dades II</h3>
+                    <p>2n Batxillerat · POO en Python, bases de dades SQL, desenvolupament web Back-End amb Django, APIs i entorns simulats.</p>
+                    <div class="card-footer">
+                        <span class="badge badge-green">2n Batxillerat</span>
                         <span class="arrow">→</span>
                     </div>
                 </a>
 
-                <!-- Normal Card: Web Dev -->
-                <a href="#" class="bento-card">
-                    <div class="card-emoji">🌐</div>
-                    <h3>Web Development</h3>
-                    <p>Master HTML, CSS, and basic JavaScript.</p>
+                <!-- 3. Tecnologia i Enginyeria I -->
+                <a href="tecnologia_enginyeria.html#te1" class="bento-card">
+                    <div class="card-emoji">🛠️</div>
+                    <h3>Tecnologia i Enginyeria I</h3>
+                    <p>1r Batxillerat · Sistemes mecànics, circuits de corrent continu, materials, fabricació, energia sostenible i introducció als sistemes automàtics i digitals.</p>
                     <div class="card-footer">
-                        <span class="badge badge-yellow">Frontend</span>
+                        <span class="badge badge-yellow">1r Batxillerat</span>
                         <span class="arrow">→</span>
                     </div>
                 </a>
 
-                <!-- Normal Card: Engineering -->
-                <a href="tecnologia_enginyeria.html" class="bento-card">
+                <!-- 4. Tecnologia i Enginyeria II -->
+                <a href="tecnologia_enginyeria.html#te2" class="bento-card">
                     <div class="card-emoji">⚙️</div>
-                    <h3>Tecnologia i Enginyeria</h3>
-                    <p>Batxillerat: Electrònica Digital, Sistemes de Control, Materials i projectes industrials.</p>
+                    <h3>Tecnologia i Enginyeria II</h3>
+                    <p>2n Batxillerat · Sistemes digitals (àlgebra de Boole, Karnaugh, circuits combinacionals i seqüencials), corrent altern, control, pneumàtica i estructures.</p>
                     <div class="card-footer">
-                        <span class="badge badge-red">Sistemes / Dades</span>
+                        <span class="badge badge-red">2n Batxillerat</span>
                         <span class="arrow">→</span>
                     </div>
                 </a>
-            </div>
-        </section>
 
-        <!-- Quick Links Bento Grid -->
-        <section class="section">
-            <div class="bento-grid grid-small">
-                <a href="#" class="bento-card card-small">
-                    <div class="card-emoji">📚</div>
-                    <h3>Syllabus</h3>
-                    <p>Course rules and grading.</p>
-                </a>
-
-                <a href="#" class="bento-card card-small">
-                    <div class="card-emoji">📅</div>
-                    <h3>Schedule</h3>
-                    <p>Class times & exams.</p>
-                </a>
-
-                <a href="#" class="bento-card card-small">
-                    <div class="card-emoji">🔬</div>
-                    <h3>Simulations</h3>
-                    <p>PhET & Tinkercad.</p>
-                </a>
-
-                <a href="#" class="bento-card card-small">
-                    <div class="card-emoji">📥</div>
-                    <h3>Resources</h3>
-                    <p>Downloadable files.</p>
+                <!-- 5. Tecnologia (4t ESO) -->
+                <a href="tec4/1_mapa_mental_mecanismes.html" class="bento-card card-large">
+                    <div class="card-emoji">🔧</div>
+                    <h3>Tecnologia</h3>
+                    <p>4t ESO · Sistemes mecànics (palanques, politges, polispasts, engranatges i transmissió del moviment), mapa mental multilingüe i guia d'estudi.</p>
+                    <div class="card-footer">
+                        <span class="badge badge-blue">4t ESO · UP1 Mecanismes</span>
+                        <span class="arrow">→</span>
+                    </div>
                 </a>
             </div>
         </section>
 
         <hr class="divider">
 
-        <!-- FAQ Accordion section -->
-        <section id="parents" class="section faq-section">
-            <h2>Frequently Asked Questions</h2>
+        <!-- Índex directe de Programació i Tractament de Dades I -->
+        <section id="ptd1-index" class="section">
+            <div class="section-header">
+                <h2>💻 Índex · Programació i Tractament de Dades I</h2>
+                <span class="badge badge-blue">1r Batxillerat · C (CS50x)</span>
+            </div>
+
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-badge">UP2</div>
+                    <h3>El meu primer llenguatge — C</h3>
+                </div>
+                <div class="module-body">
+                    <p>Entorn <code>cs50.dev</code>, cicle de compilació, tipus de dades, entrades/eixides amb <code>stdio.h</code> i <code>cs50.h</code>, condicionals, funcions i bucles imbricats.</p>
+                    <div class="resource-row">
+                        <a href="ptd1/teoria_up2_C.html" class="main-link"><span>📗</span> Apunts UP2: El meu primer llenguatge - C</a>
+                        <span class="badge badge-blue">Teoria</span>
+                    </div>
+                    <div class="resource-row">
+                        <a href="problemes_C.html" class="main-link"><span>🚀</span> Activitats Pràctiques UP2: Butlletí de notes (notes.c) i Botiga (botiga.c)</a>
+                        <span class="badge badge-yellow">Pràctica</span>
+                    </div>
+                    <div class="resource-row">
+                        <a href="ptd1/problemes_mario_C.html" class="main-link"><span>🍄</span> Repte CS50: Les Piràmides de Mario (Less &amp; More)</a>
+                        <span class="badge badge-yellow">Bucles imbricats</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-badge">UP3</div>
+                    <h3>Bucles Imbricats, Arrays, Strings i Arguments en C</h3>
+                </div>
+                <div class="module-body">
+                    <p>Arrays en memòria, cadenes de caràcters i caràcter nul <code>'\0'</code>, aritmètica ASCII, llibreries <code>&lt;string.h&gt;</code> i <code>&lt;ctype.h&gt;</code>, i arguments <code>argc</code>/<code>argv</code>.</p>
+                    <div class="resource-row">
+                        <a href="ptd1/teoria_up3_arrays.html" class="main-link"><span>📗</span> Apunts UP3: Bucles Imbricats, Arrays i Strings en C</a>
+                        <span class="badge badge-blue">Teoria</span>
+                    </div>
+                    <div class="unit-subtitle">Reptes pràctics i rúbriques públiques d'avaluació</div>
+                    <div class="resource-row">
+                        <a href="ptd1/problema_scrabble.html" class="main-link"><span>🎲</span> Repte 1: Scrabble (scrabble.c)</a>
+                        <a href="ptd1/rubrica_scrabble.html" class="inline-pill">📋 Rúbrica d'avaluació</a>
+                    </div>
+                    <div class="resource-row">
+                        <a href="ptd1/problema_caesar.html" class="main-link"><span>🔐</span> Repte 2: Xifratge de Cèsar (caesar.c i caesar_args.c)</a>
+                        <a href="ptd1/rubrica_caesar.html" class="inline-pill">📋 Rúbrica d'avaluació</a>
+                    </div>
+                    <div class="resource-row">
+                        <a href="ptd1/problema_dni.html" class="main-link"><span>🪪</span> Repte 3: Validador de DNI (dni.c)</a>
+                        <a href="ptd1/rubrica_dni.html" class="inline-pill">📋 Rúbrica d'avaluació</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <!-- Eines i Recursos d'Accés Directe -->
+        <section id="eines" class="section">
+            <div class="section-header">
+                <h2>🛠️ Eines i Accessos Directes</h2>
+            </div>
+            <div class="bento-grid grid-small">
+                <a href="simulador.html" class="bento-card card-small">
+                    <div class="card-emoji">🔌</div>
+                    <h3>Simulador Lògic</h3>
+                    <p>Dissenya i prova circuits digitals al navegador.</p>
+                </a>
+
+                <a href="https://cs50.dev/" target="_blank" rel="noopener noreferrer" class="bento-card card-small">
+                    <div class="card-emoji">☁️</div>
+                    <h3>cs50.dev</h3>
+                    <p>Entorn de programació C al núvol per a PTD I.</p>
+                </a>
+
+                <a href="teoria_electronica_digital.html" class="bento-card card-small">
+                    <div class="card-emoji">⚡</div>
+                    <h3>Electrònica Digital</h3>
+                    <p>Apunts complets de Boole, Karnaugh i seqüencial.</p>
+                </a>
+
+                <a href="teoria_saber_b.html" class="bento-card card-small">
+                    <div class="card-emoji">🌐</div>
+                    <h3>Back-End Django</h3>
+                    <p>Arquitectura MTV, ORM i bases de dades (PTD II).</p>
+                </a>
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <!-- Informació i Preguntes Freqüents -->
+        <section id="faq" class="section faq-section">
+            <h2>Informació i Preguntes Freqüents</h2>
 
             <details class="accordion">
-                <summary>▸ What software does my student need?</summary>
+                <summary>▸ Quin programari necessita l'alumnat?</summary>
                 <div class="accordion-content">
-                    All software used in this class is free. We primarily use Python, Visual Studio Code, and web-based
-                    tools like Tinkercad.
+                    Tot el programari utilitzat a les nostres assignatures és gratuït i compatible amb Chromebook: treballem principalment amb <strong>cs50.dev</strong> al núvol (llenguatge C), <strong>Python / Visual Studio Code</strong> i el nostre <strong>Simulador de Circuits Lògics</strong> directament al navegador.
                 </div>
             </details>
 
             <details class="accordion">
-                <summary>▸ How are grades calculated?</summary>
+                <summary>▸ Com s'avaluen les pràctiques i projectes?</summary>
                 <div class="accordion-content">
-                    Grades are based 40% on projects, 40% on exams, and 20% on weekly participation and homework
-                    assignments.
+                    L'avaluació és competencial segons els Criteris d'Avaluació (CA) LOMLOE de cada matèria. Les rúbriques d'avaluació són públiques perquè l'alumnat conegui prèviament els nivells d'assoliment i pugui autoavaluar la seva feina abans de lliurar-la a Google Classroom.
                 </div>
             </details>
 
             <details class="accordion">
-                <summary>▸ How can I contact the teacher?</summary>
+                <summary>▸ Com puc contactar amb el professorat?</summary>
                 <div class="accordion-content">
-                    The best way to reach me is via the school email system. I typically respond within 24 business
-                    hours.
+                    La via preferent de contacte és el correu electrònic institucional del centre o els missatges de Google Classroom dins de cada matèria.
                 </div>
             </details>
         </section>
 
         <footer class="site-footer">
-            <p>&copy; 2026 Vicent Cardona | IES Quartó de Portmany | <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a></p>
+            <p>Desembre 2026 &middot; &copy; Vicent Cardona | IES Quartó de Portmany | <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a></p>
         </footer>
     </main>
 

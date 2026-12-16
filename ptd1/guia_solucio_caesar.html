@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Guia d'Estudi · Solució Explicada: Xifratge de Cèsar (caesar.c)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-body: #0b1120;
+            --bg-card: #151f32;
+            --code-bg: #030712;
+            --border: #1e293b;
+            --text-main: #cbd5e1;
+            --text-muted: #94a3b8;
+            --primary: #38bdf8;
+            --primary-rgb: 56, 189, 248;
+            --accent: #a855f7;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #f43f5e;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.65;
+            padding-bottom: 5rem;
+        }
+
+        nav {
+            background-color: rgba(15, 23, 42, 0.94);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 0.75rem 1.5rem;
+        }
+
+        nav .nav-container {
+            max-width: 1160px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        nav .brand {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.05rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 0.9rem;
+            overflow-x: auto;
+            align-items: center;
+        }
+
+        nav ul li a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.86rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+            white-space: nowrap;
+        }
+
+        nav ul li a:hover { color: var(--primary); }
+
+        .btn-action {
+            background-color: rgba(56, 189, 248, 0.12);
+            color: var(--primary);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            border-radius: 8px;
+            padding: 0.4rem 0.85rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+            white-space: nowrap;
+        }
+
+        .btn-action:hover { background-color: rgba(56, 189, 248, 0.22); transform: translateY(-1px); }
+
+        main { max-width: 1080px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+
+        header.course-header { margin-bottom: 2.5rem; }
+        .header-icon { font-size: 2.6rem; margin-bottom: 0.5rem; display: inline-block; }
+
+        h1 { font-size: 2.25rem; font-weight: 800; line-height: 1.25; color: #ffffff; margin-bottom: 0.85rem; }
+        .subtitle { font-size: 1.08rem; color: var(--text-muted); max-width: 860px; margin-bottom: 1.35rem; }
+
+        .tag-group { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+        .tag {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--primary);
+            font-size: 0.76rem;
+            font-weight: 600;
+            padding: 0.3rem 0.8rem;
+            border-radius: 9999px;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+        .tag.success { color: var(--success); border-color: rgba(16, 185, 129, 0.35); }
+        .tag.accent { color: var(--accent); border-color: rgba(168, 85, 247, 0.35); }
+
+        hr { border: 0; height: 1px; background: var(--border); margin: 2.5rem 0; }
+        section { margin-bottom: 3.25rem; scroll-margin-top: 5rem; }
+
+        .section-badge {
+            display: inline-block;
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.82rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 0.85rem;
+        }
+
+        h2 { font-size: 1.65rem; font-weight: 700; color: #fff; margin-bottom: 1.15rem; display: flex; align-items: center; gap: 0.6rem; }
+        h3 { font-size: 1.18rem; font-weight: 600; margin-bottom: 0.7rem; color: #f1f5f9; }
+        p { margin-bottom: 0.95rem; color: #cbd5e1; }
+        ul, ol { margin-bottom: 1.15rem; padding-left: 1.5rem; color: #cbd5e1; }
+        li { margin-bottom: 0.45rem; }
+
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.25rem; margin: 1.25rem 0; }
+
+        .deep-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.45rem;
+            margin-bottom: 1.35rem;
+        }
+
+        .deep-card h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; margin-bottom: 0.85rem; }
+
+        .line-pill {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.74rem;
+            font-weight: 700;
+            background: rgba(56, 189, 248, 0.14);
+            color: var(--primary);
+            padding: 0.18rem 0.55rem;
+            border-radius: 6px;
+        }
+        .line-pill.purple { background: rgba(168, 85, 247, 0.16); color: #d8b4fe; }
+        .line-pill.green { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+
+        .flow-diagram {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            background-color: var(--code-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin: 1.25rem 0;
+        }
+
+        .flow-step {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(var(--primary-rgb), 0.4);
+            border-radius: 10px;
+            padding: 0.7rem 0.95rem;
+            text-align: center;
+            min-width: 145px;
+        }
+        .flow-step.success-step { border-color: rgba(16, 185, 129, 0.5); }
+        .flow-step.accent-step { border-color: rgba(168, 85, 247, 0.5); }
+        .flow-step strong { display: block; color: #ffffff; font-size: 0.88rem; margin-bottom: 0.2rem; }
+        .flow-step span { font-family: 'Fira Code', monospace; font-size: 0.76rem; color: var(--primary); }
+        .flow-arrow { color: var(--text-muted); font-size: 1.25rem; font-weight: 700; }
+
+        .code-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.85rem 1.25rem;
+            border-radius: 12px 12px 0 0;
+            border: 1px solid var(--border);
+            border-bottom: none;
+            background: rgba(21, 31, 50, 0.95);
+            border-left: 4px solid var(--primary);
+        }
+        .code-banner.args { border-left-color: var(--accent); }
+
+        .code-wrapper { position: relative; margin: 0 0 1.4rem; }
+
+        .copy-btn {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+            background: rgba(21, 31, 50, 0.9);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.3rem 0.65rem;
+            font-size: 0.76rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+        }
+        .copy-btn:hover { color: var(--primary); border-color: var(--primary); }
+
+        pre {
+            background-color: var(--code-bg);
+            border: 1px solid var(--border);
+            border-radius: 0 0 12px 12px;
+            padding: 1.3rem;
+            overflow-x: auto;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.86rem;
+            color: #e2e8f0;
+            line-height: 1.55;
+        }
+
+        code {
+            font-family: 'Fira Code', monospace;
+            color: var(--primary);
+            background-color: rgba(56, 189, 248, 0.1);
+            padding: 0.14rem 0.38rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+        pre code { background: none; padding: 0; color: inherit; }
+
+        .comment { color: #64748b; font-style: italic; }
+        .keyword { color: #f43f5e; font-weight: 600; }
+        .string { color: #34d399; }
+        .func { color: #38bdf8; }
+        .var { color: #facc15; }
+
+        .compare-box {
+            border-radius: 10px;
+            padding: 1rem 1.15rem;
+            border: 1px solid var(--border);
+            background-color: var(--code-bg);
+        }
+        .compare-box.ok { border-left: 4px solid var(--success); }
+        .compare-box.bad { border-left: 4px solid var(--danger); }
+        .compare-box h4 { font-size: 0.92rem; margin-bottom: 0.45rem; color: #ffffff; }
+
+        .memory-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+            margin: 1rem 0;
+            padding: 1rem;
+            background-color: var(--code-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            justify-content: center;
+        }
+        .mem-cell {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 112px;
+            background-color: var(--bg-card);
+            border: 1px solid rgba(var(--primary-rgb), 0.4);
+            border-radius: 8px;
+            padding: 0.5rem 0.75rem;
+            font-family: 'Fira Code', monospace;
+        }
+        .mem-cell.null-cell { border-color: rgba(244, 63, 94, 0.5); background-color: rgba(244, 63, 94, 0.08); }
+        .mem-idx { font-size: 0.72rem; color: var(--text-muted); }
+        .mem-val { font-size: 0.95rem; font-weight: 700; color: #ffffff; margin: 0.15rem 0; }
+        .mem-cell.null-cell .mem-val { color: var(--danger); }
+        .mem-note { font-size: 0.7rem; color: var(--primary); }
+
+        .callout {
+            border-left: 4px solid var(--primary);
+            background: rgba(56, 189, 248, 0.08);
+            padding: 1rem 1.25rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1.25rem 0;
+        }
+        .callout.warning { border-left-color: var(--warning); background: rgba(245, 158, 11, 0.08); }
+        .callout.success { border-left-color: var(--success); background: rgba(16, 185, 129, 0.08); }
+        .callout strong { color: #fff; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.2rem 0;
+            background-color: var(--bg-card);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+        th, td {
+            padding: 0.78rem 0.9rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.89rem;
+            vertical-align: top;
+        }
+        th { background-color: #162032; color: var(--primary); font-weight: 600; }
+        tr:last-child td { border-bottom: none; }
+
+        .sim-panel {
+            background: linear-gradient(135deg, rgba(21, 31, 50, 0.98), rgba(15, 23, 42, 0.98));
+            border: 1px solid rgba(var(--primary-rgb), 0.4);
+            border-radius: 12px;
+            padding: 1.4rem;
+            margin: 1.5rem 0;
+        }
+        .sim-controls { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end; margin-bottom: 1.15rem; }
+        .sim-field { display: flex; flex-direction: column; gap: 0.35rem; }
+        .sim-field label { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+        .sim-input {
+            background-color: var(--code-bg);
+            border: 1px solid var(--border);
+            color: #ffffff;
+            border-radius: 8px;
+            padding: 0.55rem 0.85rem;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.92rem;
+        }
+        .sim-result-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+            justify-content: space-between;
+            background-color: var(--code-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.85rem 1.1rem;
+            margin-bottom: 1rem;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.92rem;
+        }
+        .sim-cipher { color: var(--success); font-weight: 700; font-size: 1.05rem; }
+
+        footer {
+            margin-top: 4rem;
+            border-top: 1px solid var(--border);
+            padding-top: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        @media print {
+            body { background: #ffffff; color: #0f172a; padding-bottom: 0; font-size: 10.5pt; }
+            nav, .copy-btn, .no-print { display: none !important; }
+            main { max-width: 100%; padding: 0; }
+            h1, h2, h3, h4, .callout strong, .flow-step strong, .mem-val { color: #0f172a !important; }
+            p, li, .subtitle, td, .mem-idx, .mem-note, .flow-step span { color: #1e293b !important; }
+            .deep-card, .flow-diagram, .flow-step, .compare-box, .memory-strip, .mem-cell, table, .code-banner, pre { background: #ffffff !important; border-color: #cbd5e1 !important; color: #0f172a !important; }
+            th { background: #f1f5f9 !important; color: #0f172a !important; }
+            .tag, .line-pill { background: #f1f5f9 !important; color: #0f172a !important; border: 1px solid #94a3b8 !important; }
+            .callout { background: #f8fafc !important; }
+            pre { font-size: 8.5pt; white-space: pre-wrap; word-break: break-word; }
+            .comment { color: #475569 !important; }
+            .keyword { color: #be123c !important; }
+            .string { color: #047857 !important; }
+            .func { color: #0369a1 !important; }
+            .var { color: #92400e !important; }
+            code { background: #f1f5f9 !important; color: #0f172a !important; }
+            section, .deep-card, .code-wrapper { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-container">
+        <span class="brand">🔐 Guia d'Estudi · Xifratge de Cèsar (C)</span>
+        <ul>
+            <li><a href="#codi">Solució Final</a></li>
+            <li><a href="#explicacio">Explicació Pas a Pas</a></li>
+            <li><a href="#ampliacio">Ampliació (argv)</a></li>
+            <li><a href="#traca">Traça</a></li>
+            <li><a href="#simulador">🔬 Visualitzador</a></li>
+            <li><a href="#errors">Errors d'Examen</a></li>
+            <li><button class="btn-action" onclick="window.print()">🖨️ Imprimir / PDF</button></li>
+        </ul>
+    </div>
+</nav>
+
+<main>
+    <header class="course-header">
+        <div class="header-icon">🔐</div>
+        <h1>Guia Didàctica: Xifratge de Cèsar (<code>caesar.c</code>)</h1>
+        <p class="subtitle">Explicació completa i raonada de la solució final del problema de Cèsar en C. Comprèn com funciona l'aritmètica modular <code>% 26</code>, la conversió entre ASCII i índexs <code>0..25</code>, la modularitat en funcions i la gestió segura d'arguments per terminal (<code>argc</code>/<code>argv</code>) per preparar l'examen.</p>
+        <div class="tag-group">
+            <span class="tag">Programació i Tractament de Dades I</span>
+            <span class="tag accent">Strings, ASCII i Mòdul 26</span>
+            <span class="tag success">Guia de Preparació per a l'Examen</span>
+        </div>
+    </header>
+
+    <hr>
+
+    <!-- 1. SOLUCIÓ FINAL -->
+    <section id="codi">
+        <div class="section-badge"><span>PART I · LA SOLUCIÓ FINAL NETA</span></div>
+        <h2>💻 Codi Complet de <code>caesar.c</code></h2>
+        <p>En aquesta solució, cada subtasca té la seva pròpia funció: obtenir i validar la clau, rotar un únic caràcter i imprimir el missatge xifrat.</p>
+
+        <div class="code-banner">
+            <strong>caesar.c — Versió interactiva completa</strong>
+        </div>
+        <div class="code-wrapper">
+            <button class="copy-btn" onclick="copiarCodi(this)">📋 Copiar</button>
+            <pre><code><span class="keyword">#include</span> <span class="string">&lt;cs50.h&gt;</span>
+<span class="keyword">#include</span> <span class="string">&lt;ctype.h&gt;</span>
+<span class="keyword">#include</span> <span class="string">&lt;stdio.h&gt;</span>
+<span class="keyword">#include</span> <span class="string">&lt;string.h&gt;</span>
+
+<span class="keyword">const int</span> <span class="var">ALFABET</span> = 26;
+
+<span class="comment">// Prototips</span>
+<span class="keyword">int</span> <span class="func">obtenir_clau</span>(<span class="keyword">void</span>);
+<span class="keyword">char</span> <span class="func">rotar</span>(<span class="keyword">char</span> <span class="var">c</span>, <span class="keyword">int</span> <span class="var">k</span>);
+<span class="keyword">void</span> <span class="func">imprimir_xifrat</span>(<span class="keyword">string</span> <span class="var">text</span>, <span class="keyword">int</span> <span class="var">k</span>);
+
+<span class="keyword">int</span> <span class="func">main</span>(<span class="keyword">void</span>)
+{
+    <span class="comment">// Reduïm la clau mòdul 26 d'entrada per evitar desbordaments amb claus molt grans</span>
+    <span class="keyword">int</span> <span class="var">k</span> = <span class="func">obtenir_clau</span>() % <span class="var">ALFABET</span>;
+    <span class="keyword">string</span> <span class="var">text</span> = <span class="func">get_string</span>(<span class="string">"Text pla: "</span>);
+    <span class="func">imprimir_xifrat</span>(<span class="var">text</span>, <span class="var">k</span>);
+}
+
+<span class="keyword">int</span> <span class="func">obtenir_clau</span>(<span class="keyword">void</span>)
+{
+    <span class="keyword">int</span> <span class="var">k</span>;
+    <span class="keyword">do</span>
+    {
+        <span class="var">k</span> = <span class="func">get_int</span>(<span class="string">"Clau (k): "</span>);
+    }
+    <span class="keyword">while</span> (<span class="var">k</span> &lt; 0);
+    <span class="keyword">return</span> <span class="var">k</span>;
+}
+
+<span class="keyword">char</span> <span class="func">rotar</span>(<span class="keyword">char</span> <span class="var">c</span>, <span class="keyword">int</span> <span class="var">k</span>)
+{
+    <span class="keyword">if</span> (!<span class="func">isalpha</span>(<span class="var">c</span>))
+    {
+        <span class="keyword">return</span> <span class="var">c</span>;
+    }
+
+    <span class="keyword">char</span> <span class="var">base</span> = <span class="string">'a'</span>;
+    <span class="keyword">if</span> (<span class="func">isupper</span>(<span class="var">c</span>))
+    {
+        <span class="var">base</span> = <span class="string">'A'</span>;
+    }
+
+    <span class="keyword">return</span> ((<span class="var">c</span> - <span class="var">base</span>) + <span class="var">k</span>) % <span class="var">ALFABET</span> + <span class="var">base</span>;
+}
+
+<span class="keyword">void</span> <span class="func">imprimir_xifrat</span>(<span class="keyword">string</span> <span class="var">text</span>, <span class="keyword">int</span> <span class="var">k</span>)
+{
+    <span class="func">printf</span>(<span class="string">"Text xifrat: "</span>);
+    <span class="keyword">for</span> (<span class="keyword">int</span> <span class="var">i</span> = 0, <span class="var">n</span> = <span class="func">strlen</span>(<span class="var">text</span>); <span class="var">i</span> &lt; <span class="var">n</span>; <span class="var">i</span>++)
+    {
+        <span class="func">printf</span>(<span class="string">"%c"</span>, <span class="func">rotar</span>(<span class="var">text</span>[<span class="var">i</span>], <span class="var">k</span>));
+    }
+    <span class="func">printf</span>(<span class="string">"\n"</span>);
+}</code></pre>
+        </div>
+    </section>
+
+    <hr>
+
+    <!-- 2. EXPLICACIÓ BLOC A BLOC -->
+    <section id="explicacio">
+        <div class="section-badge"><span>PART II · EXPLICACIÓ DETALLADA BLOC A BLOC</span></div>
+        <h2>🧠 Què Fa Cada Part del Codi (i Per Què)?</h2>
+
+        <div class="flow-diagram">
+            <div class="flow-step"><strong>1. Entrada Clau</strong><span>obtenir_clau()</span></div>
+            <span class="flow-arrow">&rarr;</span>
+            <div class="flow-step"><strong>2. Normalitzar</strong><span>k = clau % 26</span></div>
+            <span class="flow-arrow">&rarr;</span>
+            <div class="flow-step"><strong>3. Llegir Text</strong><span>get_string()</span></div>
+            <span class="flow-arrow">&rarr;</span>
+            <div class="flow-step success-step"><strong>4. Recórrer i Rotar</strong><span>imprimir_xifrat() &rarr; rotar()</span></div>
+        </div>
+
+        <!-- BLOC 1 -->
+        <div class="deep-card">
+            <h3><span class="line-pill">BLOC 1</span> Capçaleres (<code>#include</code>), Constant Global i Prototips</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Declaració</th>
+                        <th>Funció o tipus que aporta</th>
+                        <th>Per què la necessitem?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>&lt;cs50.h&gt;</code></td>
+                        <td><code>string</code>, <code>bool</code>, <code>get_int()</code>, <code>get_string()</code></td>
+                        <td>Lectura segura de dades per teclat.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;ctype.h&gt;</code></td>
+                        <td><code>isalpha()</code>, <code>isupper()</code>, <code>islower()</code>, <code>isdigit()</code></td>
+                        <td>Classificar caràcters sense memoritzar codis ASCII (65, 90, 97, 122).</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;stdio.h&gt;</code></td>
+                        <td><code>printf()</code></td>
+                        <td>Mostrar els missatges i el text xifrat per consola.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;string.h&gt;</code></td>
+                        <td><code>strlen()</code></td>
+                        <td>Saber quants caràcters visibles té el text (fins a <code>'\0'</code>).</td>
+                    </tr>
+                    <tr>
+                        <td><code>const int ALFABET = 26;</code></td>
+                        <td>Constant global de només lectura</td>
+                        <td>Evita «números màgics» i garanteix que ningú modifiqui el valor <code>26</code>.</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p style="margin-bottom: 0;"><strong>Els prototips abans de <code>main()</code>:</strong> el compilador llegeix el fitxer de dalt a baix. Posar els prototips a dalt avisa <code>clang</code> que aquestes funcions existeixen més avall i permet llegir el resum del programa directament a <code>main()</code>.</p>
+        </div>
+
+        <!-- BLOC 2 -->
+        <div class="deep-card">
+            <h3><span class="line-pill">BLOC 2</span> Normalització <code>obtenir_clau() % ALFABET</code> i Protecció d'<em>Overflow</em></h3>
+            <div class="grid-2">
+                <div class="compare-box ok">
+                    <h4>✅ Com funciona <code>obtenir_clau()</code>?</h4>
+                    <p style="font-size: 0.88rem; margin-bottom: 0;">Declara <code>int k;</code> abans del <code>do</code> perquè sigui visible dins de <code>while (k &lt; 0);</code>. Així garanteix que mai no avançarem amb una clau negativa.</p>
+                </div>
+                <div class="compare-box bad">
+                    <h4>⚠️ Per què fer <code>% 26</code> abans de cridar <code>rotar()</code>?</h4>
+                    <p style="font-size: 0.88rem; margin-bottom: 0;">Rotar <code>27</code> cops equival a rotar <code>1</code> cop. A més, si algú posés el màxim enter de 32 bits (<code>k = 2147483647</code>), sumar <code>25 + k</code> dins de <code>rotar()</code> provocaria un <strong>desbordament d'enter (<em>integer overflow</em>)</strong>. Reduint primer <code>k % 26</code>, assegurem que <code>0 &le; k &le; 25</code> i la suma màxima sempre és <code>25 + 25 = 50</code>!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- BLOC 3 -->
+        <div class="deep-card">
+            <h3><span class="line-pill green">BLOC 3</span> La Funció <code>rotar(char c, int k)</code> Sota Lupa</h3>
+            <ol>
+                <li><strong>Sortida primerenca (<em>Early return</em>):</strong> <code>if (!isalpha(c)) return c;</code> — L'operador <code>!</code> (NOT) significa «si <code>c</code> NO és una lletra, retorna'l tal com estava». Els espais, números i signes (<code>!</code>, <code>-</code>, <code>,</code>) surten intactes a l'instant.</li>
+                <li><strong>Factorització de <code>char base</code> (sense repetir codi):</strong> com que la fórmula és idèntica per a majúscules i minúscules i només canvia el punt d'inici, inicialitzem <code>char base = 'a';</code> i només la canviem a <code>'A'</code> si <code>isupper(c)</code> és cert.</li>
+                <li><strong>Els 3 passos de <code>((c - base) + k) % ALFABET + base</code> (Analogia del Rellotge):</strong>
+                    <ul>
+                        <li><strong>Pas A — Passar al rang <code>0..25</code> (<code>c - base</code>):</strong> traslladem la lletra des del seu codi ASCII (<code>65..90</code> o <code>97..122</code>) fins a un comptador universal on <code>A = 0</code> i <code>Z = 25</code>.</li>
+                        <li><strong>Pas B — Rotació circular (<code>(... + k) % 26</code>):</strong> igual que en un rellotge de 12 hores (<code>(10 + 5) % 12 = 3</code>), el residu de dividir per <code>26</code> fa que després de la <code>Z</code> (25) tornem automàticament a la <code>A</code> (0).</li>
+                        <li><strong>Pas C — Tornar a codi ASCII (<code>+ base</code>):</strong> sumem novament <code>'A'</code> (65) o <code>'a'</code> (97) per recuperar el caràcter ASCII respectant majúscules i minúscules!</li>
+                    </ul>
+                </li>
+                <li><strong>Recorregut eficient a <code>imprimir_xifrat()</code>:</strong> guardem <code>n = strlen(text)</code> una sola vegada al començament del <code>for</code> per no recalcular la longitud del string a cada volta, i posem <code>printf("\n");</code> <strong>fora</strong> del bucle perquè tot el missatge surti en una sola línia.</li>
+            </ol>
+        </div>
+    </section>
+
+    <hr>
+
+    <!-- 3. AMPLIACIÓ ARGC / ARGV -->
+    <section id="ampliacio">
+        <div class="section-badge"><span>PART III · AMPLIACIÓ AMB ARGUMENTS DE TERMINAL</span></div>
+        <h2>🟣 Com Funciona la Versió Avançada (<code>caesar_args.c</code>)</h2>
+        <p>En la versió oficial de CS50, la clau es passa directament en executar el programa (ex: <code>./caesar_args 13</code>) utilitzant <code>int main(int argc, string argv[])</code> i <code>atoi()</code> de <code>&lt;stdlib.h&gt;</code>:</p>
+
+        <div class="code-banner args">
+            <strong>caesar_args.c — Validació d'arguments de línia d'ordres</strong>
+        </div>
+        <div class="code-wrapper">
+            <button class="copy-btn" onclick="copiarCodi(this)">📋 Copiar</button>
+            <pre><code><span class="keyword">#include</span> <span class="string">&lt;cs50.h&gt;</span>
+<span class="keyword">#include</span> <span class="string">&lt;ctype.h&gt;</span>
+<span class="keyword">#include</span> <span class="string">&lt;stdio.h&gt;</span>
+<span class="keyword">#include</span> <span class="string">&lt;stdlib.h&gt;</span>
+<span class="keyword">#include</span> <span class="string">&lt;string.h&gt;</span>
+
+<span class="keyword">const int</span> <span class="var">ALFABET</span> = 26;
+
+<span class="keyword">bool</span> <span class="func">nomes_digits</span>(<span class="keyword">string</span> <span class="var">s</span>);
+<span class="keyword">char</span> <span class="func">rotar</span>(<span class="keyword">char</span> <span class="var">c</span>, <span class="keyword">int</span> <span class="var">k</span>);
+
+<span class="keyword">int</span> <span class="func">main</span>(<span class="keyword">int</span> <span class="var">argc</span>, <span class="keyword">string</span> <span class="var">argv</span>[])
+{
+    <span class="comment">// L'ordre del || és vital: primer comprovem argc != 2 abans de tocar argv[1]</span>
+    <span class="keyword">if</span> (<span class="var">argc</span> != 2 || !<span class="func">nomes_digits</span>(<span class="var">argv</span>[1]))
+    {
+        <span class="func">printf</span>(<span class="string">"Ús: ./caesar_args clau\n"</span>);
+        <span class="keyword">return</span> 1;
+    }
+
+    <span class="keyword">int</span> <span class="var">k</span> = <span class="func">atoi</span>(<span class="var">argv</span>[1]) % <span class="var">ALFABET</span>;
+    <span class="keyword">string</span> <span class="var">text</span> = <span class="func">get_string</span>(<span class="string">"Text pla: "</span>);
+
+    <span class="func">printf</span>(<span class="string">"Text xifrat: "</span>);
+    <span class="keyword">for</span> (<span class="keyword">int</span> <span class="var">i</span> = 0, <span class="var">n</span> = <span class="func">strlen</span>(<span class="var">text</span>); <span class="var">i</span> &lt; <span class="var">n</span>; <span class="var">i</span>++)
+    {
+        <span class="func">printf</span>(<span class="string">"%c"</span>, <span class="func">rotar</span>(<span class="var">text</span>[<span class="var">i</span>], <span class="var">k</span>));
+    }
+    <span class="func">printf</span>(<span class="string">"\n"</span>);
+    <span class="keyword">return</span> 0;
+}
+
+<span class="keyword">bool</span> <span class="func">nomes_digits</span>(<span class="keyword">string</span> <span class="var">s</span>)
+{
+    <span class="keyword">int</span> <span class="var">n</span> = <span class="func">strlen</span>(<span class="var">s</span>);
+    <span class="keyword">if</span> (<span class="var">n</span> == 0)
+    {
+        <span class="keyword">return</span> <span class="keyword">false</span>;
+    }
+
+    <span class="keyword">for</span> (<span class="keyword">int</span> <span class="var">i</span> = 0; <span class="var">i</span> &lt; <span class="var">n</span>; <span class="var">i</span>++)
+    {
+        <span class="keyword">if</span> (!<span class="func">isdigit</span>(<span class="var">s</span>[<span class="var">i</span>]))
+        {
+            <span class="keyword">return</span> <span class="keyword">false</span>;
+        }
+    }
+    <span class="keyword">return</span> <span class="keyword">true</span>;
+}
+
+<span class="keyword">char</span> <span class="func">rotar</span>(<span class="keyword">char</span> <span class="var">c</span>, <span class="keyword">int</span> <span class="var">k</span>)
+{
+    <span class="keyword">if</span> (<span class="func">isupper</span>(<span class="var">c</span>))
+    {
+        <span class="keyword">return</span> ((<span class="var">c</span> - <span class="string">'A'</span>) + <span class="var">k</span>) % <span class="var">ALFABET</span> + <span class="string">'A'</span>;
+    }
+    <span class="keyword">else if</span> (<span class="func">islower</span>(<span class="var">c</span>))
+    {
+        <span class="keyword">return</span> ((<span class="var">c</span> - <span class="string">'a'</span>) + <span class="var">k</span>) % <span class="var">ALFABET</span> + <span class="string">'a'</span>;
+    }
+    <span class="keyword">else</span>
+    {
+        <span class="keyword">return</span> <span class="var">c</span>;
+    }
+}</code></pre>
+        </div>
+
+        <div class="deep-card">
+            <h3><span class="line-pill purple">CLAUS TÈCNIQUES</span> Quatre Punts Essencials d'<code>argc</code> i <code>argv</code></h3>
+            <div class="memory-strip">
+                <div class="mem-cell"><span class="mem-idx">argc</span><span class="mem-val">2</span><span class="mem-note">2 paraules</span></div>
+                <div class="mem-cell"><span class="mem-idx">argv[0]</span><span class="mem-val">"./caesar_args"</span><span class="mem-note">nom programa</span></div>
+                <div class="mem-cell"><span class="mem-idx">argv[1]</span><span class="mem-val">"13"</span><span class="mem-note">string (text!)</span></div>
+                <div class="mem-cell null-cell"><span class="mem-idx">argv[2]</span><span class="mem-val">NULL</span><span class="mem-note">final d'argv</span></div>
+            </div>
+
+            <div class="grid-2">
+                <div class="compare-box ok">
+                    <h4>✅ Curtcircuit segur: <code>argc != 2 || !nomes_digits(argv[1])</code></h4>
+                    <p style="font-size: 0.87rem; margin-bottom: 0;">Si executes <code>./caesar_args</code> sense cap argument, <code>argc != 2</code> és cert. L'operador <code>||</code> s'atura aquí mateix i <strong>mai no avalua</strong> la banda dreta (<code>argv[1]</code>).</p>
+                </div>
+                <div class="compare-box bad">
+                    <h4>💥 Ordre invertit: <code>!nomes_digits(argv[1]) || argc != 2</code></h4>
+                    <p style="font-size: 0.87rem; margin-bottom: 0;">Sense argument, <code>argv[1]</code> és <code>NULL</code>. Passar <code>NULL</code> a <code>strlen()</code> provoca un error fatal de memòria (<code>Segmentation fault</code>)!</p>
+                </div>
+            </div>
+
+            <ul style="margin-top: 0.9rem; margin-bottom: 0;">
+                <li><strong>Per què cal <code>nomes_digits()</code> abans d'<code>atoi()</code>?</strong> Perquè <code>atoi("20x")</code> retornaria <code>20</code> silenciosament i <code>atoi("hola")</code> retornaria <code>0</code> sense detectar l'error.</li>
+                <li><strong>Cas límit <code>if (n == 0) return false;</code>:</strong> rebutja una cadena buida com <code>./caesar_args ""</code>.</li>
+                <li><strong>Codis d'estat:</strong> <code>return 0;</code> indica èxit al sistema operatiu; <code>return 1;</code> indica error (pots comprovar-ho amb <code>echo $?</code> a la terminal).</li>
+            </ul>
+        </div>
+    </section>
+
+    <hr>
+
+    <!-- 4. TRAÇA COMPLETA -->
+    <section id="traca">
+        <div class="section-badge"><span>PART IV · TRAÇA PAS A PAS</span></div>
+        <h2>📊 Traça Completa d'Execució: <code>k = 27</code> i <code>Text pla = "Bar-Z!"</code></h2>
+        <p>Primer reduïm la clau a <code>main()</code>: <code>k = 27 % 26 = 1</code>. Després seguim cada crida a <code>rotar(text[i], 1)</code>:</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th><code>i</code></th>
+                    <th><code>c = text[i]</code></th>
+                    <th>ASCII</th>
+                    <th><code>isalpha(c)</code></th>
+                    <th><code>base</code></th>
+                    <th><code>c - base</code></th>
+                    <th><code>(c - base + 1) % 26</code></th>
+                    <th><code>+ base</code></th>
+                    <th>Sortida</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><code>0</code></td><td><code>'B'</code></td><td>66</td><td>Sí (majúsc.)</td><td><code>'A'</code> (65)</td><td><code>1</code></td><td><code>(1 + 1) % 26 = 2</code></td><td><code>67</code></td><td><strong><code>'C'</code></strong></td></tr>
+                <tr><td><code>1</code></td><td><code>'a'</code></td><td>97</td><td>Sí (minúsc.)</td><td><code>'a'</code> (97)</td><td><code>0</code></td><td><code>(0 + 1) % 26 = 1</code></td><td><code>98</code></td><td><strong><code>'b'</code></strong></td></tr>
+                <tr><td><code>2</code></td><td><code>'r'</code></td><td>114</td><td>Sí (minúsc.)</td><td><code>'a'</code> (97)</td><td><code>17</code></td><td><code>(17 + 1) % 26 = 18</code></td><td><code>115</code></td><td><strong><code>'s'</code></strong></td></tr>
+                <tr><td><code>3</code></td><td><code>'-'</code></td><td>45</td><td>No</td><td colspan="4" style="color: var(--text-muted); font-style: italic;">Sortida primerenca: <code>return c;</code></td><td><strong><code>'-'</code></strong></td></tr>
+                <tr><td><code>4</code></td><td><code>'Z'</code></td><td>90</td><td>Sí (majúsc.)</td><td><code>'A'</code> (65)</td><td><code>25</code></td><td><code>(25 + 1) % 26 = 0</code> (volta!)</td><td><code>65</code></td><td><strong><code>'A'</code></strong></td></tr>
+                <tr><td><code>5</code></td><td><code>'!'</code></td><td>33</td><td>No</td><td colspan="4" style="color: var(--text-muted); font-style: italic;">Sortida primerenca: <code>return c;</code></td><td><strong><code>'!'</code></strong></td></tr>
+            </tbody>
+        </table>
+
+        <div class="grid-2">
+            <div class="callout success" style="margin: 0;">
+                <strong>🔄 Per què <code>ROT13</code> (<code>k = 13</code>) es desxifra sol?</strong><br>
+                Com que <code>13 + 13 = 26</code>, xifrar dues vegades fa una volta completa: <code>(p + 13 + 13) % 26 = p</code>.
+            </div>
+            <div class="callout" style="margin: 0;">
+                <strong>🔓 Com desxifrar qualsevol clau <code>k</code>?</strong><br>
+                En C no podem fer <code>((c - base) - k) % 26</code> perquè el mòdul d'un negatiu dona negatiu! En lloc d'això, reutilitzem <code>rotar()</code> amb la clau complementària: <code>(26 - (k % 26)) % 26</code>.
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. VISUALITZADOR INTERACTIU -->
+    <section id="simulador" class="no-print">
+        <div class="sim-panel">
+            <h3 style="margin-bottom: 0.4rem;">🔬 Visualitzador Interactiu de Traça</h3>
+            <p style="font-size: 0.9rem; margin-bottom: 1rem;">Introdueix qualsevol clau i frase per comprovar pas a pas el càlcul de <code>rotar(c, k)</code>:</p>
+            <div class="sim-controls">
+                <div class="sim-field">
+                    <label for="simKey">Clau (k &ge; 0)</label>
+                    <input type="number" id="simKey" class="sim-input" value="3" min="0" style="width: 120px;">
+                </div>
+                <div class="sim-field" style="flex: 1; min-width: 240px;">
+                    <label for="simText">Text pla</label>
+                    <input type="text" id="simText" class="sim-input" value="Hola, XYZ!" maxlength="40">
+                </div>
+                <button class="btn-action" onclick="invertirClauSim()">🔓 Aplicar clau de desxifrat</button>
+            </div>
+            <div class="sim-result-bar">
+                <span>Clau efectiva: <strong id="simNormK" style="color: var(--primary);">3 % 26 = 3</strong></span>
+                <span>Text xifrat: <span id="simOutput" class="sim-cipher">Krod, ABC!</span></span>
+            </div>
+            <div style="overflow-x: auto;">
+                <table style="margin-top: 0;">
+                    <thead>
+                        <tr><th><code>i</code></th><th><code>c</code></th><th>ASCII</th><th><code>base</code></th><th><code>c - base</code></th><th><code>(... + k) % 26</code></th><th><code>+ base</code></th><th>Resultat</th></tr>
+                    </thead>
+                    <tbody id="simTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <hr>
+
+    <!-- 6. ERRORS D'EXAMEN -->
+    <section id="errors">
+        <div class="section-badge"><span>PART V · PREPARACIÓ PER A L'EXAMEN</span></div>
+        <h2>⚠️ Errors Clàssics que Has d'Evitar a l'Examen</h2>
+        <table>
+            <thead>
+                <tr><th>Error freqüent</th><th>Codi erroni</th><th>Per què falla i com corregir-lo</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Fer <code>% 26</code> directament sobre ASCII</strong></td>
+                    <td><code>(c + k) % 26</code></td>
+                    <td><code>'A'</code> val <code>65</code>, no <code>0</code>. Cal restar <code>'A'</code> o <code>'a'</code>, fer <code>% 26</code> i tornar a sumar la base.</td>
+                </tr>
+                <tr>
+                    <td><strong>Restar <code>26</code> amb un <code>if</code></strong></td>
+                    <td><code>if (c + k &gt; 'Z') c = c + k - 26;</code></td>
+                    <td>Falla per a claus grans com <code>k = 27</code> o <code>k = 100</code>. L'operador <code>% 26</code> resol qualsevol nombre de voltes.</td>
+                </tr>
+                <tr>
+                    <td><strong>Modificar espais o puntuació</strong></td>
+                    <td>Rotar sense comprovar <code>isalpha(c)</code></td>
+                    <td>Transforma espais i signes en símbols estranys. Només s'han de rotar les lletres.</td>
+                </tr>
+                <tr>
+                    <td><strong>Invertir l'ordre del <code>||</code> amb <code>argv</code></strong></td>
+                    <td><code>if (!nomes_digits(argv[1]) || argc != 2)</code></td>
+                    <td>Si no es passa cap argument, <code>argv[1]</code> és <code>NULL</code> i provoca <em>Segmentation fault</em>.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <footer>
+        <p>Desembre 2026 &middot; &copy; Vicent Cardona | IES Quartó de Portmany | <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca" target="_blank" rel="noopener noreferrer" style="color: var(--primary); text-decoration: none;">CC BY-NC-SA 4.0</a></p>
+    </footer>
+</main>
+
+<script>
+function copiarCodi(btn) {
+    const code = btn.parentElement.querySelector('pre code').textContent;
+    navigator.clipboard.writeText(code).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = '✅ Copiat!';
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+    });
+}
+
+function actualitzarTraca() {
+    const keyInput = document.getElementById('simKey');
+    const textInput = document.getElementById('simText');
+    let rawK = parseInt(keyInput.value, 10);
+    if (isNaN(rawK) || rawK < 0) rawK = 0;
+    const k = rawK % 26;
+    const text = textInput.value;
+
+    document.getElementById('simNormK').textContent = `${rawK} % 26 = ${k}`;
+    const tbody = document.getElementById('simTableBody');
+    tbody.innerHTML = '';
+    let xifrat = '';
+
+    for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const code = ch.charCodeAt(0);
+        const tr = document.createElement('tr');
+        const isUpper = code >= 65 && code <= 90;
+        const isLower = code >= 97 && code <= 122;
+
+        if (isUpper || isLower) {
+            const base = isUpper ? 65 : 97;
+            const baseChar = isUpper ? "'A'" : "'a'";
+            const idx = code - base;
+            const rot = (idx + k) % 26;
+            const finalCode = rot + base;
+            const finalCh = String.fromCharCode(finalCode);
+            xifrat += finalCh;
+            tr.innerHTML = `<td><code>${i}</code></td><td><code>'${ch}'</code></td><td>${code}</td><td><code>${baseChar}</code> (${base})</td><td><code>${idx}</code></td><td><code>(${idx} + ${k}) % 26 = ${rot}</code></td><td><code>${rot} + ${base} = ${finalCode}</code></td><td><strong style="color: var(--success);">'${finalCh}'</strong></td>`;
+        } else {
+            xifrat += ch;
+            const safeCh = ch.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            tr.innerHTML = `<td><code>${i}</code></td><td><code>'${safeCh === ' ' ? 'espai' : safeCh}'</code></td><td>${code}</td><td colspan="4" style="color: var(--text-muted); font-style: italic;">No és lletra ASCII (<code>!isalpha</code>) &rarr; es manté igual</td><td><strong>'${safeCh === ' ' ? 'espai' : safeCh}'</strong></td>`;
+        }
+        tbody.appendChild(tr);
+    }
+    document.getElementById('simOutput').textContent = xifrat;
+}
+
+function invertirClauSim() {
+    const keyInput = document.getElementById('simKey');
+    const textInput = document.getElementById('simText');
+    let rawK = parseInt(keyInput.value, 10);
+    if (isNaN(rawK) || rawK < 0) rawK = 0;
+    const invK = (26 - (rawK % 26)) % 26;
+    textInput.value = document.getElementById('simOutput').textContent;
+    keyInput.value = invK;
+    actualitzarTraca();
+}
+
+document.getElementById('simKey').addEventListener('input', actualitzarTraca);
+document.getElementById('simText').addEventListener('input', actualitzarTraca);
+actualitzarTraca();
+</script>
+</body>
+</html>
